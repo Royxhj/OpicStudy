@@ -17,7 +17,10 @@ const byId = id => ALL.find(x => x.id === id);
 const GROUPS = ['기본', '서베이', '롤플레이', '돌발', '어드밴스'];
 // 서베이 카드 표시 순서: 배경 → 여가 → 취미 → 운동 → 여행
 const ORDER = ['home', 'work', 'movie', 'concert', 'tv', 'park', 'beach', 'cafe', 'music', 'cook', 'pet',
-  'jog', 'bike', 'gym', 'domestic', 'overseas', 'staycation'];
+  'jog', 'bike', 'gym', 'domestic', 'overseas', 'staycation',
+  // 돌발: 환경·기술 → 생활 → 사람 → 장소·소비
+  'recycle', 'weather', 'tech', 'internet', 'transport', 'bank', 'hotel', 'holiday', 'furniture', 'chores',
+  'neighbor', 'friends', 'appoint', 'geo', 'shopping', 'fashion', 'salon', 'health', 'restaurant', 'library'];
 
 const $ = s => document.querySelector(s);
 const view = $('#view');
