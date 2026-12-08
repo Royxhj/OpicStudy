@@ -15,6 +15,9 @@ const ALL = [];
 TOPICS.forEach(t => t.items.forEach((it, i) => { it.id = t.id + '-' + i; it.topic = t; it.n = i; ALL.push(it); }));
 const byId = id => ALL.find(x => x.id === id);
 const GROUPS = ['기본', '서베이', '롤플레이', '돌발', '어드밴스'];
+// 서베이 카드 표시 순서: 배경 → 여가 → 취미 → 운동 → 여행
+const ORDER = ['home', 'work', 'movie', 'concert', 'tv', 'park', 'beach', 'cafe', 'music', 'cook', 'pet',
+  'jog', 'bike', 'gym', 'domestic', 'overseas', 'staycation'];
 
 const $ = s => document.querySelector(s);
 const view = $('#view');
@@ -176,7 +179,8 @@ function renderHome() {
     <div class="search">${I.search}<input id="q" type="search" placeholder="질문·답변·표현 검색 (예: commute, 반전)" autocomplete="off" enterkeyhint="search"></div>
     <div id="results"></div><div id="cats">`;
   GROUPS.forEach(g => {
-    const ts = TOPICS.filter(t => t.group === g);
+    const ts = TOPICS.filter(t => t.group === g)
+      .sort((a, b) => (ORDER.indexOf(a.id) + 1 || 99) - (ORDER.indexOf(b.id) + 1 || 99));
     h += `<div class="sec-title">${g}</div><div class="grid">`;
     ts.forEach(t => {
       const d = doneCount(t), n = t.items.length, wide = ts.length < 3;
