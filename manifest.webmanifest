@@ -1,0 +1,17 @@
+{
+  "name": "OPIc AL 6-6 예시답변",
+  "short_name": "OPIc AL",
+  "description": "OPIc AL 목표 · 난이도 6-6 서베이별 영어/한글 예시답변과 핵심 표현",
+  "lang": "ko",
+  "start_url": "./#/",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#f4f5fa",
+  "theme_color": "#4f46e5",
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icons/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
