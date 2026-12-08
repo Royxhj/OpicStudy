@@ -340,7 +340,7 @@ window.TOPICS = [
   }]
 },
 {
-  id: 'roleplay', group: '롤플레이', icon: '🎭', title: '롤플레이 (11~13번)',
+  id: 'roleplay', group: '롤플레이', icon: '🎫', title: '콘서트 예매 세트',
   desc: '11번 질문하기 → 12번 문제 해결(대안 제시) → 13번 관련 경험. 실제 통화처럼 상대 반응을 상상하며 "연기"하는 게 핵심.',
   items: [{
     t: 'RP11 질문', q: "I'd like to give you a situation and ask you to act it out. You want to go to a concert with a friend. Call the ticket office and ask three or four questions about the concert.",
@@ -376,7 +376,129 @@ window.TOPICS = [
       ['Conclusion', "Looking back, it taught me that even when plans fall through, you can still make the best of it.", '돌이켜보면 계획이 틀어져도 최선을 다해 즐길 수 있다는 걸 배웠어요.']
     ],
     v: [['ruin', '망치다'], ['gear', '장비'], ['head our way', '우리 쪽으로 오다'], ['be in denial', '현실을 부정하다'], ['on top of that', '게다가'], ['get money back', '환불받다'], ['group chat', '단톡방'], ['a blast', '아주 신나는 일'], ['fall through', '(계획이) 무산되다'], ['make the best of it', '최대한 잘 활용하다']]
+  }]
+},
+{
+  id: 'rp-shop', group: '롤플레이', icon: '💻', title: '쇼핑·환불 세트',
+  desc: '물건 사기 전 질문(11) → 산 물건에 문제(12: 교환·환불·업그레이드 제안) → 비슷한 경험(13). 가장 자주 나오는 롤플레이 패턴이에요.',
+  items: [{
+    t: 'RP11 질문', q: "I'd like to give you a situation and ask you to act it out. You want to buy a new laptop. Go to an electronics store and ask the salesperson three or four questions about the laptop you want.",
+    qk: '상황극을 해주세요. 새 노트북을 사려고 합니다. 전자제품 매장에 가서 점원에게 원하는 노트북에 대해 3~4가지 질문하세요.',
+    tip: '대면 상황이라 "Excuse me"로 시작. 질문 → 점원 대답 되받기(Up to fifteen hours? Wow) → 내 반응 순서를 반복하세요.',
+    p: [
+      ['Opening', "Hi there. Excuse me, do you have a minute? I'm looking for a new laptop, and I have a few questions, if you don't mind.", '안녕하세요. 실례지만 잠깐 시간 괜찮으세요? 새 노트북을 찾고 있는데, 괜찮으시면 몇 가지 여쭤볼게요.'],
+      ['Q1', "First, I'm wondering which model you'd recommend for someone like me. I mostly use it for work, like documents and video calls, but I also edit photos sometimes. Oh, this one? Wow, it's really light. I like that.", '먼저 저 같은 사람한테 어떤 모델을 추천하시는지 궁금해요. 주로 문서 작업이나 화상회의 같은 업무용으로 쓰는데, 가끔 사진 편집도 해요. 아, 이거요? 와, 정말 가볍네요. 마음에 들어요.'],
+      ['Q2', "Next, how long does the battery last? I'm on the go a lot, so that's really important to me. Up to fifteen hours? Wow, that's perfect.", '다음으로 배터리는 얼마나 가나요? 이동이 많아서 저한텐 정말 중요하거든요. 최대 15시간이요? 와, 완벽하네요.'],
+      ['Q3', "And how much is it? Are there any promotions going on right now? Oh, you'll throw in a free mouse and a laptop bag if I buy today? That's a pretty good deal.", '그리고 가격은 얼마예요? 지금 진행 중인 프로모션이 있나요? 아, 오늘 사면 마우스랑 노트북 가방을 덤으로 주신다고요? 꽤 괜찮은 조건이네요.'],
+      ['Wrap-up', "Last question. What's the warranty like? Two years, including accidental damage? Great. Okay, I think I'll go ahead and take it. Can I pay by card? Thanks so much for your help.", '마지막 질문이요. 보증은 어떻게 되나요? 파손 포함 2년이요? 좋네요. 네, 그럼 이걸로 살게요. 카드 되죠? 도와주셔서 정말 감사해요.']
+    ],
+    v: [['do you have a minute?', '잠깐 시간 괜찮으세요?'], ["I'm looking for", '~을 찾고 있어요'], ['video call', '화상 통화(회의)'], ['on the go', '이동이 많은, 바쁘게 돌아다니는'], ['up to', '최대 ~까지'], ['promotion', '판촉 행사'], ['throw in', '덤으로 주다'], ['a good deal', '좋은 조건, 싸게 사는 것'], ['warranty', '품질 보증'], ['accidental damage', '(실수로 인한) 파손']]
   }, {
+    t: 'RP12 해결', q: "I'm sorry, but there is a problem you need to resolve. When you got home and opened the laptop, you found that the screen was cracked. Call the store, explain the situation, and offer two or three alternatives to solve the problem.",
+    qk: '해결해야 할 문제가 있습니다. 집에 와서 노트북을 열어보니 화면이 깨져 있었습니다. 매장에 전화해 상황을 설명하고 문제 해결을 위한 2~3가지 대안을 제시하세요.',
+    tip: '상황 설명은 "언제 샀고, 무엇이, 어떻게" 구체적으로. 대안 1(교환) 거절 → 대안 2(환불 또는 차액 내고 상위 모델) 수락. "내 잘못 아님"을 분명히.',
+    p: [
+      ['Opening', "Hi, this is Jihoon. I bought a laptop at your store about two hours ago. I think the salesperson's name was Minho. The thing is, when I got home and opened the box, I noticed the screen was cracked in the corner. I didn't drop it or anything. It was like that right out of the box.", '안녕하세요, 지훈이라고 하는데요. 두 시간 전쯤 그 매장에서 노트북을 샀어요. 점원분 이름이 민호 씨였던 것 같아요. 그런데 문제는, 집에 와서 상자를 열어보니 화면 모서리가 깨져 있더라고요. 떨어뜨리거나 한 거 절대 없어요. 상자에서 꺼낼 때부터 그랬어요.'],
+      ['Suggestion 1', "So I was wondering if I could just come back today and exchange it for a new one. Oh, that model is sold out? Seriously? Hmm, that's not what I wanted to hear. I really need it for work this week.", '그래서 오늘 다시 가서 새 제품으로 교환할 수 있을까 해서요. 아, 그 모델이 품절이라고요? 정말요? 음, 듣고 싶던 얘기는 아니네요. 이번 주에 업무용으로 꼭 필요하거든요.'],
+      ['Suggestion 2', "Okay, then how about this? Could you give me a refund so I can order the same model online? Or if you have a slightly better model in stock, I'd be willing to pay the difference. Oh, you'll upgrade me to the next model for free since it was your mistake? Wow, that's really generous.", '그럼 이건 어때요? 환불해 주시면 같은 모델을 온라인으로 주문할게요. 아니면 재고 있는 조금 더 좋은 모델이 있으면 차액을 낼 의향도 있어요. 아, 매장 실수니까 상위 모델로 무료 업그레이드해 주신다고요? 와, 정말 너그러우시네요.'],
+      ['Wrap-up', "Great. I'll drop by this evening around seven with the receipt and the box. Should I ask for Minho? Okay, perfect. Thank you so much for sorting this out so quickly.", '좋아요. 오늘 저녁 7시쯤 영수증이랑 상자 들고 들를게요. 민호 씨 찾으면 될까요? 네, 완벽해요. 이렇게 빨리 해결해 주셔서 정말 감사해요.']
+    ],
+    v: [['the thing is', '문제는, 실은'], ['cracked', '금이 간, 깨진'], ['right out of the box', '상자에서 꺼냈을 때부터'], ['exchange A for B', 'A를 B로 교환하다'], ["that's not what I wanted to hear", '듣고 싶던 말은 아니네요'], ['in stock', '재고가 있는'], ['be willing to', '기꺼이 ~하다'], ['pay the difference', '차액을 내다'], ['generous', '너그러운, 후한'], ['drop by', '들르다'], ['receipt', '영수증'], ['sort out', '해결하다']]
+  }, {
+    t: 'RP13 경험', q: "That's the end of the situation. Have you ever bought something that turned out to be broken or didn't work properly? Tell me what happened and how you dealt with it.",
+    qk: '상황극이 끝났습니다. 산 물건이 고장 났거나 제대로 작동하지 않았던 적이 있나요? 무슨 일이 있었고 어떻게 대처했는지 말해주세요.',
+    tip: 'MP-Body-Conclusion. 판매자를 의심(감정) → 의외의 사과(반전, 타인의 감정)라는 대조가 스토리를 살려요. 중고거래는 한국 특유 소재라 디테일이 쉬워요.',
+    p: [
+      ['MP', "Yes, about a year ago, I bought a used coffee machine on a secondhand app, and it turned out to be completely broken. I was so mad at first.", '네, 1년 전쯤 중고거래 앱에서 중고 커피 머신을 샀는데, 알고 보니 완전히 고장 나 있었어요. 처음엔 정말 화났어요.'],
+      ['Body', "It looked almost brand-new in the photos, and the price was really low, so I jumped at it. I met the seller at a subway station, and she seemed really nice. She said she'd only used it a couple of times. But when I got home and plugged it in, it made this loud noise and then just died. No coffee, nothing.", '사진으로는 거의 새것 같았고 가격도 정말 싸서 바로 잡았어요. 지하철역에서 판매자를 만났는데 정말 친절해 보였어요. 두어 번밖에 안 썼다고 했어요. 그런데 집에 와서 전원을 꽂으니 큰 소리가 나더니 그냥 죽어버렸어요. 커피고 뭐고 아무것도 안 나왔어요.'],
+      ['Body', "I messaged her right away, and honestly, I expected her to block me. But surprisingly, she apologized. She said her husband must have broken it without telling her. She felt so bad that she refunded the full amount and even told me to keep the machine for parts.", '바로 메시지를 보냈는데, 솔직히 차단당할 줄 알았어요. 그런데 놀랍게도 사과하더라고요. 남편이 말도 없이 고장 낸 것 같다고요. 너무 미안해하면서 전액 환불해 주고, 머신은 부품용으로 가지라고까지 했어요.'],
+      ['Conclusion', "So it ended well, but I learned my lesson. Now, whenever I buy something used, I always ask the seller to show me it works before I pay.", '결국 잘 끝났지만 교훈을 얻었어요. 이제 중고로 뭘 살 땐 돈 내기 전에 작동하는 걸 꼭 보여달라고 해요.']
+    ],
+    v: [['secondhand', '중고의'], ['turn out to be', '알고 보니 ~이다'], ['brand-new', '새것인'], ['jump at it', '(기회를) 덥석 잡다'], ['plug in', '전원을 꽂다'], ['block', '차단하다'], ['must have p.p.', '~했음이 틀림없다'], ['feel bad', '미안해하다'], ['refund the full amount', '전액 환불하다'], ['for parts', '부품용으로'], ['learn my lesson', '교훈을 얻다']]
+  }]
+},
+{
+  id: 'rp-travel', group: '롤플레이', icon: '🧳', title: '여행 예약 세트',
+  desc: '여행사·호텔에 문의(11) → 항공편 취소 등 여행 문제(12) → 여행 계획이 틀어진 경험(13). 여행 서베이를 고르면 특히 자주 나와요.',
+  items: [{
+    t: 'RP11 질문', q: "I'd like to give you a situation and ask you to act it out. You are planning a trip and want to book a package tour. Call a travel agency and ask three or four questions about the tour.",
+    qk: '상황극을 해주세요. 여행을 계획 중이고 패키지 투어를 예약하려 합니다. 여행사에 전화해 투어에 대해 3~4가지 질문하세요.',
+    tip: '부모님 여행이라는 "이유"를 붙이면 질문이 자연스러워져요(일정 강도, 취소 규정). 대답을 받을 때마다 "Good to know" 같은 반응 넣기.',
+    p: [
+      ['Opening', "Hello, is this Happy Travel? Hi, I saw your ad for the five-day Vietnam package, and I'm thinking of booking it for my parents' anniversary. I just have a few questions.", '여보세요, 해피여행사죠? 안녕하세요, 5일짜리 베트남 패키지 광고를 봤는데, 부모님 결혼기념일 선물로 예약할까 해서요. 몇 가지만 여쭤볼게요.'],
+      ['Q1', "First, what exactly is included in the price? Does it cover flights, hotels, and meals? Oh, everything except two dinners? Okay, that's good to know.", '먼저 가격에 정확히 뭐가 포함돼 있나요? 항공, 호텔, 식사까지 다 포함인가요? 아, 저녁 두 번 빼고 다요? 네, 알아두면 좋겠네요.'],
+      ['Q2', "Second, my parents are in their sixties, so I'm a little worried about the schedule. Is there a lot of walking or are there early mornings? Mostly bus tours and free time in the afternoons? Perfect, that sounds manageable for them.", '두 번째로, 부모님이 60대셔서 일정이 좀 걱정돼요. 많이 걷거나 아침 일찍 일어나야 하나요? 주로 버스 투어고 오후엔 자유 시간이요? 완벽해요, 부모님이 충분히 하실 만하겠네요.'],
+      ['Q3', "And what's your cancellation policy? My dad's health can be a little unpredictable. A full refund up to two weeks before departure? Great, that gives me some peace of mind.", '그리고 취소 규정은 어떻게 되나요? 아버지 건강이 좀 예측이 안 돼서요. 출발 2주 전까지 전액 환불이요? 좋네요, 마음이 좀 놓여요.'],
+      ['Wrap-up', "Alright, that answers everything. Could you email me the full itinerary? I'll talk it over with my parents and call you back tomorrow to book. Thanks a lot!", '네, 궁금한 건 다 해결됐어요. 전체 일정표를 이메일로 보내주시겠어요? 부모님이랑 상의해 보고 내일 다시 전화해서 예약할게요. 정말 감사해요!']
+    ],
+    v: [['package tour', '패키지 여행'], ["I'm thinking of ~ing", '~할까 생각 중이다'], ['what exactly is included', '정확히 무엇이 포함되나요'], ['cover', '(비용을) 포함하다'], ["that's good to know", '알아두면 좋겠네요'], ['manageable', '감당할 만한'], ['cancellation policy', '취소 규정'], ['unpredictable', '예측할 수 없는'], ['departure', '출발'], ['peace of mind', '마음의 평화, 안심'], ['talk it over', '상의하다'], ['call you back', '다시 전화하다']]
+  }, {
+    t: 'RP12 해결', q: "I'm sorry, but there is a problem you need to resolve. The day before your trip, you find out that your flight has been canceled. Call the travel agency, explain the situation, and suggest two or three alternatives.",
+    qk: '해결해야 할 문제가 있습니다. 여행 전날 항공편이 취소된 것을 알게 됐습니다. 여행사에 전화해 상황을 설명하고 2~3가지 대안을 제시하세요.',
+    tip: '대안 1(다른 항공편) → 불가 → 대안 2(일정 연기) 수락. 불가 이유를 듣고 "That\'s out of everyone\'s hands"처럼 이해하는 반응이 성숙해 보여요.',
+    p: [
+      ['Opening', "Hi, this is Jihoon again. I booked the Vietnam package for my parents, leaving tomorrow morning. But I just got a text from the airline saying our flight's been canceled because of a typhoon. My parents have already packed, and they're really disappointed, so I need to figure something out fast.", '안녕하세요, 지훈입니다. 부모님 베트남 패키지 예약했던 사람인데, 내일 아침 출발이에요. 그런데 방금 항공사에서 태풍 때문에 비행기가 취소됐다는 문자를 받았어요. 부모님은 벌써 짐을 다 싸셨고 정말 실망하셔서, 빨리 방법을 찾아야 해요.'],
+      ['Suggestion 1', "Is there any chance you could put us on another flight tomorrow, maybe with a different airline? Oh, all flights to Da Nang are canceled because of the storm? Hmm, I see. That's out of everyone's hands, I guess.", '혹시 내일 다른 항공사 비행기라도 태워주실 수 있을까요? 아, 태풍 때문에 다낭행은 전부 결항이라고요? 음, 알겠어요. 그건 누구도 어쩔 수 없는 거네요.'],
+      ['Suggestion 2', "Then how about pushing the whole trip back a few days? If we could leave this Saturday instead, that would still work for my parents. Oh, you can move everything to Saturday with no extra charge? That would be amazing.", '그럼 여행 전체를 며칠 미루는 건 어떨까요? 대신 이번 토요일에 출발할 수 있으면 부모님도 괜찮으실 거예요. 아, 추가 요금 없이 전부 토요일로 옮겨주실 수 있다고요? 그럼 정말 좋죠.'],
+      ['Wrap-up', "Okay, let's do that. Could you email me the new flight times and the hotel confirmation? I'll let my parents know right away. Thank you so much. You really saved the day.", '네, 그렇게 해주세요. 새 비행 시간이랑 호텔 확정 내역을 이메일로 보내주시겠어요? 바로 부모님께 알려드릴게요. 정말 감사해요. 덕분에 살았어요.']
+    ],
+    v: [['leave', '출발하다'], ['figure something out', '방법을 찾다'], ['is there any chance', '혹시 ~할 수 있을까요'], ['put us on', '(항공편에) 태워주다'], ["out of everyone's hands", '누구도 어쩔 수 없는'], ['push back', '미루다'], ['extra charge', '추가 요금'], ['confirmation', '예약 확인(서)'], ['let ~ know', '~에게 알리다'], ['save the day', '위기를 해결하다, 살려주다']]
+  }, {
+    t: 'RP13 경험', q: "That's the end of the situation. Have you ever had a problem with your travel plans, like a canceled flight or a missed train? Tell me what happened and how you handled it.",
+    qk: '상황극이 끝났습니다. 항공편 취소나 기차를 놓치는 등 여행 계획에 문제가 생긴 적이 있나요? 무슨 일이 있었고 어떻게 대처했는지 말해주세요.',
+    tip: '"완전히 내 잘못"이라고 솔직하게 시작하면 MP가 강해져요. 평소 느긋한 친구가 더 당황한 모습(타인)과 나의 침착함의 대조가 포인트.',
+    p: [
+      ['MP', "Yes, two years ago, I missed my flight home from Bangkok, and it was completely my fault.", '네, 2년 전에 방콕에서 귀국 비행기를 놓쳤는데, 완전히 제 잘못이었어요.'],
+      ['Body', "It was the last day of my trip, and my flight was at 11 p.m. I thought I had tons of time, so I went for one last massage and dinner with my friend. But we totally underestimated the traffic. Bangkok traffic is insane in the evening. We were stuck in a taxi for almost two hours, and by the time we got to the airport, the check-in counter had closed. I just stood there staring at the screen, in total shock.", '여행 마지막 날이었고 비행기는 밤 11시였어요. 시간이 엄청 많은 줄 알고 친구랑 마지막으로 마사지 받고 저녁을 먹었어요. 그런데 교통 체증을 완전히 얕봤어요. 방콕 저녁 교통은 정말 미쳤거든요. 택시에 거의 두 시간 갇혀 있었고, 공항에 도착했을 땐 체크인 카운터가 닫혀 있었어요. 완전 충격받아서 화면만 멍하니 보고 서 있었어요.'],
+      ['Body', "My friend, who's usually super laid-back, actually started panicking more than me, which weirdly made me calm down. I went to the airline counter, and luckily, they put me on the next morning's flight for a fee of about a hundred dollars. We spent the night at a cheap hotel near the airport.", '평소 엄청 느긋한 친구가 오히려 저보다 더 당황하기 시작했는데, 이상하게 그게 저를 진정시켰어요. 항공사 카운터에 갔더니 다행히 수수료 10만 원 정도에 다음 날 아침 비행기로 바꿔줬어요. 그날 밤은 공항 근처 싼 호텔에서 묵었어요.'],
+      ['Conclusion', "I had to call my boss and tell him I'd be a day late, which was super embarrassing. Since then, I always leave for the airport at least four hours early. My friends make fun of me, but I don't care.", '팀장님께 전화해서 하루 늦는다고 말해야 했는데, 정말 창피했어요. 그 후로는 항상 최소 네 시간 일찍 공항으로 출발해요. 친구들이 놀리지만 상관 안 해요.']
+    ],
+    v: [['my fault', '내 잘못'], ['underestimate', '과소평가하다, 얕보다'], ['insane', '말도 안 되는, 미친'], ['stuck in', '~에 갇힌'], ['by the time', '~할 무렵에는'], ['in total shock', '완전 충격받은'], ['laid-back', '느긋한'], ['weirdly', '이상하게도'], ['for a fee', '수수료를 내고'], ['make fun of', '놀리다']]
+  }]
+},
+{
+  id: 'rp-friend', group: '롤플레이', icon: '📷', title: '친구 부탁 세트',
+  desc: '친구에게 물건 빌리기(11) → 빌린 물건을 망가뜨림(12: 사과 + 수리/새 제품 제안) → 빌린 물건 관련 경험(13). 사과 표현이 핵심.',
+  items: [{
+    t: 'RP11 질문', q: "I'd like to give you a situation and ask you to act it out. Your friend just bought a new camera, and you want to borrow it for your trip. Call your friend and ask three or four questions about the camera.",
+    qk: '상황극을 해주세요. 친구가 새 카메라를 샀고, 당신은 여행 때 빌리고 싶습니다. 친구에게 전화해 카메라에 대해 3~4가지 질문하세요.',
+    tip: '친구와의 통화는 캐주얼한 말투(Hey, Do you have a sec?)로 톤을 바꿔야 자연스러워요. 부탁 → 고마움 → 질문 → 보답 약속 순서.',
+    p: [
+      ['Opening', "Hey, Sujin! It's me. Do you have a sec? So, I heard you got a new camera. I'm going to Jeju next weekend, and I was wondering if I could borrow it. I'll be super careful, I promise.", '수진아! 나야. 잠깐 시간 돼? 너 새 카메라 샀다며. 나 다음 주말에 제주도 가는데, 혹시 빌릴 수 있을까 해서. 진짜 조심해서 쓸게, 약속해.'],
+      ['Q1', "Really? You're okay with that? Thank you so much! So first, is it hard to use? I've never used a professional camera before. Oh, it has an auto mode? Okay, good. That makes it easier.", '정말? 괜찮아? 진짜 고마워! 그럼 먼저, 쓰기 어려워? 나 전문가용 카메라는 한 번도 안 써봤거든. 아, 자동 모드가 있어? 오케이, 다행이다. 그럼 쉽겠네.'],
+      ['Q2', "And what about the battery? How many pictures can I take on one charge? About five hundred? Okay, then I'll bring the charger just in case.", '그리고 배터리는? 한 번 충전하면 몇 장 찍을 수 있어? 500장 정도? 오케이, 그럼 혹시 모르니 충전기도 챙길게.'],
+      ['Q3', "Oh, and is there anything I should be careful about? Like, is it waterproof? Not at all? Okay, then I'll definitely keep it away from the beach.", '아, 그리고 조심해야 할 거 있어? 예를 들어 방수 돼? 전혀 안 된다고? 알았어, 그럼 바닷가 근처엔 절대 안 가져갈게.'],
+      ['Wrap-up', "Thanks again, you're the best. Can I pick it up Thursday after work? Great. I'll buy you dinner when I get back, and I'll show you all the pictures!", '다시 한번 고마워, 역시 너밖에 없다. 목요일 퇴근하고 가지러 가도 돼? 좋아. 돌아와서 저녁 살게, 사진도 다 보여줄게!']
+    ],
+    v: [['Do you have a sec?', '잠깐 시간 돼?'], ['I was wondering if I could', '혹시 ~해도 될까 해서'], ['borrow', '빌리다'], ["you're okay with that?", '괜찮아?'], ['on one charge', '한 번 충전으로'], ['just in case', '혹시 모르니까'], ['waterproof', '방수의'], ['keep ~ away from', '~을 ...에서 멀리하다'], ['pick up', '가지러 가다'], ["you're the best", '역시 최고야']]
+  }, {
+    t: 'RP12 해결', q: "I'm sorry, but there is a problem you need to resolve. While you were on your trip, you dropped your friend's camera and broke it. Call your friend, explain what happened, and offer two or three solutions.",
+    qk: '해결해야 할 문제가 있습니다. 여행 중 친구의 카메라를 떨어뜨려 망가뜨렸습니다. 친구에게 전화해 무슨 일이 있었는지 설명하고 2~3가지 해결책을 제시하세요.',
+    tip: '진심 어린 사과 + 구체적 경위 + 책임지는 태도. 대안 1(수리)이 친구 사정(동생 결혼식) 때문에 안 되는 흐름이 자연스러운 상호작용을 보여줘요.',
+    p: [
+      ['Opening', "Hey, Sujin, it's me. Um, I have some really bad news, and I feel terrible about it. Yesterday, I was taking pictures on a rocky beach, and I slipped. The camera fell out of my hands and hit a rock. Now the lens won't open, and the screen is cracked. I'm so, so sorry.", '수진아, 나야. 음, 정말 안 좋은 소식이 있는데, 너무 미안해. 어제 바위 많은 해변에서 사진 찍다가 미끄러졌어. 카메라가 손에서 떨어져서 바위에 부딪혔어. 지금 렌즈가 안 열리고 화면도 깨졌어. 진짜, 진짜 미안해.'],
+      ['Suggestion 1', "So I was thinking I could take it to the official service center and pay for the repair. Oh, you already called them, and they said parts for this model take two months? Oh no. And you need it for your sister's wedding next month. That's not going to work, then.", '그래서 공식 서비스센터에 맡기고 수리비는 내가 낼까 생각했어. 아, 벌써 전화해 봤는데 이 모델 부품이 두 달 걸린대? 이런. 다음 달 동생 결혼식 때 필요하잖아. 그럼 그건 안 되겠다.'],
+      ['Suggestion 2', "Okay, then let me just buy you a brand-new one, the exact same model. I'll order it today so you'll have it before the wedding. No, no, I insist. It's totally my fault. Really? You'll let me? Thank you for understanding.", '그럼 그냥 내가 똑같은 모델로 새 걸 사줄게. 오늘 주문하면 결혼식 전에 받을 수 있을 거야. 아니야, 아니야, 꼭 그렇게 할게. 완전히 내 잘못이잖아. 정말? 그렇게 해도 돼? 이해해 줘서 고마워.'],
+      ['Wrap-up', "I'll send you the order confirmation tonight. And I'm still buying you that dinner, okay? Again, I'm really sorry. I'll be way more careful next time, if there is a next time!", '오늘 밤에 주문 내역 보내줄게. 그리고 저녁은 그래도 살 거야, 알았지? 다시 한번 정말 미안해. 다음엔 훨씬 조심할게, 다음 기회가 있다면 말이야!']
+    ],
+    v: [['I feel terrible', '너무 미안하다(마음이 안 좋다)'], ['rocky', '바위가 많은'], ['slip', '미끄러지다'], ["won't open", '(아무리 해도) 안 열린다'], ['pay for the repair', '수리비를 내다'], ['parts', '부품'], ["that's not going to work", '그건 안 되겠다'], ['the exact same model', '똑같은 모델'], ['I insist', '꼭 그렇게 할게요'], ['order confirmation', '주문 확인 내역']]
+  }, {
+    t: 'RP13 경험', q: "That's the end of the situation. Have you ever damaged or lost something you borrowed from someone? Tell me what happened and how you handled it.",
+    qk: '상황극이 끝났습니다. 누군가에게 빌린 물건을 망가뜨리거나 잃어버린 적이 있나요? 무슨 일이 있었고 어떻게 대처했는지 말해주세요.',
+    tip: '숨길까 고민(내적 갈등) → 솔직하게 고백 → 아빠의 의외의 반응(타인의 감정). "would have p.p." 가정법이 고급 문법 포인트.',
+    p: [
+      ['MP', "Yes, about three years ago, I borrowed my dad's car for a weekend and scratched it badly. Telling him was one of the hardest conversations of my life.", '네, 3년 전쯤 주말 동안 아빠 차를 빌렸는데 크게 긁었어요. 아빠한테 말하는 게 인생에서 가장 힘든 대화 중 하나였어요.'],
+      ['Body', "My dad loves that car. He washes it every Sunday, and he only agreed to lend it to me because I begged him. On the last day, I was parking in a really narrow underground garage, and I scraped the side against a pillar. When I got out and saw the long white scratch, my stomach just dropped.", '아빠는 그 차를 정말 아끼세요. 매주 일요일 세차하시고, 제가 사정사정해서 겨우 빌려주신 거였어요. 마지막 날 정말 좁은 지하주차장에 주차하다가 옆면을 기둥에 긁었어요. 내려서 길게 난 하얀 스크래치를 봤을 때 심장이 쿵 내려앉았어요.'],
+      ['Body', "I seriously thought about getting it fixed secretly before returning it, but that would have taken a week. So I just went home and told him the truth. At first, he was quiet, which was even scarier than yelling. Then he sighed and said, 'I'm glad you're okay, and I'm glad you didn't hide it.' I paid for the repairs with my own money, which took most of my savings.", '돌려드리기 전에 몰래 고칠까 진지하게 생각했는데, 그러면 일주일은 걸렸을 거예요. 그래서 그냥 집에 가서 사실대로 말씀드렸어요. 처음엔 아무 말씀 없으셨는데, 그게 소리 지르는 것보다 더 무서웠어요. 그러다 한숨을 쉬시더니 "네가 안 다쳐서 다행이고, 숨기지 않아서 다행이다"라고 하셨어요. 수리비는 제 돈으로 냈는데, 모아둔 돈 대부분이 들었어요.'],
+      ['Conclusion', "Looking back, I'm glad I was honest. My dad still lends me his car, but now he always reminds me, 'Watch out for pillars.'", '돌이켜보면 솔직하게 말하길 잘했어요. 아빠는 아직도 차를 빌려주시지만, 이제 항상 "기둥 조심해라"라고 하세요.']
+    ],
+    v: [['lend', '빌려주다'], ['beg', '애원하다, 사정하다'], ['narrow', '좁은'], ['scrape A against B', 'A를 B에 긁다'], ['pillar', '기둥'], ['my stomach dropped', '심장이 쿵 내려앉았다'], ['get it fixed', '수리를 맡기다'], ['would have p.p.', '~했을 것이다'], ['sigh', '한숨 쉬다'], ['savings', '저축한 돈'], ['watch out for', '~을 조심하다']]
+  }]
+},
+{
+  id: 'rp-eva', group: '롤플레이', icon: '🙋', title: 'Eva에게 질문하기',
+  desc: '"저도 ~해요. 저에게 질문해 보세요" 유형. 11번 또는 콤보 중간에 나와요. 질문 사이사이 내 의견을 한 줄씩 넣으면 일방적인 나열이 되지 않아요.',
+  items: [{
     t: 'RP11 질문', q: 'I also enjoy watching movies. Ask me three or four questions about the movies I like.',
     qk: '저도 영화 보는 걸 좋아해요. 제가 좋아하는 영화에 대해 3~4가지 질문해 보세요.',
     tip: 'Eva에게 질문하기 유형(주로 11번 또는 7·10번). 질문 사이에 내 의견을 한 줄씩 끼우면 일방적인 질문 나열이 아니게 돼요.',
@@ -388,6 +510,30 @@ window.TOPICS = [
       ['Wrap-up', "Oh, and one more thing. What's the best movie you've seen recently? I'm always looking for recommendations. Maybe we have similar taste!", '아, 하나 더요. 최근에 본 최고의 영화는 뭐예요? 늘 추천을 찾고 있거든요. 우리 취향이 비슷할지도 몰라요!']
     ],
     v: [['taste in movies', '영화 취향'], ['be into', '~을 좋아하다'], ['more of a ~ person', '~쪽에 더 가까운 사람'], ['no matter what', '무조건'], ["I'm curious about", '~이 궁금하다'], ['lately', '최근에'], ['recommendations', '추천'], ['similar taste', '비슷한 취향']]
+  }, {
+    t: 'RP11 질문', q: 'I live in a house in the suburbs. Ask me three or four questions about my house.',
+    qk: '저는 교외의 주택에 살아요. 제 집에 대해 3~4가지 질문해 보세요.',
+    tip: '"나는 도시 아파트에 살아서 궁금하다"처럼 질문하는 이유를 붙이면 대조가 생겨요. 장점과 불편한 점을 함께 묻는 질문이 고급스러워요.',
+    p: [
+      ['Opening', "Oh, you live in a house in the suburbs? That sounds really nice. Since I live in an apartment in the city, I'm really curious about it.", '아, 교외 주택에 사세요? 정말 좋겠네요. 저는 도시 아파트에 살아서 정말 궁금해요.'],
+      ['Q1', "First of all, what does your house look like? Is it a big two-story house, or something cozier? And do you have a backyard? I've always dreamed of having a backyard.", '먼저 집이 어떻게 생겼어요? 큰 2층 집인가요, 아니면 좀 더 아담한 집인가요? 그리고 뒷마당이 있어요? 저는 늘 뒷마당 있는 집을 꿈꿨거든요.'],
+      ['Q2', "And how long have you lived there? Did you grow up in that house, or did you move there recently?", '그리고 거기서 얼마나 사셨어요? 그 집에서 자라셨어요, 아니면 최근에 이사하셨어요?'],
+      ['Q3', "I'm also wondering what you like most about living in the suburbs. Is it the peace and quiet? And on the other hand, is there anything inconvenient, like the commute into the city?", '교외에 사는 것의 가장 좋은 점이 뭔지도 궁금해요. 평화롭고 조용한 거요? 반대로 도시로 출퇴근하는 것처럼 불편한 점은 없나요?'],
+      ['Wrap-up', "Oh, and one last thing. What's your favorite room in your house, and why? I'd love to hear all about it. Maybe someday I'll move to the suburbs too!", '아, 마지막으로 하나만요. 집에서 제일 좋아하는 방은 어디고, 왜 좋아하세요? 다 듣고 싶어요. 언젠가 저도 교외로 이사 갈지도 모르잖아요!']
+    ],
+    v: [['suburbs', '교외'], ["I'm really curious about", '~이 정말 궁금하다'], ['two-story', '2층짜리의'], ['backyard', '뒷마당'], ["I've always dreamed of", '늘 ~을 꿈꿔왔다'], ['grow up', '자라다'], ['peace and quiet', '평화와 고요'], ['inconvenient', '불편한'], ["I'd love to hear all about it", '다 듣고 싶어요']]
+  }, {
+    t: 'RP11 질문', q: 'I like to travel too. Ask me three or four questions about my trips.',
+    qk: '저도 여행을 좋아해요. 제 여행에 대해 3~4가지 질문해 보세요.',
+    tip: '선택형 질문(the food, the people, or the scenery?)을 섞으면 질문이 구체적이고 길어져요. 마무리는 추천 요청으로 대화를 이어가는 느낌을.',
+    p: [
+      ['Opening', "Oh, you like traveling too? That's great. Traveling is one of my favorite things, so I'd love to ask you a few questions.", '아, 여행 좋아하세요? 좋네요. 여행은 제가 제일 좋아하는 것 중 하나라서 몇 가지 여쭤보고 싶어요.'],
+      ['Q1', "First, where's the best place you've ever been? And what made it so special? Was it the food, the people, or the scenery?", '먼저 지금까지 가본 곳 중 최고는 어디예요? 그리고 뭐가 그렇게 특별했어요? 음식, 사람, 아니면 풍경이요?'],
+      ['Q2', "Second, who do you usually travel with? Do you go with family or friends, or do you prefer traveling solo? Personally, I've never tried traveling alone, but I've always wanted to.", '두 번째로, 보통 누구랑 여행 가세요? 가족이나 친구랑 가세요, 아니면 혼자 여행하는 걸 좋아하세요? 저는 혼자 여행을 한 번도 안 해봤는데 늘 해보고 싶었어요.'],
+      ['Q3', "And how do you usually plan your trips? Are you the type who plans every detail, or do you just go with the flow? I'm a huge planner myself, so I'm curious.", '그리고 여행 계획은 보통 어떻게 세우세요? 하나하나 다 계획하는 타입이에요, 아니면 그냥 흘러가는 대로 하세요? 저는 엄청난 계획형이라 궁금해요.'],
+      ['Wrap-up', "Lastly, is there any place you'd recommend for my next trip? I'm thinking somewhere in Europe, but I'm open to anything. Thanks so much!", '마지막으로 제 다음 여행지로 추천해 주실 곳 있어요? 유럽 쪽을 생각 중인데, 어디든 열려 있어요. 정말 감사해요!']
+    ],
+    v: [["the best place you've ever been", '가본 곳 중 최고의 장소'], ['scenery', '풍경'], ['travel solo', '혼자 여행하다'], ["I've always wanted to", '늘 해보고 싶었다'], ['plan every detail', '하나하나 다 계획하다'], ['go with the flow', '흘러가는 대로 하다'], ['a huge planner', '엄청난 계획형'], ["I'm open to anything", '뭐든 열려 있어요']]
   }]
 },
 {
@@ -715,8 +861,8 @@ window.TOPICS = [
   }]
 },
 {
-  id: 'advanced', group: '어드밴스', icon: '🧠', title: '어드밴스 (14~15번)',
-  desc: '14번: 과거-현재 비교 (Time) 또는 A vs B 비교 (Non-Time). 15번: 사회적 이슈·우려. 의견 + 근거 + 예시 + 결론.',
+  id: 'adv14', group: '어드밴스', icon: '⚖️', title: '14번 · 비교/변화',
+  desc: 'Time 유형: General MP → Past → Present → Conclusion. Non-Time 유형: General MP → A → B → Conclusion. 개인 경험을 근거로 넣으면 추상적인 주제도 생생해져요.',
   items: [{
     t: '이슈', q: 'What kinds of concerns do people have about internet use? How have these concerns changed over time?',
     qk: '인터넷 사용에 대해 사람들은 어떤 우려를 갖고 있나요? 이런 우려는 시간이 지나며 어떻게 변했나요?',
@@ -729,6 +875,55 @@ window.TOPICS = [
     ],
     v: [['it goes without saying that', '~은 말할 필요도 없다'], ['come with', '~에 따르다, 수반되다'], ['learn the hard way', '호되게 겪고 배우다'], ['lecture', '잔소리하다, 훈계하다'], ['two-factor verification', '2단계 인증'], ['get hacked', '해킹당하다'], ['personal data', '개인 정보'], ['shift from A to B', 'A에서 B로 옮겨가다'], ['transparent', '투명한']]
   }, {
+    t: '비교', q: 'How has the way people communicate changed compared to the past? Talk about the technology people use to communicate.',
+    qk: '사람들이 소통하는 방식은 과거와 비교해 어떻게 변했나요? 소통에 쓰는 기술에 대해 말해주세요.',
+    tip: 'Time 유형. Past에 어린 시절 집 전화 에피소드(구체적 장면)를, Present에 사촌의 "전화 공포"(타인)를 넣어 대조를 선명하게.',
+    p: [
+      ['MP', "I think the way people communicate has changed completely, mostly because of smartphones. We text way more than we talk now.", '사람들의 소통 방식은 주로 스마트폰 때문에 완전히 바뀌었다고 생각해요. 이제는 통화보다 문자를 훨씬 많이 하죠.'],
+      ['Past', "When I was in elementary school, my family had one landline phone in the living room. If I wanted to call a friend, I had to call their house, and usually their mom picked up. I'd have to say, 'Hello, this is Jihoon. Is Minsu home?' It was so nerve-racking! And if you made plans, you just had to show up on time, because there was no way to text 'running late.'", '초등학생 때 우리 집엔 거실에 집 전화가 한 대 있었어요. 친구한테 전화하려면 친구 집으로 걸어야 했고, 보통 친구 엄마가 받으셨어요. "안녕하세요, 지훈인데요. 민수 집에 있어요?"라고 해야 했죠. 정말 떨렸어요! 그리고 약속을 잡으면 그냥 제시간에 나가야 했어요. "좀 늦어"라고 문자 보낼 방법이 없었으니까요.'],
+      ['Present', "These days, almost everyone communicates through messaging apps like KakaoTalk. We send texts, emojis, and voice messages all day long, and you can talk to ten people in a group chat at once. It's super convenient. But the funny thing is, a lot of young people now hate phone calls. My younger cousin told me she gets anxious when her phone rings, so she just lets it go to voicemail.", '요즘은 거의 모두가 카카오톡 같은 메신저 앱으로 소통해요. 하루 종일 문자, 이모티콘, 음성 메시지를 보내고, 단톡방에선 열 명과 동시에 대화할 수 있어요. 정말 편리하죠. 그런데 재밌는 건 요즘 젊은 사람들이 전화를 싫어한다는 거예요. 제 어린 사촌은 전화가 울리면 불안해서 그냥 음성사서함으로 넘긴대요.'],
+      ['Conclusion', "So communication has become faster and easier, but I feel like we've lost some of the personal touch. Sometimes I miss just hearing someone's voice.", '그래서 소통은 더 빠르고 쉬워졌지만, 인간적인 느낌은 좀 잃은 것 같아요. 가끔은 그냥 누군가의 목소리를 듣는 게 그리워요.']
+    ],
+    v: [['landline', '유선 전화, 집 전화'], ['pick up', '(전화를) 받다'], ['nerve-racking', '조마조마한, 긴장되는'], ['show up', '나타나다'], ['running late', '좀 늦어지는'], ['all day long', '하루 종일'], ['at once', '동시에'], ['anxious', '불안한'], ['go to voicemail', '음성사서함으로 넘어가다'], ['personal touch', '인간적인 느낌']]
+  }, {
+    t: '비교', q: 'How has the way people work in your country changed compared to the past? What are the biggest differences?',
+    qk: '당신 나라 사람들의 일하는 방식은 과거와 비교해 어떻게 변했나요? 가장 큰 차이는 무엇인가요?',
+    tip: '직장인 설정에 딱 맞는 Time 유형. 아빠 세대(Past) vs 우리 팀(Present)으로 대조하고, 결론에서 단점도 하나 인정하면 균형 잡힌 답변이 돼요.',
+    p: [
+      ['MP', "The biggest change I've noticed is that work has become much more flexible, especially after the pandemic.", '제가 느낀 가장 큰 변화는 특히 팬데믹 이후로 일하는 방식이 훨씬 유연해졌다는 거예요.'],
+      ['Past', "When my dad was working, it was totally normal to stay at the office until ten or eleven at night. Leaving before your boss was seen as rude. And after work, there were company dinners almost every week, with lots of drinking. My dad says he barely saw us on weekdays when we were little.", '아빠가 일하실 땐 밤 10시, 11시까지 회사에 남아 있는 게 완전히 당연했어요. 상사보다 먼저 퇴근하면 무례하다고 여겨졌죠. 그리고 퇴근 후엔 거의 매주 술을 많이 마시는 회식이 있었어요. 아빠는 우리가 어렸을 때 평일엔 우리 얼굴을 거의 못 봤다고 하세요.'],
+      ['Present', "Now, things are really different. There's a 52-hour limit on the work week, and a lot of companies, including mine, let people work from home a couple of days a week. Young employees also care much more about work-life balance. On my team, people leave right at six, and nobody thinks it's rude. Company dinners still happen, but they're shorter, and nobody forces you to drink.", '지금은 정말 달라요. 주 52시간 상한제가 있고, 저희 회사를 포함해 많은 회사가 주 2회 정도 재택근무를 허용해요. 젊은 직원들은 워라밸도 훨씬 중요하게 생각해요. 저희 팀은 6시 땡 하면 퇴근하는데 아무도 무례하다고 생각 안 해요. 회식은 아직 있지만 더 짧아졌고, 아무도 술을 강요하지 않아요.'],
+      ['Conclusion', "Of course, it's not perfect. Some people find it hard to separate work and home when they work remotely. But overall, I think it's a really positive change.", '물론 완벽하진 않아요. 원격 근무를 하면 일과 집을 분리하기 어렵다는 사람들도 있어요. 하지만 전체적으로 정말 긍정적인 변화라고 생각해요.']
+    ],
+    v: [['flexible', '유연한'], ['be seen as', '~로 여겨지다'], ['rude', '무례한'], ['company dinner', '회식'], ['barely', '거의 ~않다'], ['work from home', '재택근무하다'], ['work-life balance', '워라밸, 일과 삶의 균형'], ['force', '강요하다'], ['separate A and B', 'A와 B를 분리하다'], ['work remotely', '원격 근무하다']]
+  }, {
+    t: '비교', q: 'Compare living in a big city with living in the countryside. What are the advantages and disadvantages of each?',
+    qk: '대도시에 사는 것과 시골에 사는 것을 비교해 주세요. 각각의 장단점은 무엇인가요?',
+    tip: 'Non-Time 유형: General MP → A(도시) → B(시골) → Conclusion. A와 B를 같은 기준(편의·비용·환경·의료)으로 맞대응시키세요.',
+    p: [
+      ['MP', "City life versus country life? Well, they're like two completely different worlds, and I've actually experienced both.", '도시 생활 대 시골 생활이요? 음, 완전히 다른 두 세계 같아요. 그리고 저는 둘 다 경험해 봤어요.'],
+      ['A', "Let's start with the city. I live in Seoul now, and the biggest advantage is convenience. Everything is within a ten-minute walk: cafés, hospitals, gyms, subway stations. There are also more job opportunities and cultural events. But it's crowded, noisy, and super expensive. My rent takes almost half my salary.", '도시부터 시작할게요. 저는 지금 서울에 사는데, 가장 큰 장점은 편리함이에요. 카페, 병원, 헬스장, 지하철역까지 다 걸어서 10분 거리예요. 일자리 기회나 문화 행사도 더 많아요. 하지만 붐비고, 시끄럽고, 엄청 비싸요. 월세가 월급의 거의 절반이에요.'],
+      ['B', "Moving on to the countryside. My grandparents lived in a small village, and I spent every summer there as a kid. The air is so clean, it's quiet, and life moves at a much slower pace. Houses are way cheaper too. The downside is that there's not much to do, and you need a car for everything. When my grandpa got sick, the nearest hospital was an hour away, which was really scary.", '시골로 넘어가 볼게요. 조부모님이 작은 마을에 사셔서 어릴 때 여름마다 거기서 지냈어요. 공기가 정말 깨끗하고, 조용하고, 삶의 속도가 훨씬 느려요. 집도 훨씬 싸고요. 단점은 할 게 별로 없고 모든 일에 차가 필요하다는 거예요. 할아버지가 편찮으셨을 때 가장 가까운 병원이 한 시간 거리여서 정말 무서웠어요.'],
+      ['Conclusion', "So for now, the city suits me better because of my job. But honestly, when I retire, I'd love to move to the countryside and grow my own vegetables.", '그래서 지금은 일 때문에 도시가 더 잘 맞아요. 하지만 솔직히 은퇴하면 시골로 가서 채소를 직접 기르며 살고 싶어요.']
+    ],
+    v: [['two completely different worlds', '완전히 다른 두 세계'], ['within a ten-minute walk', '걸어서 10분 이내'], ['job opportunities', '일자리 기회'], ['rent', '월세, 집세'], ['at a slower pace', '더 느린 속도로'], ['the downside', '단점'], ["there's not much to do", '할 게 별로 없다'], ['the nearest', '가장 가까운'], ['suit', '~에게 맞다'], ['retire', '은퇴하다']]
+  }, {
+    t: '비교', q: 'Compare traveling alone with traveling with friends or family. What are the differences between the two?',
+    qk: '혼자 여행하는 것과 친구나 가족과 여행하는 것을 비교해 주세요. 둘의 차이점은 무엇인가요?',
+    tip: 'Non-Time 유형. 각 쪽에 "장점 → But 단점"을 넣어 이중 대조를 만들고, 결론은 "상황에 따라 다르다 + 내 기준"으로 마무리.',
+    p: [
+      ['MP', "Traveling alone versus traveling with others? I've done both, and honestly, they're totally different experiences.", '혼자 여행 대 같이 여행이요? 둘 다 해봤는데, 솔직히 완전히 다른 경험이에요.'],
+      ['A', "When you travel with friends or family, it's just more fun. You can share meals, take pictures of each other, and laugh about stuff together. It also feels safer, and you can split costs like taxis and hotel rooms. But the problem is, you always have to compromise. On my last trip with friends, we argued for thirty minutes about where to eat dinner.", '친구나 가족과 여행하면 그냥 더 재밌어요. 같이 밥 먹고, 서로 사진 찍어주고, 같이 웃을 수 있죠. 더 안전하게 느껴지고, 택시나 호텔 방 같은 비용도 나눌 수 있어요. 하지만 문제는 항상 타협해야 한다는 거예요. 지난번 친구들과 여행에선 저녁 메뉴 정하는 데 30분을 싸웠어요.'],
+      ['B', "Traveling alone is the complete opposite. You have total freedom. You can wake up whenever you want and change your plans on a whim. When I went to Osaka by myself last year, I spent four hours in a bookstore, and nobody complained. The downside is that it can get lonely, especially at dinner, and it costs more.", '혼자 여행은 정반대예요. 완전한 자유가 있어요. 원할 때 일어나고 즉흥적으로 계획을 바꿀 수 있어요. 작년에 혼자 오사카에 갔을 때 서점에서 네 시간을 보냈는데 아무도 불평 안 했어요. 단점은 특히 저녁 먹을 때 외로울 수 있고, 돈이 더 든다는 거예요.'],
+      ['Conclusion', "So I think it depends on what you want. If I want to relax and have fun, I go with friends. But if I want to recharge and think, I go alone.", '그래서 원하는 게 뭐냐에 달린 것 같아요. 쉬면서 즐기고 싶으면 친구들과 가고, 재충전하며 생각을 정리하고 싶으면 혼자 가요.']
+    ],
+    v: [['take pictures of each other', '서로 사진 찍어주다'], ['split costs', '비용을 나누다'], ['compromise', '타협하다'], ['argue about', '~에 대해 다투다'], ['the complete opposite', '정반대'], ['total freedom', '완전한 자유'], ['on a whim', '즉흥적으로'], ['by myself', '혼자서'], ['get lonely', '외로워지다'], ['it depends on', '~에 달려 있다']]
+  }]
+},
+{
+  id: 'adv15', group: '어드밴스', icon: '📰', title: '15번 · 사회 이슈',
+  desc: '사회적 이슈·우려 질문. 문제 제시 → 구체적 근거·예시(주변 사람 사례) → 대책·노력 → 내 의견 순서로. 숫자 하나만 넣어도 설득력이 확 올라가요.',
+  items: [{
     t: '이슈', q: 'What are some issues that people in your country are concerned about regarding housing? Why are these issues important?',
     qk: '당신 나라 사람들이 주거와 관련해 우려하는 문제는 무엇인가요? 왜 중요한가요?',
     tip: '15번 이슈: 문제 제시 → 구체적 수치/예시 → 사회적 파급(원인-결과) → 개인 의견. 주변 사람 사례(동료)로 현실감을 더하세요.',
@@ -739,6 +934,39 @@ window.TOPICS = [
       ['Conclusion', "The government has tried supplying more public housing, but it hasn't made much of a difference yet. I really hope they come up with a better solution soon.", '정부가 공공주택을 더 공급하려고 했지만 아직 큰 변화는 없어요. 빨리 더 나은 해결책이 나오길 정말 바라요.']
     ],
     v: [['skyrocketing', '치솟는'], ['more than double', '두 배 넘게 오르다'], ['save every single penny', '한 푼도 안 쓰고 모으다'], ['give up', '포기하다'], ['put off', '미루다'], ['birth rate', '출산율'], ['the gap ~ keeps getting wider', '격차가 계속 벌어지다'], ["make much of a difference", '큰 변화를 가져오다'], ['come up with', '(해결책을) 내놓다']]
+  }, {
+    t: '이슈', q: 'What are some environmental issues that people in your country are concerned about? What is being done to solve them?',
+    qk: '당신 나라 사람들이 우려하는 환경 문제는 무엇인가요? 해결을 위해 어떤 노력을 하고 있나요?',
+    tip: '문제(플라스틱) → 원인(배달·택배) → 놀라운 사실(재활용률) → 대책(규제·제로웨이스트) → 의견. 친구 사례로 개인적 연결고리를.',
+    p: [
+      ['MP', "One of the biggest environmental issues in Korea right now is plastic waste, and honestly, it's gotten a lot worse in recent years.", '지금 한국의 가장 큰 환경 문제 중 하나는 플라스틱 쓰레기예요. 솔직히 최근 몇 년간 훨씬 심해졌어요.'],
+      ['Body', "Since the pandemic, people have been ordering delivery food much more often, and every meal comes in several plastic containers. Plus, online shopping means tons of packaging. Even though Korea has a great recycling system, a lot of plastic can't actually be recycled because it's dirty or mixed with other materials. I was shocked when I read that only a fraction of it actually gets recycled.", '팬데믹 이후 사람들이 배달 음식을 훨씬 자주 시키는데, 한 끼마다 플라스틱 용기가 여러 개 따라와요. 게다가 온라인 쇼핑은 엄청난 포장재를 뜻하죠. 한국 재활용 시스템이 훌륭하긴 해도, 더럽거나 다른 재질과 섞여서 실제로는 재활용 안 되는 플라스틱이 많아요. 실제로 재활용되는 건 극히 일부라는 기사를 읽고 충격받았어요.'],
+      ['Body', "There are some efforts to fix this, though. Cafés can't give out plastic cups to customers drinking inside anymore, and big supermarkets stopped providing plastic bags. Some delivery apps also let you choose 'no disposable utensils.' And a lot of young people are joining the zero-waste movement. My friend even brings her own containers when she gets takeout.", '그래도 해결하려는 노력들이 있어요. 카페는 매장 안에서 마시는 손님에게 더 이상 플라스틱 컵을 줄 수 없고, 대형마트는 비닐봉지 제공을 중단했어요. 일부 배달 앱은 "일회용 수저 안 받기"를 선택할 수 있게 해요. 그리고 많은 젊은이들이 제로웨이스트 운동에 참여하고 있어요. 제 친구는 포장할 때 자기 용기를 가져가기까지 해요.'],
+      ['Conclusion', "I think these are good first steps, but we need stronger rules for companies too, since they produce most of the packaging. Personally, I've started bringing a tumbler everywhere.", '좋은 첫걸음이라고 생각하지만, 포장재 대부분을 만드는 건 기업이니까 기업에 대한 더 강한 규제도 필요해요. 개인적으로 저는 어디든 텀블러를 들고 다니기 시작했어요.']
+    ],
+    v: [['plastic waste', '플라스틱 쓰레기'], ['get worse', '악화되다'], ['come in', '~에 담겨 오다'], ['packaging', '포장재'], ['be mixed with', '~와 섞이다'], ['a fraction of', '~의 극히 일부'], ['give out', '나눠주다'], ['disposable utensils', '일회용 수저'], ['zero-waste movement', '제로웨이스트 운동'], ['takeout', '포장 음식'], ['a good first step', '좋은 첫걸음']]
+  }, {
+    t: '이슈', q: 'What concerns do people have about social media, especially for young people? Why are people worried?',
+    qk: '사람들은 소셜미디어, 특히 젊은 층의 사용에 대해 어떤 우려를 갖고 있나요? 왜 걱정하나요?',
+    tip: '우려를 2~3개(비교·중독·사이버폭력)로 나눠 "Another big concern is"로 연결하세요. 조카 사례(타인의 감정)가 결정적인 디테일.',
+    p: [
+      ['MP', "These days, a lot of people are worried that social media is hurting young people's mental health.", '요즘 많은 사람들이 소셜미디어가 젊은이들의 정신 건강을 해치고 있다고 걱정해요.'],
+      ['Body', "On Instagram or TikTok, everyone posts only the best moments of their lives: fancy trips, perfect bodies, expensive restaurants. So young people constantly compare themselves to others and feel like their own lives aren't good enough. My teenage niece once told me she deleted a photo because it didn't get enough likes. That honestly broke my heart.", '인스타그램이나 틱톡엔 모두가 인생 최고의 순간만 올려요. 화려한 여행, 완벽한 몸매, 비싼 식당이요. 그래서 젊은이들은 끊임없이 남과 자신을 비교하고 자기 삶이 부족하다고 느껴요. 십대 조카가 "좋아요"가 충분히 안 달려서 사진을 지웠다고 한 적이 있어요. 솔직히 마음이 너무 아팠어요.'],
+      ['Body', "Another big concern is addiction. The apps are designed to keep you scrolling, so it's really easy to lose hours without realizing it. Teenagers who spend a lot of time on social media tend to sleep less and have trouble focusing. And then there's cyberbullying, which is especially harmful because it follows you home, twenty-four seven.", '또 다른 큰 우려는 중독이에요. 앱들이 계속 스크롤하게 만들어지도록 설계돼서, 모르는 사이에 몇 시간씩 날리기 정말 쉬워요. 소셜미디어에 시간을 많이 쓰는 십대들은 잠을 덜 자고 집중하기 어려워하는 경향이 있어요. 그리고 사이버 폭력도 있는데, 24시간 내내 집까지 따라오기 때문에 특히 해로워요.'],
+      ['Conclusion', "Some countries are even talking about banning social media for kids under sixteen. I'm not sure a total ban is the answer, but I definitely think parents and schools need to teach kids how to use it in a healthy way.", '어떤 나라들은 16세 미만 아이들의 소셜미디어 사용을 금지하는 것까지 논의하고 있어요. 전면 금지가 답인지는 모르겠지만, 부모와 학교가 아이들에게 건강하게 사용하는 법을 가르쳐야 한다고 확신해요.']
+    ],
+    v: [['mental health', '정신 건강'], ['compare oneself to', '자신을 ~와 비교하다'], ['good enough', '충분히 괜찮은'], ['likes', '좋아요(수)'], ['break my heart', '마음을 아프게 하다'], ['addiction', '중독'], ['keep you scrolling', '계속 스크롤하게 만들다'], ['have trouble ~ing', '~하는 데 어려움을 겪다'], ['cyberbullying', '사이버 폭력'], ['twenty-four seven', '24시간 내내'], ['ban', '금지하다']]
+  }, {
+    t: '이슈', q: 'What are some issues related to travel or tourism in your country? How do they affect people?',
+    qk: '당신 나라의 여행·관광과 관련된 문제는 무엇인가요? 사람들에게 어떤 영향을 주나요?',
+    tip: '개념(오버투어리즘) 정의 → 사례 2개(북촌, 제주)를 다른 각도로 → 지역 주민 친구의 말(타인) → 균형 잡힌 의견. 사례가 구체적일수록 AL.',
+    p: [
+      ['MP', "One issue that's been in the news a lot lately is overtourism, which is when popular places get way too many visitors.", '최근 뉴스에 많이 나오는 문제 중 하나는 오버투어리즘이에요. 인기 있는 곳에 방문객이 지나치게 몰리는 현상이죠.'],
+      ['Body', "A good example is Bukchon Hanok Village in Seoul. It's a traditional neighborhood where people actually live. But thousands of tourists come every day, taking pictures, talking loudly, and sometimes even peeking into people's houses. The residents got so fed up that a lot of them moved out. Now the city has set curfew hours, so tourists can't visit late at night or early in the morning.", '좋은 예가 서울 북촌 한옥마을이에요. 실제로 사람들이 사는 전통 동네예요. 그런데 매일 수천 명의 관광객이 와서 사진 찍고, 시끄럽게 떠들고, 가끔은 남의 집 안을 들여다보기도 해요. 주민들이 너무 지쳐서 많이들 이사를 나갔어요. 지금은 시에서 통행 제한 시간을 정해서, 늦은 밤이나 이른 아침엔 관광객이 방문할 수 없어요.'],
+      ['Body', "Jeju Island has a different problem. So many tourists and new hotels have caused traffic jams, water shortages, and a lot of trash on the beaches. On top of that, housing prices went up, so it's harder for locals to live there. My friend from Jeju says her hometown doesn't feel like home anymore.", '제주도는 또 다른 문제가 있어요. 너무 많은 관광객과 새 호텔들 때문에 교통 체증, 물 부족, 해변 쓰레기 문제가 생겼어요. 게다가 집값이 올라서 현지인들이 살기 더 힘들어졌어요. 제주 출신 친구는 고향이 더 이상 고향 같지 않다고 해요.'],
+      ['Conclusion', "Tourism is obviously great for the economy, but I think we need to find a better balance so that local people don't suffer. As a tourist, I try to be respectful and visit less crowded places.", '관광은 분명 경제에 좋지만, 지역 주민들이 고통받지 않도록 더 나은 균형을 찾아야 한다고 생각해요. 저도 관광객으로서 예의를 지키고 덜 붐비는 곳을 찾아가려고 해요.']
+    ],
+    v: [['overtourism', '과잉 관광'], ['in the news', '뉴스에 나오는'], ['peek into', '~을 들여다보다'], ['residents', '주민'], ['fed up', '진절머리가 난'], ['move out', '이사 나가다'], ['curfew', '통행 제한(시간)'], ['water shortage', '물 부족'], ['locals', '현지인'], ['find a balance', '균형을 찾다'], ['suffer', '고통받다'], ['respectful', '예의를 지키는']]
   }]
 }];
 

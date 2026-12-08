@@ -5,7 +5,8 @@ const S = Object.assign({ fav: [], done: [], lang: 'both', hide: false, rate: 0.
   JSON.parse(localStorage.getItem(KEY) || '{}'));
 const save = () => localStorage.setItem(KEY, JSON.stringify(S));
 // 돌발 주제를 주제별로 나누면서 바뀐 ID로 기존 즐겨찾기·외움 기록을 옮김
-const MOVED = { 'unexpected-0': 'recycle-0', 'unexpected-1': 'weather-0', 'unexpected-2': 'tech-1', 'unexpected-3': 'transport-0' };
+const MOVED = { 'unexpected-0': 'recycle-0', 'unexpected-1': 'weather-0', 'unexpected-2': 'tech-1', 'unexpected-3': 'transport-0',
+  'roleplay-3': 'rp-eva-0', 'advanced-0': 'adv14-0', 'advanced-1': 'adv15-0' };
 ['fav', 'done'].forEach(k => { S[k] = [...new Set(S[k].map(id => MOVED[id] || id))]; });
 save();
 
