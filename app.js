@@ -4,6 +4,10 @@ const KEY = 'opic-al-66-v1';
 const S = Object.assign({ fav: [], done: [], lang: 'both', hide: false, rate: 0.95, theme: 'auto', voice: '' },
   JSON.parse(localStorage.getItem(KEY) || '{}'));
 const save = () => localStorage.setItem(KEY, JSON.stringify(S));
+// 돌발 주제를 주제별로 나누면서 바뀐 ID로 기존 즐겨찾기·외움 기록을 옮김
+const MOVED = { 'unexpected-0': 'recycle-0', 'unexpected-1': 'weather-0', 'unexpected-2': 'tech-1', 'unexpected-3': 'transport-0' };
+['fav', 'done'].forEach(k => { S[k] = [...new Set(S[k].map(id => MOVED[id] || id))]; });
+save();
 
 const TOPICS = window.TOPICS, TIPS = window.TIPS;
 const ALL = [];
@@ -174,7 +178,7 @@ function renderHome() {
     const ts = TOPICS.filter(t => t.group === g);
     h += `<div class="sec-title">${g}</div><div class="grid">`;
     ts.forEach(t => {
-      const d = doneCount(t), n = t.items.length, wide = g !== '서베이';
+      const d = doneCount(t), n = t.items.length, wide = ts.length < 3;
       h += `<a class="tcard${wide ? ' wide' : ''}" href="#/t/${t.id}">
         <span class="ic">${t.icon}</span>
         ${wide ? '<span class="tx">' : ''}<b>${esc(t.title)}</b>

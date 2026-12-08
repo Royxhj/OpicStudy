@@ -391,8 +391,8 @@ window.TOPICS = [
   }]
 },
 {
-  id: 'unexpected', group: '돌발', icon: '⚡', title: '돌발 주제',
-  desc: '서베이에서 선택하지 않은 주제. 재활용·날씨·기술·교통·은행 등이 자주 등장. 템플릿 구조로 즉흥 대응 연습.',
+  id: 'recycle', group: '돌발', icon: '♻️', title: '재활용',
+  desc: '돌발 단골. 재활용 방식 묘사 → 재활용하다 겪은 문제(과거경험)로 자주 콤보 출제. RP13으로도 나와요.',
   items: [{
     t: '묘사', q: 'Tell me about recycling in your country. What kinds of things do people recycle, and how do they do it?',
     qk: '당신 나라의 재활용에 대해 말해주세요. 사람들은 무엇을 어떻게 재활용하나요?',
@@ -405,6 +405,22 @@ window.TOPICS = [
     ],
     v: [['a big deal', '중요한 일'], ['strict', '엄격한'], ['sort into', '~로 분류하다'], ['food waste', '음식물 쓰레기'], ['the more ~, the more ~', '~할수록 더 ~하다'], ['take out', '(쓰레기를) 내놓다'], ['recyclables', '재활용품'], ['a hassle', '번거로운 일'], ['get caught', '걸리다'], ['worth it', '그럴 가치가 있는']]
   }, {
+    t: '과거경험', q: "Describe a specific time when you had trouble with recycling. Maybe you moved to a new place and didn't know the rules, or put things in the wrong bins. Tell me what happened from beginning to end.",
+    qk: '재활용 때문에 곤란했던 때를 구체적으로 말해주세요. 이사 가서 규칙을 몰랐거나 잘못된 통에 넣었을 수도 있어요. 처음부터 끝까지 말해주세요.',
+    tip: 'Problem 유형. MP에 "언제 + 무슨 일 + 감정(창피)"을 한 번에. 경비원·이웃의 반응(타인)으로 장면을 생생하게.',
+    p: [
+      ['MP', "When I first moved into my current apartment about three years ago, I got a warning from the management office for messing up the recycling. Honestly, I was so embarrassed.", '3년 전쯤 지금 아파트에 처음 이사 왔을 때, 재활용을 엉망으로 해서 관리사무소에서 경고를 받았어요. 솔직히 너무 창피했어요.'],
+      ['Body', "Back at my parents' place, my mom always took care of the recycling, so I never really learned the rules. On my first weekend, I threw everything into one big bag: plastic bottles with the labels still on, greasy pizza boxes, even styrofoam with food stuck to it. I thought, well, it's all recyclable, right?", '부모님 집에 살 땐 엄마가 늘 재활용을 맡아서 해서, 저는 규칙을 제대로 배운 적이 없었어요. 첫 주말에 전부 큰 봉투 하나에 넣었어요. 라벨 붙은 페트병, 기름 묻은 피자 상자, 음식 붙은 스티로폼까지요. 다 재활용되는 거 아닌가 했죠.'],
+      ['Body', "A couple of days later, there was a note taped to my door, with a photo of my bag! The security guard had tracked it down through a delivery label I forgot to remove. My neighbor across the hall saw the note and gave me this look, like, 'Oh, so you're the one.' I wanted to disappear.", '며칠 뒤 제 문에 쪽지가 붙어 있었는데, 제 봉투 사진까지 있었어요! 경비 아저씨가 제가 깜빡하고 안 뗀 택배 송장으로 찾아내신 거예요. 앞집 이웃이 그 쪽지를 보더니 "아, 당신이었군요" 하는 눈빛으로 쳐다봤어요. 사라지고 싶었어요.'],
+      ['Conclusion', "So I apologized to the guard, and he actually walked me through the rules step by step. Now I'm kind of a recycling expert. I even peel the labels off every bottle.", '그래서 경비 아저씨께 사과했는데, 오히려 규칙을 하나하나 설명해 주셨어요. 이제 저는 거의 재활용 전문가예요. 페트병 라벨도 하나하나 다 떼요.']
+    ],
+    v: [['get a warning', '경고를 받다'], ['management office', '관리사무소'], ['mess up', '엉망으로 만들다'], ['take care of', '맡아서 하다'], ['greasy', '기름 묻은'], ['stuck to', '~에 들러붙은'], ['track down', '추적해서 찾아내다'], ['give me a look', '(의미심장하게) 쳐다보다'], ['walk me through', '차근차근 설명해 주다'], ['peel off', '벗겨내다']]
+  }]
+},
+{
+  id: 'weather', group: '돌발', icon: '🌦️', title: '날씨·계절',
+  desc: '계절 묘사, 기후 변화(비교), 기억에 남는 날씨 경험이 콤보로 자주 나와요.',
+  items: [{
     t: '비교', q: 'Describe the weather in your country. What are the seasons like? How has the weather changed recently?',
     qk: '당신 나라의 날씨를 묘사해 주세요. 계절은 어떤가요? 최근 날씨는 어떻게 변했나요?',
     tip: '사계절 묘사는 짧게, 변화(기후 변화)에 비중을 두세요. 부모님 세대의 말(타인)을 인용하면 Past 근거가 생겨요.',
@@ -416,6 +432,33 @@ window.TOPICS = [
     ],
     v: [['distinct', '뚜렷한'], ['hot and humid', '덥고 습한'], ['freezing cold', '몹시 추운'], ['last', '지속되다'], ['climate change', '기후 변화'], ['record-breaking', '기록적인'], ['heat wave', '폭염'], ['in a blink', '눈 깜짝할 새'], ['fine dust', '미세먼지']]
   }, {
+    t: '과거경험', q: 'Tell me about a memorable experience related to the weather. Maybe there was a heavy snowstorm or a typhoon. What happened?',
+    qk: '날씨와 관련된 기억에 남는 경험을 말해주세요. 폭설이나 태풍이 있었을 수도 있어요. 무슨 일이 있었나요?',
+    tip: 'Memorable 유형. 고생(사실) → 허무함(반전) → 낭만(감정)으로 감정의 대조를 보여주세요. 깐깐한 팀장님의 의외의 반응이 포인트.',
+    p: [
+      ['MP', "The most memorable one was a heavy snowstorm in Seoul about two winters ago. It snowed so much that my usual forty-minute commute took three hours.", '가장 기억에 남는 건 2년 전 겨울 서울에 내린 폭설이에요. 눈이 너무 많이 와서 평소 40분 걸리던 출근길이 세 시간 걸렸어요.'],
+      ['Body', "That morning, I looked out the window, and everything was white. It was beautiful, but I had an important meeting, so I couldn't work from home. The buses were barely moving, and the subway was so packed that I had to let four trains pass before I could squeeze in.", '그날 아침 창밖을 보니 온통 하얬어요. 예뻤지만 중요한 회의가 있어서 재택근무를 할 수 없었어요. 버스는 거의 움직이지 않았고, 지하철은 너무 꽉 차서 네 대를 보내고 나서야 겨우 비집고 탔어요.'],
+      ['Body', "When I finally made it to the office, almost half my team was missing. My manager, who's usually super strict about being on time, just laughed and said, 'Congratulations, you survived.' And then we ended up canceling the meeting anyway, because the client couldn't make it.", '마침내 회사에 도착하니 팀원 절반 가까이가 없었어요. 평소 시간 엄수에 엄청 깐깐한 팀장님이 그냥 웃으면서 "축하해요, 살아남았네요"라고 하셨어요. 그리고 결국 클라이언트가 못 와서 회의는 취소됐어요.'],
+      ['Conclusion', "So all that struggle was for nothing! But walking home that evening through the quiet, snowy streets was actually kind of magical. It's a day I'll never forget.", '그러니까 그 고생이 다 헛수고였던 거예요! 그래도 그날 저녁 조용한 눈길을 걸어서 집에 가는 건 정말 낭만적이었어요. 절대 못 잊을 하루예요.']
+    ],
+    v: [['snowstorm', '폭설, 눈보라'], ['commute', '통근'], ['barely moving', '거의 움직이지 않는'], ['let ~ pass', '~을 보내다(먼저 가게 하다)'], ['squeeze in', '비집고 들어가다'], ['make it to', '~에 도착하다'], ['strict about', '~에 깐깐한'], ["couldn't make it", '올 수 없었다'], ['for nothing', '헛되이'], ['magical', '마법 같은, 낭만적인']]
+  }]
+},
+{
+  id: 'tech', group: '돌발', icon: '📱', title: '기술·휴대폰',
+  desc: '휴대폰에서 좋아하는 기능(묘사) → 기억나는 통화 → 사용 중 문제(과거경험) 콤보가 대표적이에요.',
+  items: [{
+    t: '묘사', q: 'What do you like most about your phone? Maybe you like the camera or certain apps. Tell me which features you like and why.',
+    qk: '휴대폰에서 가장 마음에 드는 점은 무엇인가요? 카메라나 앱일 수도 있어요. 어떤 기능을 왜 좋아하는지 말해주세요.',
+    tip: 'MP를 "폰이 좋다"(포괄적)가 아니라 "카메라"(구체적)로. 장점만 말하지 말고 "폰 자체는 별로"라는 대조를 꼭 넣으세요.',
+    p: [
+      ['MP', "What I like most about my phone is the camera. Honestly, it's way better than the camera my dad spent a fortune on ten years ago.", '제 폰에서 제일 좋은 건 카메라예요. 솔직히 10년 전에 아빠가 거금을 들여 산 카메라보다 훨씬 좋아요.'],
+      ['Body', "It takes really sharp photos even at night, and the zoom is incredible. Last month at a concert, I was sitting in the back row, but I could still get clear shots of the singer's face. My friend next to me kept asking me to send her my pictures, because hers were all blurry.", '밤에도 사진이 정말 선명하게 나오고, 줌이 대단해요. 지난달 콘서트에서 맨 뒷줄에 앉았는데도 가수 얼굴을 선명하게 찍을 수 있었어요. 옆에 있던 친구는 자기 사진이 다 흐릿하다고 계속 제 사진 보내달라고 했어요.'],
+      ['Body', "To be honest, though, the phone itself isn't that great. It's pretty heavy, it gets hot when I play games, and the battery barely lasts a day. I always have to carry a portable charger, which is kind of annoying.", '그런데 솔직히 폰 자체는 그렇게 좋진 않아요. 꽤 무겁고, 게임하면 뜨거워지고, 배터리는 하루도 겨우 가요. 항상 보조배터리를 들고 다녀야 해서 좀 귀찮아요.'],
+      ['Conclusion', "So overall, it's not a perfect phone, but because of the camera, I don't think I'll switch anytime soon.", '그래서 전체적으로 완벽한 폰은 아니지만, 카메라 때문에 당분간 바꿀 생각은 없어요.']
+    ],
+    v: [['spend a fortune on', '~에 거금을 쓰다'], ['sharp', '선명한'], ['back row', '맨 뒷줄'], ['get a shot', '사진을 찍다'], ['blurry', '흐릿한'], ['the phone itself', '폰 자체'], ['barely lasts a day', '하루도 겨우 가다'], ['portable charger', '보조배터리'], ['switch', '바꾸다'], ['anytime soon', '당분간']]
+  }, {
     t: '과거경험', q: 'Tell me about a time when you had trouble using your phone. What was the problem, and how did you deal with it?',
     qk: '휴대폰을 사용하다가 문제가 생겼던 때에 대해 말해주세요. 무엇이 문제였고 어떻게 대처했나요?',
     tip: '기술/휴대폰 돌발의 Problem 유형. 사실 + 감정 + 타인의 감정(동생이 미안해함) 3종 세트를 모두 넣은 예시예요.',
@@ -426,7 +469,12 @@ window.TOPICS = [
       ['Conclusion', "So I ended up buying a new one. My brother felt so bad that he paid for my phone case. Now I back up everything, and he's banned from my phone.", '결국 새로 샀어요. 동생이 너무 미안해서 폰 케이스를 사줬어요. 이제 저는 모든 걸 백업하고, 동생은 제 폰 출입 금지예요.']
     ],
     v: [['stop turning on', '안 켜지다'], ['accidentally', '실수로'], ['knock ~ into', '~을 쳐서 ...에 빠뜨리다'], ['annoyed', '짜증 난'], ['back up', '백업하다'], ['get through', '(힘든 일을) 넘기다'], ['fried', '(전자기기가) 타버린, 망가진'], ['feel bad', '미안해하다'], ['be banned from', '~이 금지되다']]
-  }, {
+  }]
+},
+{
+  id: 'transport', group: '돌발', icon: '🚇', title: '교통',
+  desc: '대중교통 묘사, 출퇴근 루틴, 교통수단 이용 중 생긴 일(과거경험)이 자주 나와요.',
+  items: [{
     t: '묘사', q: 'Tell me about public transportation in your country. What kinds of transportation do people use, and what do you usually take?',
     qk: '당신 나라의 대중교통에 대해 말해주세요. 사람들은 어떤 교통수단을 이용하고, 당신은 주로 무엇을 타나요?',
     tip: '장점 나열 후 "단점은 출퇴근 시간"으로 대조를 꼭 넣으세요. 외국인 친구의 반응(타인)이 설득력을 높여줘요.',
@@ -437,6 +485,233 @@ window.TOPICS = [
       ['Conclusion', "But overall, it's affordable and reliable, so I don't even feel the need to own a car.", '그래도 전체적으로 저렴하고 믿을 만해서 차를 살 필요조차 못 느껴요.']
     ],
     v: [["I'm most proud of", '내가 가장 자랑스러워하는'], ['long distances', '장거리'], ['get pretty much anywhere', '거의 어디든 가다'], ['free transfer', '무료 환승'], ['on time', '정시에'], ['the only downside', '유일한 단점'], ['rush hour', '출퇴근 시간'], ['barely move', '거의 움직이지 못하다'], ['affordable', '저렴한'], ['reliable', '믿을 만한']]
+  }, {
+    t: '과거경험', q: 'Tell me about a memorable experience you had while using public transportation. Maybe something unexpected happened. Tell me the whole story.',
+    qk: '대중교통을 이용하다 겪은 기억에 남는 경험을 말해주세요. 예상치 못한 일이 있었을 수도 있어요. 전체 이야기를 해주세요.',
+    tip: 'Problem + Memorable. "It wasn\'t until ~ that" 같은 강조 구문이 고급 문법 포인트. 걱정 → 안도의 감정 변화로 마무리.',
+    p: [
+      ['MP', "About a year ago, I left my laptop on the subway, and it turned into one of the most stressful but heartwarming days ever.", '1년 전쯤 지하철에 노트북을 두고 내렸는데, 가장 스트레스 받으면서도 가장 훈훈한 날이 됐어요.'],
+      ['Body', "I was super tired after working late, and I dozed off on the train. When I heard my stop announced, I jumped up and ran out. It wasn't until I got to the office that I realized my laptop bag was still on the shelf above the seat. My heart sank, because all my work files were on it.", '야근 후라 엄청 피곤해서 지하철에서 졸았어요. 제 역 안내 방송을 듣고 벌떡 일어나 뛰어 내렸어요. 회사에 도착해서야 노트북 가방이 좌석 위 선반에 그대로 있다는 걸 깨달았어요. 업무 파일이 전부 거기 있어서 가슴이 철렁했어요.'],
+      ['Body', "I immediately called the subway lost-and-found center. The woman on the phone was really calm and told me to wait. About an hour later, she called back and said a passenger had turned it in at the last station. When I went to pick it up, the guy at the counter joked, 'This happens like fifty times a day. Don't worry.'", '바로 지하철 유실물센터에 전화했어요. 전화 받은 분이 정말 침착하게 기다려 보라고 했어요. 한 시간쯤 뒤에 다시 전화가 와서 어떤 승객이 종점에서 맡겼다고 했어요. 찾으러 갔더니 창구 직원이 "이런 일 하루에 오십 번은 있어요, 걱정 마세요"라고 농담했어요.'],
+      ['Conclusion', "I was so relieved. In a lot of countries, I'd probably never see it again, so it made me really grateful for how honest people are here.", '정말 안도했어요. 많은 나라에선 아마 다시는 못 찾았을 텐데, 여기 사람들이 얼마나 정직한지 새삼 감사했어요.']
+    ],
+    v: [['heartwarming', '훈훈한, 마음 따뜻한'], ['doze off', '깜빡 졸다'], ['jump up', '벌떡 일어나다'], ["it wasn't until ~ that", '~하고 나서야 비로소'], ['my heart sank', '가슴이 철렁했다'], ['lost-and-found', '유실물 보관소'], ['turn in', '(습득물을) 맡기다, 제출하다'], ['pick up', '찾아가다'], ['relieved', '안도한'], ['grateful', '감사하는']]
+  }]
+},
+{
+  id: 'bank', group: '돌발', icon: '🏦', title: '은행',
+  desc: '은행 묘사(위치·내부·서비스) → 은행 이용 경험 → 은행 이용 방식의 변화(비교) 콤보가 자주 나와요.',
+  items: [{
+    t: '묘사', q: 'Tell me about banks in your country. What do they look like, and what services do they offer? Where is the bank you usually go to?',
+    qk: '당신 나라의 은행에 대해 말해주세요. 어떻게 생겼고 어떤 서비스를 제공하나요? 주로 가는 은행은 어디에 있나요?',
+    tip: '"요즘 은행에 거의 안 간다"는 솔직한 MP가 오히려 자연스러워요. 은행 영업시간의 불편함(대조)과 동료들의 불만(타인)을 추가.',
+    p: [
+      ['MP', "Honestly, I almost never go to a bank in person these days, but when I do, I go to a small branch right across from my office.", '솔직히 요즘은 은행에 직접 가는 일이 거의 없는데, 가게 되면 회사 바로 맞은편 작은 지점에 가요.'],
+      ['Body', "Most banks in Korea look pretty similar. When you walk in, there's a ticket machine by the entrance. You take a number and wait on a sofa until it's called. There are several counters for different services, like opening an account, getting a loan, or exchanging currency. And outside, there are ATMs that are open almost 24 hours.", '한국 은행들은 대부분 비슷하게 생겼어요. 들어가면 입구 옆에 번호표 기계가 있어요. 번호표를 뽑고 호출될 때까지 소파에서 기다려요. 계좌 개설, 대출, 환전처럼 업무별로 창구가 여러 개 있어요. 그리고 밖에는 거의 24시간 이용 가능한 ATM이 있어요.'],
+      ['Body', "The thing is, banks close at four in the afternoon, which is kind of a pain for office workers like me. My coworkers always complain that they have to sneak out during lunch just to get something done.", '문제는 은행이 오후 4시에 문을 닫는다는 거예요. 저 같은 직장인한텐 좀 골치 아파요. 동료들은 볼일 하나 보려고 점심시간에 몰래 빠져나가야 한다고 늘 불평해요.'],
+      ['Conclusion', "That's why I do pretty much everything on my banking app now. I only go to the branch when I absolutely have to, like when I need to sign some documents.", '그래서 이제는 거의 모든 걸 은행 앱으로 해요. 서류에 서명해야 할 때처럼 꼭 필요할 때만 지점에 가요.']
+    ],
+    v: [['in person', '직접'], ['branch', '지점'], ['across from', '~의 맞은편에'], ['take a number', '번호표를 뽑다'], ['counter', '창구'], ['open an account', '계좌를 개설하다'], ['exchange currency', '환전하다'], ['a pain', '골칫거리, 귀찮은 일'], ['sneak out', '몰래 빠져나가다'], ['absolutely have to', '꼭 해야만 하다']]
+  }, {
+    t: '비교', q: 'How has banking changed over the years? Compare how people used banks in the past with how they use them now.',
+    qk: '은행 이용 방식은 수년간 어떻게 변했나요? 과거와 현재를 비교해 주세요.',
+    tip: 'Past(엄마와의 기억) → Present(지문 송금) 대조 + 할머니 사례로 "변화의 그림자"까지 짚으면 15번 이슈형 답변으로도 확장 가능해요.',
+    p: [
+      ['MP', "The biggest change is that the bank has basically moved into our phones.", '가장 큰 변화는 은행이 사실상 휴대폰 안으로 들어왔다는 거예요.'],
+      ['Past', "When I was a kid, I remember going to the bank with my mom and waiting for almost an hour. She'd fill out paper slips, hand them to the teller, and get her bankbook updated. Even sending money to a relative meant going to the bank in person. She still keeps a pile of old bankbooks in a drawer.", '어릴 때 엄마랑 은행에 가서 거의 한 시간씩 기다렸던 기억이 나요. 엄마가 종이 전표를 작성해서 창구 직원에게 건네고, 통장 정리를 했어요. 친척에게 돈을 보내는 것도 직접 은행에 가야 했어요. 엄마는 아직도 서랍에 옛날 통장을 한 무더기 보관하세요.'],
+      ['Present', "Now, I can send money in literally two seconds with my fingerprint. I opened my last savings account on the app without talking to a single person. Because of that, a lot of branches are closing down. The downside is that older people, like my grandma, find it really hard to keep up. She has to take a bus to a branch much farther away now.", '지금은 지문으로 말 그대로 2초 만에 송금할 수 있어요. 마지막 적금 계좌는 아무와도 말 한마디 안 하고 앱으로 만들었어요. 그 때문에 많은 지점이 문을 닫고 있어요. 단점은 우리 할머니 같은 어르신들이 따라가기 정말 힘들어하신다는 거예요. 이제 훨씬 먼 지점까지 버스를 타고 가셔야 해요.'],
+      ['Conclusion', "So banking has gotten way more convenient for most people, but I think banks should do more to help people who aren't good with technology.", '그래서 대부분의 사람에겐 은행 이용이 훨씬 편리해졌지만, 기술에 익숙하지 않은 분들을 은행이 더 도와야 한다고 생각해요.']
+    ],
+    v: [['fill out', '(서류를) 작성하다'], ['slip', '전표'], ['teller', '은행 창구 직원'], ['bankbook', '통장'], ['relative', '친척'], ['savings account', '적금(저축) 계좌'], ['close down', '폐점하다'], ['keep up', '따라가다'], ["aren't good with technology", '기술에 익숙하지 않다']]
+  }]
+},
+{
+  id: 'hotel', group: '돌발', icon: '🏨', title: '호텔',
+  desc: '우리나라 호텔 묘사, 호텔에서 하는 일, 기억에 남는 호텔 경험(문제 포함)이 자주 나와요.',
+  items: [{
+    t: '묘사', q: 'Describe the hotels in your country. What are they like, and where are they usually located?',
+    qk: '당신 나라의 호텔을 묘사해 주세요. 어떤 모습이고 주로 어디에 있나요?',
+    tip: '등급별(럭셔리 ↔ 비즈니스 ↔ 모텔)로 나누면 대조가 자연스럽게 들어가요. 외국인 친구의 반응(욕조)이 디테일 포인트.',
+    p: [
+      ['MP', "Hotels in Korea range from super fancy five-star places to cheap little motels, so there's something for every budget.", '한국 호텔은 아주 고급스러운 5성급부터 저렴한 작은 모텔까지 다양해서, 예산에 맞는 곳이 다 있어요.'],
+      ['Body', "In big cities like Seoul, luxury hotels are mostly in downtown areas like Gangnam or near City Hall. They have huge lobbies, rooftop pools, and fancy buffets. On the other end, there are business hotels, which are simple and clean and usually close to subway stations. And then there are motels, which are surprisingly nice these days, with big TVs and even massage chairs.", '서울 같은 대도시에선 럭셔리 호텔이 주로 강남이나 시청 근처 같은 도심에 있어요. 거대한 로비, 루프탑 수영장, 고급 뷔페가 있죠. 반대쪽 끝에는 비즈니스 호텔이 있는데, 단순하고 깨끗하고 보통 지하철역 가까이에 있어요. 그리고 모텔이 있는데, 요즘은 큰 TV에 안마의자까지 있어서 의외로 괜찮아요.'],
+      ['Body', "One thing foreigners find interesting is that a lot of hotels here don't have bathtubs anymore, just showers. My friend from Canada was really disappointed, because she loves taking baths.", '외국인들이 흥미로워하는 점은 여기 호텔 상당수가 이제 욕조 없이 샤워 부스만 있다는 거예요. 캐나다에서 온 친구는 목욕을 좋아해서 정말 실망했어요.'],
+      ['Conclusion', "Also, in tourist spots like Jeju, there are lots of resort-style hotels with ocean views. Personally, I go for business hotels, since I just need a clean place to sleep.", '또 제주 같은 관광지엔 바다 전망의 리조트형 호텔이 많아요. 개인적으로 저는 깨끗하게 잘 곳만 있으면 돼서 비즈니스 호텔을 골라요.']
+    ],
+    v: [['range from A to B', 'A부터 B까지 다양하다'], ['something for every budget', '예산별로 다 있는'], ['downtown', '도심'], ['on the other end', '반대쪽 끝에는'], ['surprisingly', '의외로'], ['bathtub', '욕조'], ['take a bath', '목욕하다'], ['resort-style', '리조트형의'], ['go for', '~을 고르다']]
+  }, {
+    t: '과거경험', q: 'Tell me about a memorable experience you had at a hotel. What happened, and why was it so memorable?',
+    qk: '호텔에서 있었던 기억에 남는 경험을 말해주세요. 무슨 일이 있었고 왜 기억에 남나요?',
+    tip: '최악(오버부킹) → 최고(무료 업그레이드)로 뒤집히는 대조 스토리. 엄마의 반응(타인의 감정)이 결론을 살려줘요.',
+    p: [
+      ['MP', "My most memorable hotel experience was in Busan last summer, when the hotel gave me a free upgrade because they'd messed up my booking.", '가장 기억에 남는 호텔 경험은 작년 여름 부산에서였는데, 호텔이 예약을 잘못 처리해서 무료 업그레이드를 해줬어요.'],
+      ['Body', "I'd booked a standard room for my mom's birthday trip. But when we checked in, the receptionist said they'd overbooked, and there were no standard rooms left. I was so annoyed, because it was already late and my mom was exhausted. I was ready to argue.", '엄마 생신 여행으로 스탠다드룸을 예약했었어요. 그런데 체크인할 때 직원이 오버부킹이 돼서 스탠다드룸이 하나도 없다고 했어요. 이미 늦었고 엄마는 지쳐 계셔서 정말 짜증 났어요. 따질 준비가 돼 있었죠.'],
+      ['Body', "But before I could say anything, the manager came out, apologized, and upgraded us to a suite with an ocean view, for free! When we opened the door, my mom literally gasped. There was a huge balcony facing Haeundae Beach, and she kept taking pictures and sending them to all her friends.", '그런데 제가 뭐라 하기도 전에 매니저가 나와서 사과하더니 바다 전망 스위트룸으로 무료 업그레이드를 해줬어요! 문을 열었을 때 엄마가 말 그대로 숨을 헉 들이쉬셨어요. 해운대가 보이는 큰 발코니가 있었고, 엄마는 계속 사진 찍어서 친구분들께 보내셨어요.'],
+      ['Conclusion', "So what started as a terrible night turned into the highlight of the trip. My mom still talks about it, and now she thinks I'm a travel genius.", '그래서 최악으로 시작한 밤이 여행의 하이라이트가 됐어요. 엄마는 아직도 그 얘기를 하시고, 이제 제가 여행 천재인 줄 아세요.']
+    ],
+    v: [['free upgrade', '무료 업그레이드'], ['mess up', '망치다, 실수하다'], ['booking', '예약'], ['check in', '체크인하다'], ['overbook', '초과 예약을 받다'], ['ready to argue', '따질 준비가 된'], ['gasp', '헉 하고 숨을 들이쉬다'], ['facing', '~을 마주한, ~가 보이는'], ['turn into', '~로 바뀌다'], ['highlight', '가장 좋았던 부분']]
+  }]
+},
+{
+  id: 'holiday', group: '돌발', icon: '🎎', title: '명절·휴일',
+  desc: '우리나라 명절/휴일 묘사, 명절에 하는 일, 어린 시절 명절 기억(과거경험)이 자주 나와요.',
+  items: [{
+    t: '묘사', q: 'Tell me about the holidays in your country. What are the major holidays, and what do people usually do?',
+    qk: '당신 나라의 명절에 대해 말해주세요. 주요 명절은 무엇이고 사람들은 주로 무엇을 하나요?',
+    tip: '한국 고유 명칭은 영어 설명을 바로 붙이세요(Lunar New Year, like Thanksgiving). 세뱃돈 받던 나 → 주는 나로 과거/현재 대조.',
+    p: [
+      ['MP', "The two biggest holidays in Korea are Seollal, which is Lunar New Year, and Chuseok, which is kind of like Thanksgiving.", '한국의 가장 큰 두 명절은 음력 설인 설날과, 추수감사절 비슷한 추석이에요.'],
+      ['Body', "During both holidays, people travel to their hometowns to visit family. Since everyone leaves Seoul at the same time, the highways are a nightmare. A drive that normally takes three hours can take eight or nine. Families get together, hold ancestral rites, and eat traditional food. On Seollal, we eat tteokguk, a rice cake soup, and on Chuseok, we make songpyeon.", '두 명절 모두 사람들이 가족을 보러 고향에 가요. 모두가 동시에 서울을 빠져나가니까 고속도로가 악몽이에요. 평소 세 시간 걸리는 길이 여덟아홉 시간 걸리기도 해요. 가족들이 모여서 차례를 지내고 전통 음식을 먹어요. 설날엔 떡국을 먹고, 추석엔 송편을 빚어요.'],
+      ['Body', "On Seollal, kids bow deeply to their elders and get money in return. That was my favorite part as a kid. These days, though, it's the opposite. I'm the one handing out money to my nephews, and my wallet hates it.", '설날엔 아이들이 어른들께 세배를 하고 그 대가로 세뱃돈을 받아요. 어릴 땐 그게 제일 좋았어요. 그런데 요즘은 반대예요. 제가 조카들한테 돈을 나눠주는 입장이라 지갑이 싫어해요.'],
+      ['Conclusion', "Also, a lot of young people now just travel abroad during the long holidays instead. But for me, holidays are still mostly about family.", '또 요즘 젊은 사람들은 긴 연휴에 그냥 해외여행을 가기도 해요. 그래도 저한테 명절은 여전히 가족이 중심이에요.']
+    ],
+    v: [['Lunar New Year', '음력 설'], ['hometown', '고향'], ['a nightmare', '악몽'], ['get together', '모이다'], ['ancestral rites', '차례, 제사'], ['bow', '절하다'], ['elders', '어른들'], ['in return', '그 대가로'], ['hand out', '나눠주다'], ['mostly about', '주로 ~이 중심인']]
+  }, {
+    t: '과거경험', q: 'Tell me about a memorable holiday from your childhood. What did you do, and who were you with?',
+    qk: '어린 시절 기억에 남는 명절에 대해 말해주세요. 무엇을 했고 누구와 함께였나요?',
+    tip: 'Childhood 유형. 할머니(걱정) vs 할아버지(웃음)의 상반된 반응 = 타인의 감정 + 대조. 결론은 그리움으로 감정 마무리.',
+    p: [
+      ['MP', "When I was about ten, I spent Seollal at my grandparents' farm, and that's when I had my first, and last, sledding accident.", '열 살쯤에 조부모님 농장에서 설날을 보냈는데, 그때 처음이자 마지막으로 썰매 사고를 당했어요.'],
+      ['Body', "My grandparents lived in a small village in Gangwon-do, so it was freezing cold and covered in snow. After the morning rituals, my cousins and I took a fertilizer bag, since we didn't have a real sled, and slid down the hill behind the house. It was so much fun that we did it like fifty times.", '조부모님은 강원도 작은 시골 마을에 사셔서 몹시 춥고 눈으로 덮여 있었어요. 아침 차례가 끝나고 사촌들이랑 진짜 썰매가 없어서 비료 포대를 들고 집 뒤 언덕을 타고 내려왔어요. 너무 재밌어서 한 오십 번은 탔어요.'],
+      ['Body', "But on one run, I went way too fast and crashed right into a pile of firewood. I ended up with a huge bump on my forehead. My grandma totally freaked out, but my grandpa just laughed and said, 'Now you'll never forget this New Year.' He was right.", '그런데 한 번은 너무 빨리 내려가다가 장작더미에 그대로 박았어요. 결국 이마에 큰 혹이 났어요. 할머니는 완전 기겁하셨는데, 할아버지는 그냥 웃으시면서 "이제 이번 설은 절대 못 잊겠구나"라고 하셨어요. 그 말이 맞았어요.'],
+      ['Conclusion', "Looking back, it was such a simple, happy time. My grandparents have passed away now, so whenever Seollal comes around, I really miss those days.", '돌이켜보면 정말 소박하고 행복한 시절이었어요. 지금은 조부모님이 돌아가셔서, 설날이 돌아올 때마다 그때가 정말 그리워요.']
+    ],
+    v: [['sledding', '썰매 타기'], ['village', '마을'], ['freezing cold', '몹시 추운'], ['slide down', '미끄러져 내려가다'], ['crash into', '~에 부딪히다'], ['firewood', '장작'], ['a bump', '혹'], ['freak out', '기겁하다'], ['pass away', '돌아가시다'], ['come around', '(때가) 돌아오다']]
+  }]
+},
+{
+  id: 'furniture', group: '돌발', icon: '🛋️', title: '가구',
+  desc: '집에 있는 가구/가장 좋아하는 가구 묘사, 가구를 새로 산 경험, 가구 관련 문제 경험이 자주 나와요.',
+  items: [{
+    t: '묘사', q: 'Tell me about the furniture in your home. What is your favorite piece of furniture, and why?',
+    qk: '집에 있는 가구에 대해 말해주세요. 가장 좋아하는 가구는 무엇이고, 왜 좋아하나요?',
+    tip: '장점(편안함) 뒤에 "처음부터 좋기만 했던 건 아니다"로 대조(가격·얼룩). 엄마·친구들의 반응을 섞으세요.',
+    p: [
+      ['MP', "My favorite piece of furniture is definitely the gray fabric sofa in my living room. I've had it for about two years, and I basically live on it.", '제가 가장 좋아하는 가구는 단연 거실에 있는 회색 패브릭 소파예요. 2년쯤 썼는데, 사실상 거기서 살아요.'],
+      ['Body', "It's a three-seater, so it's big enough for me to lie down completely. The cushions are super soft, and it reclines, so I can put my feet up when I watch TV. Honestly, I take more naps on that sofa than in my actual bed.", '3인용이라 완전히 누울 수 있을 만큼 커요. 쿠션이 엄청 푹신하고 리클라이너 기능이 있어서 TV 볼 때 다리를 올려놓을 수 있어요. 솔직히 진짜 침대보다 그 소파에서 낮잠을 더 많이 자요.'],
+      ['Body', "But it wasn't all good from the start. It was way more expensive than I'd planned, almost two thousand dollars, and my mom thought I'd lost my mind. Also, since it's fabric, it stains easily. I spilled coffee on it in the first week and almost cried.", '그런데 처음부터 좋기만 했던 건 아니에요. 계획보다 훨씬 비싸서 거의 250만 원이었는데, 엄마는 제가 정신이 나간 줄 아셨어요. 그리고 패브릭이라 얼룩이 잘 생겨요. 첫 주에 커피를 쏟아서 거의 울 뻔했어요.'],
+      ['Conclusion', "Even so, it was worth every penny. When my friends come over, they all fight over who gets to sit on it.", '그래도 한 푼도 아깝지 않았어요. 친구들이 놀러 오면 서로 거기 앉겠다고 싸워요.']
+    ],
+    v: [['piece of furniture', '가구 한 점'], ['fabric', '패브릭, 천'], ['basically live on it', '사실상 거기서 살다'], ['three-seater', '3인용 소파'], ['put my feet up', '다리를 올리고 쉬다'], ['take a nap', '낮잠 자다'], ["lose one's mind", '정신이 나가다'], ['stain', '얼룩지다'], ['spill', '쏟다'], ['worth every penny', '한 푼도 아깝지 않은'], ['fight over', '~을 두고 다투다']]
+  }, {
+    t: '과거경험', q: 'Tell me about the last time you bought a new piece of furniture. What did you buy, and how did it go?',
+    qk: '마지막으로 새 가구를 샀던 때에 대해 말해주세요. 무엇을 샀고 어떻게 됐나요?',
+    tip: 'Recent + Problem 유형. 자신감("How hard can it be?") → 실패 → 이웃의 도움이라는 흐름이 대조와 타인을 동시에 보여줘요.',
+    p: [
+      ['MP', "Last year, I bought a desk online for my home office, and putting it together turned into a total disaster.", '작년에 홈오피스용 책상을 온라인으로 샀는데, 조립하다가 완전 대참사가 났어요.'],
+      ['Body', "I found a nice wooden desk on sale, and the reviews said it was easy to assemble. When it arrived, though, there were like a hundred pieces and a manual with no words, just tiny pictures. I thought, 'How hard can it be?'", '괜찮은 원목 책상을 할인가에 찾았는데, 후기에선 조립이 쉽다고 했어요. 그런데 도착하니 부품이 백 개쯤 되고, 설명서엔 글은 없고 작은 그림만 있었어요. "이게 어려워 봤자지" 했죠.'],
+      ['Body', "Two hours later, I realized I'd attached the drawers upside down. I had to take everything apart and start over. My neighbor heard all the banging and came over to check if I was okay. Thank goodness, he turned out to be really good at this kind of stuff, and he helped me finish it in thirty minutes.", '두 시간 뒤 서랍을 거꾸로 달았다는 걸 알았어요. 전부 다시 분해하고 처음부터 해야 했어요. 이웃이 쾅쾅거리는 소리를 듣고 괜찮은지 보러 왔어요. 다행히 그분이 이런 걸 정말 잘하셔서 30분 만에 같이 끝냈어요.'],
+      ['Conclusion', "Now the desk looks great, and my neighbor and I have become pretty close. But next time, I'm definitely paying extra for assembly.", '지금 책상은 아주 멋지고, 그 이웃이랑도 꽤 친해졌어요. 하지만 다음엔 무조건 돈 더 내고 조립 서비스 받을 거예요.']
+    ],
+    v: [['put together', '조립하다'], ['on sale', '할인 중인'], ['assemble', '조립하다'], ['manual', '설명서'], ['How hard can it be?', '어려워 봤자지'], ['upside down', '거꾸로'], ['take apart', '분해하다'], ['start over', '처음부터 다시 하다'], ['turn out to be', '알고 보니 ~이다'], ['pay extra', '추가 요금을 내다']]
+  }]
+},
+{
+  id: 'geo', group: '돌발', icon: '⛰️', title: '지형·야외활동',
+  desc: '우리나라 지형(산·강·바다) 묘사, 사람들이 즐기는 야외 활동, 관련 경험이 자주 나와요.',
+  items: [{
+    t: '묘사', q: 'Describe the geography of your country. What does it look like? Are there many mountains, rivers, or beaches?',
+    qk: '당신 나라의 지형을 묘사해 주세요. 어떻게 생겼나요? 산, 강, 해변이 많나요?',
+    tip: '큰 그림(반도, 70% 산) → 세부(동·서·남해 비교) → 결론 순서. 세 바다를 대조하는 게 핵심 디테일이에요.',
+    p: [
+      ['MP', "Korea is a peninsula, so it's surrounded by the sea on three sides, and about seventy percent of the country is covered with mountains.", '한국은 반도라서 삼면이 바다로 둘러싸여 있고, 국토의 약 70%가 산이에요.'],
+      ['Body', "Because of that, wherever you are, you can see mountains in the distance, even in the middle of Seoul. That's why hiking is kind of a national hobby here. On weekends, the subway is full of middle-aged people in colorful hiking gear.", '그래서 어디에 있든, 심지어 서울 한복판에서도 멀리 산이 보여요. 그래서 등산이 거의 국민 취미예요. 주말엔 지하철이 알록달록한 등산복 차림의 중년분들로 가득해요.'],
+      ['Body', "Each coast has a different feel. The East Sea has deep, clear blue water and sandy beaches. The West Sea is shallow and has huge mudflats, where you can dig for clams at low tide. And the South Sea has tons of little islands. Plus, there's Jeju Island, a volcanic island with a totally different landscape.", '해안마다 느낌이 달라요. 동해는 깊고 맑은 파란 바다와 모래사장이 있어요. 서해는 얕고 거대한 갯벌이 있어서 썰물 때 조개를 캘 수 있어요. 남해엔 작은 섬이 엄청 많아요. 게다가 완전히 다른 풍경의 화산섬인 제주도도 있어요.'],
+      ['Conclusion', "So for a small country, there's a surprising variety. You can go from the mountains to the beach in just a couple of hours.", '그래서 작은 나라치고는 놀라울 만큼 다양해요. 두어 시간이면 산에서 바다로 갈 수 있어요.']
+    ],
+    v: [['peninsula', '반도'], ['surrounded by', '~로 둘러싸인'], ['in the distance', '멀리'], ['national hobby', '국민 취미'], ['middle-aged', '중년의'], ['hiking gear', '등산 장비(복)'], ['shallow', '얕은'], ['mudflat', '갯벌'], ['low tide', '썰물'], ['volcanic', '화산의'], ['landscape', '풍경'], ['variety', '다양성']]
+  }, {
+    t: '루틴', q: 'What do people in your country usually do outdoors? What outdoor activities are popular, and which ones do you enjoy?',
+    qk: '당신 나라 사람들은 야외에서 주로 무엇을 하나요? 어떤 야외 활동이 인기 있고, 당신은 무엇을 즐기나요?',
+    tip: '등산 vs 캠핑 대조 + 세대 대조(부모님 ↔ 20대). "used to ~ but recently ~"로 과거/현재 시제를 함께 보여주세요.',
+    p: [
+      ['MP', "Hiking and camping are probably the most popular outdoor activities in Korea, and lately I've been getting into camping myself.", '등산과 캠핑이 아마 한국에서 가장 인기 있는 야외 활동일 거예요. 저도 요즘 캠핑에 빠지고 있어요.'],
+      ['Body', "Hiking has always been huge here, especially among older people. My parents go hiking almost every Sunday, and they always bring makgeolli, a rice wine, to drink at the top. Younger people used to think hiking was boring, but recently it's become trendy, and you see lots of people in their twenties posting summit photos on Instagram.", '등산은 원래 특히 나이 드신 분들 사이에서 엄청 인기였어요. 부모님은 거의 매주 일요일 등산을 가시고, 정상에서 마시려고 늘 막걸리를 챙기세요. 젊은 사람들은 예전엔 등산이 지루하다고 생각했는데, 최근엔 유행이 돼서 20대들이 인스타그램에 정상 인증샷을 많이 올려요.'],
+      ['Body', "Camping, on the other hand, really took off during the pandemic. My friends and I go about once a month. We usually pitch a tent by a river, grill some meat, and sit around a campfire until late. The hardest part is actually booking a campsite, because they're fully booked weeks in advance.", '반면 캠핑은 팬데믹 기간에 확 떴어요. 저는 친구들이랑 한 달에 한 번쯤 가요. 보통 강가에 텐트를 치고, 고기를 굽고, 늦게까지 모닥불에 둘러앉아요. 제일 어려운 건 사실 캠핑장 예약이에요. 몇 주 전에 다 차버리거든요.'],
+      ['Conclusion', "So whether it's hiking or camping, people here really love spending time in nature.", '그래서 등산이든 캠핑이든, 여기 사람들은 자연에서 시간 보내는 걸 정말 좋아해요.']
+    ],
+    v: [['get into', '~에 빠지다'], ['huge', '엄청 인기 있는'], ['summit', '정상'], ['trendy', '유행하는'], ['take off', '갑자기 인기를 얻다'], ['pitch a tent', '텐트를 치다'], ['sit around a campfire', '모닥불에 둘러앉다'], ['fully booked', '예약이 꽉 찬'], ['in advance', '미리'], ['whether A or B', 'A든 B든']]
+  }]
+},
+{
+  id: 'shopping', group: '돌발', icon: '🛍️', title: '쇼핑',
+  desc: '쇼핑 장소·습관 묘사, 쇼핑 방식의 변화(온라인 vs 오프라인), 기억에 남는 쇼핑 경험이 자주 나와요.',
+  items: [{
+    t: '비교', q: 'How has the way people shop changed over the years? Compare shopping in the past with shopping today.',
+    qk: '사람들의 쇼핑 방식은 수년간 어떻게 변했나요? 과거와 현재의 쇼핑을 비교해 주세요.',
+    tip: 'Past(엄마와 백화점) ↔ Present(새벽배송) 대조. 편리함 뒤의 단점(충동구매, 상자 더미)까지 말하면 AL 답변.',
+    p: [
+      ['MP', "These days, I buy almost everything online, even groceries, which would have been unthinkable ten years ago.", '요즘 저는 식료품까지 거의 모든 걸 온라인으로 사요. 10년 전엔 상상도 못 했을 일이죠.'],
+      ['Past', "When I was younger, shopping meant going to a department store or a traditional market. My mom and I would spend the whole Saturday at the mall, trying on clothes and comparing prices. It was tiring, but it was also kind of a fun bonding time.", '어릴 땐 쇼핑이라고 하면 백화점이나 전통시장에 가는 거였어요. 엄마랑 토요일 하루 종일 쇼핑몰에서 옷 입어보고 가격 비교하며 보내곤 했어요. 피곤했지만 함께하는 즐거운 시간이기도 했어요.'],
+      ['Present', "Now, with apps like Coupang, I can order something at midnight and get it at my door by 7 a.m. It's crazy convenient. The problem is, it's almost too easy. I keep buying things I don't need, and my apartment is full of cardboard boxes. My mom keeps telling me to stop wasting money.", '지금은 쿠팡 같은 앱으로 자정에 주문하면 아침 7시까지 문 앞에 와요. 말도 안 되게 편리하죠. 문제는 너무 쉽다는 거예요. 필요 없는 걸 계속 사게 되고, 집이 택배 상자로 가득해요. 엄마는 돈 낭비 그만하라고 계속 말씀하세요.'],
+      ['Conclusion', "So shopping has become way faster and easier, but I kind of miss those Saturdays with my mom.", '그래서 쇼핑은 훨씬 빠르고 쉬워졌지만, 엄마랑 보내던 그 토요일들이 좀 그리워요.']
+    ],
+    v: [['unthinkable', '상상도 못 할'], ['department store', '백화점'], ['traditional market', '전통시장'], ['try on', '입어보다'], ['bonding time', '유대감을 쌓는 시간'], ['at my door', '문 앞에'], ['crazy convenient', '말도 안 되게 편리한'], ['almost too easy', '너무 쉬운'], ['cardboard box', '종이 상자'], ['waste money', '돈을 낭비하다']]
+  }, {
+    t: '과거경험', q: 'Tell me about a memorable shopping experience. Maybe you bought something special, or there was a problem with something you bought.',
+    qk: '기억에 남는 쇼핑 경험을 말해주세요. 특별한 걸 샀거나 산 물건에 문제가 있었을 수도 있어요.',
+    tip: 'Problem 유형 (RP12 교환/환불 상황과 표현이 겹쳐요). 웃음 → 짜증 → 해결 → 교훈으로 감정 흐름을 보여주세요.',
+    p: [
+      ['MP', "About six months ago, I ordered a winter coat online, and what showed up was a totally different coat, two sizes too small.", '6개월 전쯤 온라인으로 겨울 코트를 주문했는데, 완전히 다른 코트가 왔어요. 그것도 두 치수나 작은 거요.'],
+      ['Body', "I'd been waiting for that coat for two weeks, so I was so excited when the package arrived. But when I opened it, it was bright pink instead of navy, and I couldn't even zip it up. I actually laughed at first, but then I got really frustrated, because I had a trip coming up and needed it.", '2주 동안 기다린 코트라 택배가 왔을 때 엄청 설렜어요. 그런데 열어보니 남색이 아니라 형광 분홍이었고, 지퍼도 안 잠겼어요. 처음엔 웃음이 났는데, 곧 여행이 있어서 꼭 필요했던 터라 정말 답답해졌어요.'],
+      ['Body', "I contacted customer service through the chat, and at first, they said I'd have to pay for return shipping. I explained that it was their mistake and sent them photos. They checked and finally agreed to send the right coat for free, by express delivery.", '채팅으로 고객센터에 연락했더니 처음엔 반품 배송비를 제가 내야 한다고 했어요. 그쪽 실수라고 설명하고 사진을 보냈어요. 확인하더니 결국 맞는 코트를 무료로, 빠른 배송으로 보내주겠다고 했어요.'],
+      ['Conclusion', "It arrived just one day before my trip. Lesson learned: always check the seller's reviews before ordering clothes online.", '여행 바로 전날 도착했어요. 교훈: 온라인으로 옷 살 땐 항상 판매자 후기부터 확인할 것.']
+    ],
+    v: [['show up', '나타나다, 도착하다'], ['two sizes too small', '두 치수나 작은'], ['package', '택배, 소포'], ['zip up', '지퍼를 잠그다'], ['frustrated', '답답한, 짜증 난'], ['coming up', '다가오는'], ['customer service', '고객센터'], ['return shipping', '반품 배송'], ['agree to', '~하기로 동의하다'], ['express delivery', '빠른 배송']]
+  }]
+},
+{
+  id: 'health', group: '돌발', icon: '🩺', title: '건강·병원',
+  desc: '건강한 사람 묘사, 건강을 위해 하는 일, 병원에 갔던 경험이 자주 나와요.',
+  items: [{
+    t: '묘사', q: 'Describe someone you know who is very healthy. What does that person do to stay healthy?',
+    qk: '아는 사람 중 아주 건강한 사람을 묘사해 주세요. 그 사람은 건강을 위해 무엇을 하나요?',
+    tip: '그 사람(50대) vs 나와 동료들(20살 어린데 더 약함)의 대조가 재미 포인트. "처음엔 유난이라 생각했는데"로 감정 변화도.',
+    p: [
+      ['MP', "The healthiest person I know is my coworker Minsu. He's in his fifties, but he has more energy than anyone in our office.", '제가 아는 가장 건강한 사람은 회사 동료 민수 씨예요. 50대인데 사무실에서 누구보다 에너지가 넘쳐요.'],
+      ['Body', "Every morning, he wakes up at 5:30 and swims for an hour before work. And he never takes the elevator. Our office is on the ninth floor, and he always takes the stairs. Meanwhile, the rest of us get out of breath just walking to the café.", '매일 아침 5시 반에 일어나서 출근 전에 한 시간 수영을 해요. 그리고 엘리베이터를 절대 안 타요. 사무실이 9층인데 항상 계단으로 다녀요. 그동안 나머지 우리는 카페까지 걸어가는 것만으로도 숨이 차요.'],
+      ['Body', "He's also super careful about what he eats. He brings a homemade lunch box with brown rice and vegetables, and he doesn't drink at all, even at company dinners. Honestly, at first I thought he was a bit extreme. But then I saw his checkup results, and they were better than mine. And I'm twenty years younger!", '먹는 것도 엄청 신경 써요. 현미밥이랑 채소로 직접 싼 도시락을 가져오고, 회식 때도 술을 전혀 안 마셔요. 솔직히 처음엔 좀 유난이라고 생각했어요. 그런데 건강검진 결과를 봤더니 저보다 좋더라고요. 저는 스무 살이나 어린데요!'],
+      ['Conclusion', "So he's really inspired me. I'm not waking up at 5:30 anytime soon, but at least I've started taking the stairs.", '그래서 정말 자극을 받았어요. 당분간 5시 반에 일어날 생각은 없지만, 최소한 계단은 이용하기 시작했어요.']
+    ],
+    v: [['in his fifties', '50대인'], ['take the stairs', '계단을 이용하다'], ['meanwhile', '한편, 그동안'], ['get out of breath', '숨이 차다'], ['careful about', '~에 신경 쓰는'], ['homemade lunch box', '직접 싼 도시락'], ['company dinner', '회식'], ['extreme', '극단적인, 유난스러운'], ['inspire', '자극을 주다, 영감을 주다'], ['at least', '최소한']]
+  }, {
+    t: '과거경험', q: 'Tell me about the last time you went to see a doctor. Why did you go, and what happened?',
+    qk: '마지막으로 병원에 갔던 때에 대해 말해주세요. 왜 갔고 무슨 일이 있었나요?',
+    tip: 'Recent 유형. 무시 → 악화 → 진료 → 습관 변화의 흐름. 동료와 의사의 말(타인)을 인용하면 생생해져요.',
+    p: [
+      ['MP', "The last time I saw a doctor was about a month ago, because I'd had a terrible backache for almost two weeks.", '마지막으로 병원에 간 건 한 달 전쯤이에요. 거의 2주 동안 허리가 심하게 아팠거든요.'],
+      ['Body', "At first, I just ignored it. I thought I'd slept wrong. But it kept getting worse, and one morning I could barely get out of bed. My coworkers noticed I was walking like an old man and told me to see a doctor right away.", '처음엔 그냥 무시했어요. 잠을 잘못 잤나 보다 했죠. 그런데 계속 심해지더니, 어느 날 아침엔 침대에서 겨우 일어났어요. 동료들이 제가 노인처럼 걷는 걸 보고 당장 병원 가라고 했어요.'],
+      ['Body', "So I went to an orthopedic clinic near my office during lunch. The doctor took an X-ray and said it wasn't serious, just muscle strain from sitting with bad posture all day. She gave me some physical therapy and told me to stretch every hour. She also said, half-joking, that my back was older than I was.", '그래서 점심시간에 회사 근처 정형외과에 갔어요. 의사 선생님이 엑스레이를 찍더니 심각하진 않고, 하루 종일 나쁜 자세로 앉아 있어서 생긴 근육 긴장이라고 했어요. 물리치료를 해주고 매시간 스트레칭하라고 했어요. 반 농담으로 제 허리가 제 나이보다 늙었다고도 했어요.'],
+      ['Conclusion', "After a few sessions, I felt way better. Now I set an alarm to stand up every hour, and I bought an ergonomic chair. Lesson learned: don't ignore pain.", '몇 번 치료받고 나니 훨씬 좋아졌어요. 이제 매시간 일어나도록 알람을 맞추고, 인체공학 의자도 샀어요. 교훈: 통증을 무시하지 말 것.']
+    ],
+    v: [['backache', '요통'], ['sleep wrong', '잠을 잘못 자다'], ['get worse', '악화되다'], ['barely', '겨우'], ['orthopedic clinic', '정형외과'], ['muscle strain', '근육 긴장(염좌)'], ['posture', '자세'], ['physical therapy', '물리치료'], ['half-joking', '반 농담으로'], ['ergonomic', '인체공학적인']]
+  }]
+},
+{
+  id: 'restaurant', group: '돌발', icon: '🍖', title: '외식·음식점',
+  desc: '좋아하는 식당 묘사, 외식 습관, 외식 문화의 변화(비교)가 자주 나와요.',
+  items: [{
+    t: '묘사', q: 'Tell me about a restaurant you like to go to. What does it look like, and what kind of food does it serve?',
+    qk: '자주 가는 식당에 대해 말해주세요. 어떻게 생겼고 어떤 음식을 파나요?',
+    tip: '"고급스럽진 않지만"(단점) → "고기는 최고"(장점)의 대조. 사장님과 외국인 친구(타인)로 디테일을 채우세요.',
+    p: [
+      ['MP', "My favorite restaurant is a small Korean barbecue place near my apartment. It's been around for over twenty years, and it's always packed.", '제가 제일 좋아하는 식당은 집 근처 작은 고깃집이에요. 20년 넘게 영업했고 항상 사람이 꽉 차 있어요.'],
+      ['Body', "It's definitely not fancy. The tables are metal, there's smoke everywhere, and your clothes smell like meat for the rest of the day. But the pork belly is unbelievable. It's thick and juicy, and they grill it right in front of you over charcoal. And the side dishes are free and unlimited, plus the kimchi stew is amazing.", '절대 고급스럽진 않아요. 테이블은 철판이고, 연기가 자욱하고, 그날 하루 종일 옷에서 고기 냄새가 나요. 그런데 삼겹살이 말도 안 되게 맛있어요. 두툼하고 육즙이 가득한데, 눈앞에서 숯불에 구워줘요. 반찬은 무료로 무한 리필이고, 김치찌개도 끝내줘요.'],
+      ['Body', "The owner is an elderly lady who calls everyone 'honey,' and she always gives me extra side dishes because I'm a regular. My friend who visited from the US said it was the best meal of his whole trip, better than any fancy restaurant.", '사장님은 모두를 "자기야"라고 부르시는 할머니인데, 제가 단골이라 늘 반찬을 더 챙겨주세요. 미국에서 놀러 온 친구는 어떤 고급 식당보다도 여기가 여행 중 최고의 식사였다고 했어요.'],
+      ['Conclusion', "So whenever I've had a rough week, that's where I go. It's my comfort food spot.", '그래서 힘든 한 주를 보내면 늘 거기로 가요. 제 소울푸드 맛집이에요.']
+    ],
+    v: [['be around', '존재하다, 영업해 오다'], ['packed', '꽉 찬'], ['fancy', '고급스러운'], ['for the rest of the day', '그날 남은 시간 내내'], ['pork belly', '삼겹살'], ['juicy', '육즙이 많은'], ['over charcoal', '숯불에'], ['unlimited', '무제한의'], ['regular', '단골'], ['rough week', '힘든 한 주'], ['comfort food', '위로가 되는 음식']]
+  }, {
+    t: '비교', q: 'How has eating out changed in your country over the years? Compare eating out in the past and the present.',
+    qk: '당신 나라의 외식 문화는 수년간 어떻게 변했나요? 과거와 현재를 비교해 주세요.',
+    tip: 'Past(특별한 날의 짜장면) ↔ Present(배달 앱, 다양성). 물가 상승이라는 단점과 내 행동 변화로 결론.',
+    p: [
+      ['MP', "In Korea, eating out has gone from a special occasion to an everyday thing.", '한국에서 외식은 특별한 날의 일에서 일상적인 일로 바뀌었어요.'],
+      ['Past', "When I was a kid, we only ate out on birthdays or when my dad got a bonus. We'd go to a Chinese restaurant and order jajangmyeon, and that felt like a huge treat. Most meals were home-cooked, and my mom spent hours in the kitchen every day.", '어릴 땐 생일이나 아빠가 보너스를 받았을 때만 외식을 했어요. 중국집에 가서 짜장면을 시켰는데, 그게 엄청난 특식처럼 느껴졌어요. 대부분의 끼니는 집밥이었고, 엄마는 매일 몇 시간씩 부엌에 계셨어요.'],
+      ['Present', "Now, lots of people, especially single people like me, eat out or order delivery almost every day. There are restaurants for every taste, from Vietnamese to Mexican, and with delivery apps, you can get almost anything delivered in thirty minutes. The flip side is that prices have gone up a lot. A simple lunch is like ten dollars now, so my coworkers and I complain about 'lunchflation' all the time.", '지금은 많은 사람들, 특히 저 같은 1인 가구는 거의 매일 외식하거나 배달을 시켜요. 베트남 음식부터 멕시코 음식까지 모든 취향의 식당이 있고, 배달 앱으로 거의 뭐든 30분 만에 받을 수 있어요. 반면 가격이 많이 올랐어요. 간단한 점심도 이제 만 원 정도라서, 동료들이랑 늘 "런치플레이션"이라고 불평해요.'],
+      ['Conclusion', "So eating out is way more convenient and diverse now, but I've been trying to cook at home more to save money.", '그래서 외식은 훨씬 편리하고 다양해졌지만, 저는 돈을 아끼려고 집에서 더 많이 해 먹으려 하고 있어요.']
+    ],
+    v: [['eat out', '외식하다'], ['special occasion', '특별한 날'], ['a huge treat', '엄청난 별식(즐거움)'], ['home-cooked', '집에서 만든'], ['order delivery', '배달시키다'], ['for every taste', '모든 취향에 맞는'], ['get ~ delivered', '~을 배달받다'], ['the flip side', '반면, 이면'], ['go up', '오르다'], ['diverse', '다양한']]
   }]
 },
 {
