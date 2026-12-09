@@ -3,7 +3,7 @@
 const KEY = 'opic-al-66-v1';
 const S = Object.assign({
   fav: [], done: [], hard: [], vhard: [], mySurvey: [], onlyMine: true, last: null, filter: 'all',
-  lang: 'both', hide: false, rate: 0.95, theme: 'auto', voice: '', mockVoice: true, cardKo: false
+  lang: 'both', hide: false, kw: false, rate: 0.95, theme: 'auto', voice: '', mockVoice: true, cardKo: false
 }, JSON.parse(localStorage.getItem(KEY) || '{}'));
 const save = () => localStorage.setItem(KEY, JSON.stringify(S));
 // 돌발 주제를 주제별로 나누면서 바뀐 ID로 기존 즐겨찾기·외움 기록을 옮김
@@ -12,7 +12,7 @@ const MOVED = { 'unexpected-0': 'recycle-0', 'unexpected-1': 'weather-0', 'unexp
 ['fav', 'done'].forEach(k => { S[k] = [...new Set(S[k].map(id => MOVED[id] || id))]; });
 save();
 
-const TOPICS = window.TOPICS, TIPS = window.TIPS;
+const TOPICS = window.TOPICS, TIPS = window.TIPS, PERSONA = window.PERSONA || [], STORIES = window.STORIES || [];
 const ALL = [];
 TOPICS.forEach(t => t.items.forEach((it, i) => { it.id = t.id + '-' + i; it.topic = t; it.n = i; ALL.push(it); }));
 // 화면·모의고사에선 실제 시험 순서(묘사 → 루틴 → 비교 → 과거경험)로 보여줌. ID(it.n)는 저장 기록 때문에 그대로 둠
@@ -29,9 +29,9 @@ const ORDER = ['home', 'work', 'movie', 'concert', 'tv', 'sportswatch', 'game', 
   'music', 'read', 'cook', 'pet', 'jog', 'bike', 'gym', 'yoga', 'swim', 'hike', 'domestic', 'overseas', 'staycation', 'biztrip',
   'roleplay', 'rp-movie', 'rp-shop', 'rp-repair', 'rp-phone', 'rp-travel', 'rp-hotel', 'rp-bank', 'rp-car',
   'rp-restaurant', 'rp-clinic', 'rp-gym', 'rp-home', 'rp-delivery', 'rp-friend', 'rp-eva',
-  'recycle', 'weather', 'tech', 'internet', 'transport', 'car', 'bank', 'delivery', 'hotel', 'holiday', 'furniture', 'chores',
+  'recycle', 'energy', 'weather', 'tech', 'internet', 'transport', 'car', 'bank', 'delivery', 'hotel', 'holiday', 'festival', 'furniture', 'chores',
   'neighbor', 'town', 'friends', 'appoint', 'school', 'freetime', 'industry', 'geo', 'shopping', 'fashion', 'salon', 'health',
-  'restaurant', 'library'];
+  'restaurant', 'food', 'library'];
 const rank = t => ORDER.indexOf(t.id) + 1 || 999;
 const inGroup = g => TOPICS.filter(t => t.group === g).sort((a, b) => rank(a) - rank(b));
 const SORTED = GROUPS.flatMap(inGroup);
@@ -53,6 +53,7 @@ const I = {
   q: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.6 2.6 0 0 1 5 .9c0 1.7-2.5 2.2-2.5 3.6M12 17h.01"/></svg>',
   mic: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>',
   search: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>',
+  key: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="15" r="4"/><path d="M10.8 12.2L20 3M17 6l3 3M15 8l2 2"/></svg>',
   eye: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3l18 18M10.6 10.6a2 2 0 0 0 2.8 2.8M9.9 5.1A9.8 9.8 0 0 1 12 5c6 0 10 7 10 7a17 17 0 0 1-3.2 3.9M6.1 6.1C3.6 7.8 2 12 2 12s4 7 10 7a9.6 9.6 0 0 0 5.9-2.1"/></svg>'
 };
 
@@ -71,6 +72,7 @@ function applyBody() {
   document.body.classList.remove('lang-en', 'lang-ko', 'lang-both');
   document.body.classList.add('lang-' + S.lang);
   document.body.classList.toggle('hide', S.hide);
+  document.body.classList.toggle('kw', S.kw);
 }
 
 /* ---------- toast ---------- */
@@ -149,6 +151,29 @@ function highlight(text, words) {
   ranges.forEach(([a, b]) => { out += esc(text.slice(last, a)) + '<mark>' + esc(text.slice(a, b)) + '</mark>'; last = b; });
   return out + esc(text.slice(last));
 }
+// 키워드 모드: 문단 첫머리 + 핵심 표현 + 이름·숫자만 뽑아 "보고 말하기" 단서로 씀
+const NUMW = 'two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|fifteen|twenty|thirty|forty|fifty|sixty|seventy|eighty|ninety|hundred|thousand|million|half|twice';
+const NUM_RE = new RegExp("\\b(?:\\d[\\d,.:]*(?:\\s?(?:a\\.m\\.|p\\.m\\.|%))?|(?:" + NUMW + ")(?:[- ](?:" + NUMW + "))*)\\b(?:\\s(?:percent|won|yen|kilometers?|kilograms?|minutes?|hours?|days?|weeks?|months?|years?(?:\\sold)?|times|floors?|people))?", 'gi');
+const NAME_RE = /\b[A-ZÀ-Ý][a-zà-ÿ'’]+(?:[\s-][A-ZÀ-Ý][a-zà-ÿ'’]+)*/g;
+const NOT_NAME = /^(I|I'm|I've|I'd|I'll|Oh|Okay|OK|So|And|But|Then|Now|Well|Yes|No|Honestly|Also|First|Next|Last|Hi|Hello|Thank|Thanks|Great|Perfect|Wow|Hmm)$/;
+function kwChips(text, words) {
+  const found = [];
+  const add = (a, b, cls) => { if (!found.some(r => a < r[1] && b > r[0])) found.push([a, b, cls]); };
+  words.forEach(w => { const m = termRe(w).exec(text); if (m) add(m.index, m.index + m[0].length, 'v'); });
+  let m;
+  while ((m = NAME_RE.exec(text))) {
+    const before = text.slice(0, m.index).trimEnd();
+    if (!before || /[.!?:]$/.test(before) || NOT_NAME.test(m[0])) continue; // 문장 첫 단어는 대문자라도 이름 아님
+    add(m.index, m.index + m[0].length, 'n');
+  }
+  while ((m = NUM_RE.exec(text))) add(m.index, m.index + m[0].length, 'n');
+  // 둘째 문장부터는 첫 두 단어를 흐린 단서로 넣어 문장 흐름을 잡게 함
+  const SENT = /[.!?]\s+([A-Za-z'’]+\s+[A-Za-z'’]+)/g;
+  while ((m = SENT.exec(text))) { const a = m.index + m[0].length - m[1].length; add(a, a + m[1].length, 's'); }
+  const open = text.split(/\s+/).slice(0, 3).join(' ').replace(/[,.;:!?]+$/, '');
+  const chips = found.filter(r => r[0] >= open.length).sort((a, b) => a[0] - b[0]).slice(0, 11);
+  return `<span class="k0">${esc(open)}…</span>` + chips.map(([a, b, c]) => `<span class="k ${c}">${esc(text.slice(a, b))}${c === 's' ? '…' : ''}</span>`).join('');
+}
 // 검색어 강조 (대소문자 무시, 모든 위치)
 function hlQuery(text, q) {
   if (!q) return esc(text);
@@ -224,6 +249,7 @@ function qaCard(it, opts = {}) {
         ${it.p.map((p, k) => `<div class="para">
           <span class="lbl">${esc(p[0])}</span>
           <button class="say" data-act="speakPara" data-speak="${it.id}-${k}" aria-label="이 문단 듣기">${I.play}</button>
+          <div class="kw" data-act="kwrev">${kwChips(p[1], words)}</div>
           <p class="en" data-act="reveal">${highlight(p[1], words)}</p>
           <p class="ko">${esc(p[2])}</p></div>`).join('')}
       </div>
@@ -252,7 +278,9 @@ function toolbar() {
       ${[['en', 'EN'], ['both', 'EN+한글'], ['ko', '한글']].map(([k, l]) => `<button data-act="lang" data-v="${k}" class="${S.lang === k ? 'on' : ''}" role="tab" aria-selected="${S.lang === k}">${l}</button>`).join('')}
     </div>
     <button class="toggle${S.hide ? ' on' : ''}" data-act="hide" aria-pressed="${S.hide}">${I.eye}가리기</button>
-  </div>`;
+    <button class="toggle${S.kw ? ' on' : ''}" data-act="kw" aria-pressed="${S.kw}">${I.key}키워드</button>
+  </div>
+  <p class="kwhint">🔑 키워드만 보고 직접 말해보세요. 막히면 키워드를 탭하면 원문이 나와요.</p>`;
 }
 const doneCount = t => t.items.filter(i => S.done.includes(i.id)).length;
 function tcard(t, wide) {
@@ -359,6 +387,10 @@ function renderPractice() {
       <small>답변 속 표현 ${VOC.length}개를 카드로 넘기며 외우기${S.vhard.length ? ` · 모르는 표현 ${S.vhard.length}개` : ''}</small></span></a>
     <a class="pcard" href="#/hard"><span class="ic">🤔</span><span class="tx"><b>헷갈리는 답변</b>
       <small>${S.hard.length ? `${S.hard.length}개 모아서 다시 보기` : '답변에서 "헷갈림"을 눌러두면 여기 모여요'}</small></span></a>
+    <a class="pcard" href="#/stories"><span class="ic">🧩</span><span class="tx"><b>스토리 재활용 지도</b>
+      <small>에피소드 ${STORIES.length}개를 어느 질문에 돌려 쓸 수 있는지 한눈에</small></span></a>
+    <a class="pcard" href="#/me"><span class="ic">🪪</span><span class="tx"><b>내 설정 요약</b>
+      <small>나이·가족·집·회사·단골 장소 · 답변끼리 말이 엇갈리지 않게</small></span></a>
     ${myN ? '' : `<a class="pcard soft" href="#/pick"><span class="ic">📝</span><span class="tx"><b>내 서베이 고르기</b><small>먼저 고르면 모의고사가 실제 시험과 더 비슷해져요</small></span></a>`}
   </div>`;
 }
@@ -553,6 +585,29 @@ function renderTips() {
         <div class="chips">${arr.map((p, pi) => `<button class="chip" data-act="speakWord" data-speak="tip-${gi}-${pi}" data-text="${esc(p.replace(/~/g, ''))}">${I.play}${esc(p)}</button>`).join('')}</div>`).join('')}</div>
   </div>`;
 }
+function renderMe() {
+  setHeader('🪪 내 설정 요약', true);
+  view.innerHTML = `<div class="fade">
+    <div class="tdesc">모든 예시답변이 공유하는 설정이에요. 시험 전에 훑어보면 답변끼리 나이·가족·장소가 엇갈리지 않아요. 영어 문장을 탭하면 발음을 들을 수 있어요.</div>
+    ${PERSONA.map(([h, rows], si) => `<div class="card"><h3>${esc(h)}</h3>
+      ${rows.map(([l, ko, en], ri) => `<div class="prow"><span class="pl">${esc(l)}</span><div><div class="pk">${esc(ko)}</div>
+        <button class="pe" data-act="speakWord" data-speak="me-${si}-${ri}" data-text="${esc(en)}">${esc(en)}</button></div></div>`).join('')}</div>`).join('')}
+  </div>`;
+}
+function renderStories() {
+  setHeader('🧩 스토리 재활용 지도', true);
+  const link = id => { const it = byId(id); return it ? `<a class="sl" href="#/t/${it.topic.id}/${it.n}">${it.topic.icon} ${esc(it.topic.title)} · ${esc(it.t)}</a>` : ''; };
+  const topic = id => TOPICS.find(t => t.id === id);
+  view.innerHTML = `<div class="fade">
+    <div class="tdesc">AL은 이야기를 많이 외우는 것보다 <b>몇 개의 이야기를 여러 질문에 돌려 쓰는</b> 게 핵심이에요. 아래 에피소드는 원래 답변(굵은 링크) 외에 오른쪽 질문들에도 그대로 쓸 수 있어요.</div>
+    ${STORIES.map(s => `<div class="card story"><h3>${s.icon} ${esc(s.title)}</h3>
+      <p class="sline">${esc(s.line)}</p>
+      <div class="small" style="font-weight:700">📍 이 이야기가 나오는 답변</div>
+      <div class="slinks">${[s.home, ...s.also].map(link).join('')}</div>
+      <div class="small" style="font-weight:700;margin-top:8px">♻️ 이렇게도 쓸 수 있어요</div>
+      <ul class="sfit">${s.fit.map(([tid, how]) => { const t = topic(tid); return t ? `<li><a href="#/t/${t.id}">${t.icon} ${esc(t.title)}</a> <span>${esc(how)}</span></li>` : ''; }).join('')}</ul></div>`).join('')}
+  </div>`;
+}
 function renderSettings() {
   setHeader('⚙️ 설정', false);
   const vopts = ['<option value="">자동 (미국 영어)</option>'].concat(voices.map(v => `<option ${S.voice === v.name ? 'selected' : ''} value="${esc(v.name)}">${esc(v.name)} (${esc(v.lang)})</option>`)).join('');
@@ -585,7 +640,7 @@ function setHeader(title, back) {
 
 /* ---------- router ---------- */
 function go(h) { location.hash = h; }
-const NAV = { t: 'home', pick: 'home', mock: 'practice', cards: 'practice', hard: 'practice' };
+const NAV = { t: 'home', pick: 'home', mock: 'practice', cards: 'practice', hard: 'practice', me: 'practice', stories: 'practice' };
 function route() {
   stopSpeak(); clearInterval(mTimer);
   const parts = (location.hash || '#/').slice(2).split('/');
@@ -600,6 +655,8 @@ function route() {
   else if (parts[0] === 'cards') renderCards();
   else if (parts[0] === 'pick') renderPick();
   else if (parts[0] === 'tips') renderTips();
+  else if (parts[0] === 'me') renderMe();
+  else if (parts[0] === 'stories') renderStories();
   else if (parts[0] === 'set') renderSettings();
   else renderHome();
   if (!(parts[0] === 't' && parts[2] != null)) window.scrollTo(0, 0);
@@ -660,6 +717,13 @@ document.addEventListener('click', e => {
       el.classList.toggle('on', S.hide); el.setAttribute('aria-pressed', S.hide);
       toast(S.hide ? '영어 답변을 가렸어요 · 문단을 탭하면 보여요' : '가리기 해제');
       break;
+    case 'kw':
+      S.kw = !S.kw; save(); applyBody();
+      document.querySelectorAll('.para.rev').forEach(x => x.classList.remove('rev'));
+      el.classList.toggle('on', S.kw); el.setAttribute('aria-pressed', S.kw);
+      toast(S.kw ? '키워드만 보여요 · 탭하면 원문' : '키워드 모드 해제');
+      break;
+    case 'kwrev': el.closest('.para').classList.toggle('rev'); break;
     case 'filter': S.filter = el.dataset.v; save(); renderHome(); break;
     case 'onlyMine': S.onlyMine = !S.onlyMine; save(); renderHome(); break;
     case 'pick': {

@@ -1959,6 +1959,153 @@ window.TOPICS = [
   }]
 },
 {
+  id: 'food', group: '돌발', icon: '🍲', title: '음식·한국 음식',
+  desc: '돌발: 한국 음식 소개, 즐겨 먹는 음식, 식문화 변화, 기억에 남는 음식. 외식·요리와 소재를 함께 써요.',
+  items: [{
+    t: '묘사', q: 'Tell me about a traditional food from your country. What is it, and how is it made or eaten?',
+    qk: '당신 나라의 전통 음식에 대해 말해주세요. 무엇이고, 어떻게 만들거나 먹나요?',
+    tip: '묘사 유형. 음식 선택(김치) → 생김새·맛 → 만드는 과정(김장: 배추 절이기 → 양념 → 버무리기) → 먹는 방식(모든 식사, 볶음밥·찌개). 낯선 단어는 한 줄 설명을 붙여요.',
+    p: [
+      ['MP', "If I had to pick one food that represents Korea, it would definitely be kimchi. We eat it at almost every meal, and every family's kimchi tastes a little different.", '한국을 대표하는 음식 하나를 고르라면 단연 김치예요. 거의 매 끼니 먹고, 집집마다 김치 맛이 조금씩 달라요.'],
+      ['Body', "Kimchi is basically fermented vegetables, usually napa cabbage, mixed with red pepper powder, garlic, ginger, and fish sauce. When it's fresh, it's crunchy and a little sweet. As it ages, it gets sour and stronger, and honestly, I like it best when it's really sour.", '김치는 기본적으로 발효시킨 채소인데, 보통 배추에 고춧가루, 마늘, 생강, 젓갈을 버무려요. 갓 담그면 아삭하고 살짝 달아요. 익을수록 시고 맛이 진해지는데, 솔직히 저는 푹 신 게 제일 좋아요.'],
+      ['Body', "Every November, my family gets together at my parents' house for gimjang, which is when you make enough kimchi for the whole winter. First, we soak about forty heads of cabbage in salt water overnight. The next day, everyone sits around big plastic sheets and rubs the red paste into every leaf. My boys wear plastic gloves and mostly eat raw oysters, but they help a little.", '매년 11월이면 우리 가족은 부모님 댁에 모여 김장을 해요. 겨울 내내 먹을 김치를 담그는 거예요. 먼저 배추 마흔 포기쯤을 밤새 소금물에 절여요. 다음 날 다들 큰 비닐 주위에 둘러앉아서 잎 하나하나에 빨간 양념을 발라요. 아들들은 비닐장갑을 끼고 주로 생굴만 먹지만 조금씩 도와요.'],
+      ['Conclusion', "We eat kimchi as a side dish, but also in kimchi stew and kimchi fried rice, which is my specialty. Whenever I travel abroad for more than a few days, it's the first thing I miss.", '김치는 반찬으로도 먹지만 김치찌개나 제 특기인 김치볶음밥으로도 먹어요. 며칠 넘게 해외에 나가면 제일 먼저 그리워지는 게 김치예요.']
+    ],
+    v: [['represent', '대표하다'], ['fermented', '발효된'], ['napa cabbage', '배추'], ['crunchy', '아삭한'], ['sour', '신'], ['get together', '모이다'], ['soak', '(물에) 담그다, 절이다'], ['overnight', '밤새'], ['rub A into B', 'A를 B에 문질러 바르다'], ['raw oyster', '생굴'], ['side dish', '반찬']]
+  }, {
+    t: '루틴', q: 'What do you usually eat in a day? Tell me about your typical meals from breakfast to dinner.',
+    qk: '하루에 보통 무엇을 먹나요? 아침부터 저녁까지 평소 식사에 대해 말해주세요.',
+    tip: '루틴 유형. 아침(아이들 챙기며 간단히) → 점심(회사 동료들과 한식) → 간식(커피) → 저녁(가족 저녁, 요일별). 시간 순서대로 말하면 구조가 저절로 잡혀요.',
+    p: [
+      ['MP', "On weekdays, my meals are pretty predictable. Breakfast is quick, lunch is social, and dinner is all about my family.", '평일엔 식사가 꽤 정해져 있어요. 아침은 빠르게, 점심은 사람들과, 저녁은 오롯이 가족과요.'],
+      ['Body', "In the morning, I'm busy getting the boys ready for school, so I usually just grab a piece of toast and a boiled egg, and a coffee, of course. At work, lunch is the highlight. My team goes out together at twelve, usually for Korean food like kimchi stew or bibimbap. Korean lunches always come with rice, soup, and a few side dishes, so it's a pretty balanced meal.", '아침엔 아이들 학교 보낼 준비로 바빠서 보통 토스트 한 조각이랑 삶은 달걀, 그리고 당연히 커피를 마셔요. 회사에선 점심이 하이라이트예요. 팀이 12시에 같이 나가서 보통 김치찌개나 비빔밥 같은 한식을 먹어요. 한국 점심은 늘 밥, 국, 반찬 몇 가지가 같이 나와서 꽤 균형 잡힌 식사예요.'],
+      ['Body', "Around four, I get a little hungry, so I have a snack, usually some nuts or a banana. I try to avoid the cookies in the office kitchen, but I don't always win. Dinner is around seven thirty with my family. My wife and I take turns cooking, and on Fridays we eat out.", '4시쯤 되면 출출해서 간식을 먹는데, 보통 견과류나 바나나예요. 사무실 탕비실 과자는 피하려고 하는데 늘 이기진 못해요. 저녁은 7시 반쯤 가족과 먹어요. 아내와 제가 번갈아 요리하고, 금요일엔 외식해요.'],
+      ['Conclusion', "Since my health checkup last year, I've been trying to eat less late at night. It's hard, especially when my boys order chicken during a soccer game.", '작년 건강검진 이후로 밤늦게 덜 먹으려고 노력 중이에요. 쉽진 않아요. 특히 아들들이 축구 경기 보면서 치킨을 시킬 때는요.']
+    ],
+    v: [['predictable', '예측 가능한, 늘 같은'], ['get A ready for', 'A를 ~할 준비를 시키다'], ['grab', '간단히 먹다, 집다'], ['boiled egg', '삶은 달걀'], ['highlight', '하이라이트'], ['come with', '~이 딸려 나오다'], ['balanced', '균형 잡힌'], ['snack', '간식'], ['avoid', '피하다'], ['take turns', '번갈아 하다'], ['health checkup', '건강검진']]
+  }, {
+    t: '비교', q: 'How has food culture in your country changed compared to the past? What foods are popular now that were not popular before?',
+    qk: '당신 나라의 음식 문화는 과거와 비교해 어떻게 변했나요? 예전엔 인기 없다가 지금 인기 있는 음식은 무엇인가요?',
+    tip: '비교 유형. Past(집밥, 특별한 날 짜장면, 외국 음식은 드묾) → Present(세계 음식, 브런치, 마라탕·탕후루 유행, SNS용 음식) → 변하지 않은 것(결국 김치찌개). 아이들 유행 음식 예시가 생생해요.',
+    p: [
+      ['MP', "Food culture in Korea has become much more global, and trends change so fast now that it's hard to keep up.", '한국의 음식 문화는 훨씬 국제적으로 변했고, 요즘은 유행이 너무 빨리 바뀌어서 따라가기 힘들 정도예요.'],
+      ['Past', "When I was a kid, almost every meal was Korean home cooking. Foreign food meant a burger on a special day or pizza for a birthday party. Eating out usually meant jajangmyeon, black bean noodles, at a Chinese restaurant. My parents had never even tried Thai or Mexican food until I was in college.", '어릴 땐 거의 모든 끼니가 한국식 집밥이었어요. 외국 음식이라고 하면 특별한 날 먹는 햄버거나 생일 파티 피자 정도였어요. 외식은 보통 중국집 짜장면이었고요. 부모님은 제가 대학에 갈 때까지 태국 음식이나 멕시코 음식은 먹어본 적도 없으셨어요.'],
+      ['Present', "Now you can find food from almost any country in Seoul. People go out for brunch, Vietnamese pho, or Indian curry without thinking twice. Trends also come and go every few months. My boys went crazy for spicy malatang last year and candied fruit on a stick the year before. And a lot of food is made to look good on Instagram first and taste good second.", '지금은 서울에서 거의 모든 나라 음식을 찾을 수 있어요. 사람들은 브런치, 베트남 쌀국수, 인도 커리를 별생각 없이 먹으러 가요. 유행도 몇 달마다 왔다 갔다 해요. 우리 아들들은 작년엔 매운 마라탕에, 그 전해엔 탕후루에 푹 빠졌어요. 그리고 많은 음식이 맛보다 먼저 인스타그램에서 예뻐 보이게 만들어져요.'],
+      ['Conclusion', "But some things never change. After a week of trendy food, what everyone in my family really wants on Sunday night is a simple bowl of kimchi stew.", '그래도 변하지 않는 것도 있어요. 일주일 내내 유행 음식을 먹고 나면, 일요일 밤에 우리 가족 모두가 진짜 원하는 건 소박한 김치찌개 한 그릇이에요.']
+    ],
+    v: [['global', '국제적인, 세계적인'], ['keep up', '따라가다'], ['home cooking', '집밥'], ['black bean noodles', '짜장면'], ['without thinking twice', '별생각 없이, 망설임 없이'], ['come and go', '왔다 갔다 하다'], ['go crazy for', '~에 열광하다'], ['candied fruit', '탕후루, 설탕 입힌 과일'], ['trendy', '유행하는'], ['some things never change', '변하지 않는 것도 있다']]
+  }, {
+    t: '과거경험', q: 'Tell me about a memorable food experience. Maybe you tried a new food for the first time. What happened?',
+    qk: '음식과 관련된 기억에 남는 경험에 대해 말해주세요. 처음 먹어본 음식일 수도 있어요. 무슨 일이 있었나요?',
+    tip: '처음 경험 유형. 배경(일본 출장, 거래처와의 저녁) → 문제(낫토·생선 눈알 같은 낯선 음식, 거절하기 어려움) → 대처(웃으며 도전) → 결과(관계가 가까워짐). 문화 차이 에피소드는 채점자에게 신선해요.',
+    p: [
+      ['MP', "The most memorable food experience I've had was a business dinner in Osaka, where I had to eat raw horse meat in front of an important customer.", '가장 기억에 남는 음식 경험은 오사카 출장 저녁 자리였는데, 중요한 고객 앞에서 말고기 육회를 먹어야 했어요.'],
+      ['Body', "It was a few years ago, and we were visiting a hospital group that was thinking about buying our ultrasound machines. After the meeting, their director took us to a small, very traditional restaurant. Halfway through dinner, the chef brought out a plate of thin red slices and the director said proudly, This is basashi, raw horse meat. It's a local specialty.", '몇 년 전이었는데, 저희 초음파 기기 구매를 검토하던 병원 그룹을 방문했어요. 회의가 끝나고 그쪽 원장님이 작고 아주 전통적인 식당에 데려가셨어요. 식사 중간에 셰프가 얇고 빨간 고기 한 접시를 내왔고, 원장님이 자랑스럽게 이건 바사시, 말고기 육회예요. 이 지역 특산이에요라고 하셨어요.'],
+      ['Body', "I'm not a picky eater, but I'd never even thought about eating horse. Everyone was watching me. So I smiled, dipped a piece in soy sauce with garlic, and ate it. To my surprise, it was actually really good, soft and a little sweet, kind of like Korean beef tartare. I even asked for a second piece.", '저는 편식하는 편은 아니지만 말고기를 먹는다는 건 생각조차 해본 적이 없었어요. 다들 저를 보고 있었어요. 그래서 웃으면서 마늘 넣은 간장에 한 점 찍어 먹었어요. 놀랍게도 정말 맛있었어요. 부드럽고 살짝 달아서 한국 육회 같았어요. 한 점 더 달라고까지 했어요.'],
+      ['Conclusion', "The director laughed and poured me a drink, and after that, the whole mood changed. We signed the deal a month later. My team still jokes that I closed that deal with a piece of horse meat.", '원장님이 웃으면서 술을 따라주셨고, 그 뒤로 분위기가 완전히 바뀌었어요. 한 달 뒤에 계약을 맺었어요. 팀원들은 아직도 제가 말고기 한 점으로 그 계약을 따냈다고 농담해요.']
+    ],
+    v: [['in front of', '~의 앞에서'], ['customer', '고객'], ['director', '원장, 책임자'], ['halfway through', '~의 중간쯤에'], ['bring out', '내오다'], ['local specialty', '지역 특산물'], ['picky eater', '편식하는 사람'], ['dip A in B', 'A를 B에 찍다'], ['to my surprise', '놀랍게도'], ['pour', '(술을) 따르다'], ['close a deal', '계약을 성사시키다']]
+  }]
+},
+{
+  id: 'festival', group: '돌발', icon: '🏮', title: '지역 축제·행사',
+  desc: '돌발: 지역 축제 소개, 축제에서 하는 일, 축제의 변화, 기억에 남는 축제. 명절·여행 답변과 소재를 공유해요.',
+  items: [{
+    t: '묘사', q: 'Tell me about a festival or event in your country. What is it, and what do people do there?',
+    qk: '당신 나라의 축제나 행사에 대해 말해주세요. 무엇이고, 사람들은 거기서 무엇을 하나요?',
+    tip: '묘사 유형. 축제 선택(진주 남강 유등축제 또는 보령 머드축제 → 가족 경험이 있는 등불축제) → 장소·시기 → 볼거리(강 위 수천 개 등) → 분위기·하는 일. 감각 묘사(불빛·냄새·소리)를 넣어요.',
+    p: [
+      ['MP', "One of my favorite festivals in Korea is the Jinju Namgang Lantern Festival. It's held every October in Jinju, a city in the south, along the Namgang River.", '제가 좋아하는 한국 축제 중 하나는 진주 남강 유등축제예요. 매년 10월 남쪽 도시 진주의 남강 일대에서 열려요.'],
+      ['Body', "The highlight is the river itself. Thousands of lanterns float on the water, and they're shaped like everything you can imagine: dragons, tigers, traditional houses, even famous cartoon characters. At night, when they're all lit up, the whole river glows red, gold, and blue. There's also a long floating bridge you can walk across, so you feel like you're walking through the lights.", '하이라이트는 강 그 자체예요. 수천 개의 등이 물 위에 떠 있는데, 용, 호랑이, 한옥, 유명 만화 캐릭터까지 상상할 수 있는 온갖 모양이에요. 밤에 불이 다 켜지면 강 전체가 빨강, 금색, 파랑으로 빛나요. 걸어서 건널 수 있는 긴 부교도 있어서 불빛 사이를 걷는 기분이에요.'],
+      ['Body', "People walk along the riverside eating street food, like grilled squid and hotteok, sweet pancakes. Kids can make their own small lantern and write a wish on it. There are also performances on a stage near the fortress, with traditional drums and fireworks on the weekend.", '사람들은 구운 오징어나 달콤한 호떡 같은 길거리 음식을 먹으며 강변을 걸어요. 아이들은 작은 등을 직접 만들고 소원을 적을 수 있어요. 성 근처 무대에선 전통 북 공연도 있고, 주말엔 불꽃놀이도 해요.'],
+      ['Conclusion', "It's crowded, and the traffic is terrible, but it's honestly one of the most beautiful things I've seen in Korea. If you ever visit in October, it's worth the trip.", '붐비고 교통도 최악이지만, 솔직히 한국에서 본 가장 아름다운 풍경 중 하나예요. 10월에 오시면 가볼 만한 가치가 있어요.']
+    ],
+    v: [['lantern', '등, 랜턴'], ['be held', '열리다'], ['float', '(물에) 뜨다'], ['be shaped like', '~ 모양이다'], ['lit up', '불이 켜진'], ['glow', '빛나다'], ['floating bridge', '부교'], ['riverside', '강변'], ['write a wish', '소원을 적다'], ['fireworks', '불꽃놀이'], ['worth the trip', '가볼 만한 가치가 있는']]
+  }, {
+    t: '루틴', q: 'What do you usually do when you go to a festival? Tell me about everything you do, from preparing to coming home.',
+    qk: '축제에 가면 보통 무엇을 하나요? 준비부터 집에 돌아올 때까지 하는 일을 모두 말해주세요.',
+    tip: '루틴 유형. 준비(일정·주차 정보, 대중교통, 간식·보조배터리) → 현장(입구 지도 사진, 아이들과 만날 장소 정하기, 먹거리 → 체험 → 공연) → 귀가(사람 몰리기 전 출발). 아빠다운 안전 디테일이 포인트예요.',
+    p: [
+      ['MP', "With two young kids, going to a festival takes some planning, so I've developed a pretty set routine.", '어린아이가 둘이라 축제에 가려면 계획이 좀 필요해서, 꽤 정해진 루틴이 생겼어요.'],
+      ['Body', "A few days before, I check the festival website for the schedule, especially the times for performances and fireworks. Parking is always a nightmare at festivals, so we take public transportation whenever we can. I also pack a bag with snacks, water, wet wipes, and a portable charger, because my phone dies fast when I'm taking a hundred photos.", '며칠 전에 축제 웹사이트에서 일정, 특히 공연과 불꽃놀이 시간을 확인해요. 축제 주차는 늘 악몽이라 가능하면 대중교통을 타요. 간식, 물, 물티슈, 보조배터리도 가방에 챙겨요. 사진을 백 장씩 찍다 보면 휴대폰이 금방 꺼지거든요.'],
+      ['Body', "When we arrive, the first thing I do is take a picture of the festival map at the entrance. Then I tell the boys our meeting spot in case anyone gets lost, usually a big sign or a food truck. After that, we eat first, because hungry kids are grumpy kids. Then we do the hands-on activities and try to find a good spot for the main performance.", '도착하면 제일 먼저 입구에 있는 축제 지도를 사진 찍어요. 그리고 누가 길을 잃을 경우를 대비해서 아이들에게 만날 장소를 정해줘요. 보통 큰 간판이나 푸드트럭이요. 그다음엔 먹는 것부터 해요. 배고픈 아이는 짜증 내는 아이거든요. 그러고 나서 체험 활동을 하고 메인 공연을 볼 좋은 자리를 찾아요.'],
+      ['Conclusion', "And we always leave about ten minutes before the end. If you wait until everyone leaves, you'll spend an hour stuck in the crowd. The boys complain, but they're usually asleep before we get home.", '그리고 항상 끝나기 10분쯤 전에 나와요. 다들 나갈 때까지 기다리면 한 시간은 인파에 갇혀 있게 되거든요. 아이들은 투덜대지만 보통 집에 도착하기도 전에 잠들어요.']
+    ],
+    v: [['take some planning', '계획이 좀 필요하다'], ['a set routine', '정해진 루틴'], ['schedule', '일정'], ['a nightmare', '악몽'], ['public transportation', '대중교통'], ['wet wipes', '물티슈'], ['portable charger', '보조배터리'], ['meeting spot', '만날 장소'], ['in case', '~할 경우를 대비해'], ['grumpy', '짜증 내는'], ['hands-on activity', '체험 활동'], ['stuck in the crowd', '인파에 갇힌']]
+  }, {
+    t: '비교', q: 'How have festivals in your country changed compared to the past? What are the differences?',
+    qk: '당신 나라의 축제는 과거와 비교해 어떻게 변했나요? 차이점은 무엇인가요?',
+    tip: '비교 유형. Past(동네 장터 같은 소박한 축제, 어르신 위주, 노래자랑) → Present(지역마다 수백 개, SNS 포토존, 드론쇼, 체험 위주) → 문제(비싼 먹거리·바가지, 비슷비슷함) → 의견.',
+    p: [
+      ['MP', "Festivals in Korea have changed from small local events into big attractions that cities compete over.", '한국의 축제는 작은 동네 행사에서 도시들이 경쟁하는 큰 관광 상품으로 바뀌었어요.'],
+      ['Past', "When I was a kid, a festival was basically a big outdoor market in my grandparents' town. There were food stalls, games for kids, and a singing contest where old men sang trot songs on a small stage. It was simple and a little messy, and most of the people there were locals.", '어릴 때 축제라고 하면 기본적으로 조부모님 동네의 큰 야외 장터였어요. 먹거리 노점, 아이들 놀이, 그리고 작은 무대에서 할아버지들이 트로트를 부르는 노래자랑이 있었어요. 소박하고 좀 어수선했고, 온 사람 대부분이 동네 주민이었어요.'],
+      ['Present', "Now there are hundreds of festivals every year, and almost every city has its own, from cherry blossoms to mud to ice fishing. They're much bigger and more organized. There are photo zones made for social media, drone light shows instead of just fireworks, and lots of hands-on programs for kids. People travel hours just to go to one.", '지금은 매년 수백 개의 축제가 열리고, 벚꽃부터 머드, 얼음낚시까지 거의 모든 도시에 자기만의 축제가 있어요. 훨씬 크고 체계적이에요. SNS용 포토존이 있고, 불꽃놀이 대신 드론 라이트쇼를 하고, 아이들 체험 프로그램도 많아요. 사람들은 축제 하나 보러 몇 시간씩 이동해요.'],
+      ['Conclusion', "The downside is that many festivals now feel the same, and food prices can be ridiculous. Last year, I paid twenty thousand won for a small plate of pork skewers. But for families like mine, today's festivals are still a great day out.", '단점은 많은 축제가 이제 다 비슷하게 느껴지고 먹거리 가격이 터무니없을 때가 있다는 거예요. 작년엔 꼬치 한 접시에 2만 원을 냈어요. 그래도 우리 같은 가족에겐 요즘 축제가 여전히 멋진 나들이예요.']
+    ],
+    v: [['local', '지역의, 동네의'], ['attraction', '관광 명소, 볼거리'], ['compete over', '~을 두고 경쟁하다'], ['food stall', '먹거리 노점'], ['singing contest', '노래자랑'], ['messy', '어수선한'], ['organized', '체계적인'], ['photo zone', '포토존'], ['drone light show', '드론 라이트쇼'], ['ridiculous', '터무니없는'], ['skewer', '꼬치'], ['a day out', '나들이']]
+  }, {
+    t: '과거경험', q: 'Tell me about a memorable festival you went to. When was it, who did you go with, and what happened?',
+    qk: '기억에 남는 축제에 대해 말해주세요. 언제, 누구와 갔고, 무슨 일이 있었나요?',
+    tip: 'Problem 유형. 배경(작년 보령 머드축제, 가족) → 신남(머드 슬라이드) → 문제(작은아들 휴대폰을 진흙탕에 빠뜨림 → 아니 내 휴대폰) → 해결(방수 덕분에 살아남음) → 결론. 축제 루틴 답변의 준비성과 대비돼서 웃겨요.',
+    p: [
+      ['MP', "The most memorable festival I've been to was the Boryeong Mud Festival last summer, mostly because my phone almost disappeared into the mud.", '가장 기억에 남는 축제는 작년 여름 보령 머드축제예요. 주로 제 휴대폰이 진흙 속으로 사라질 뻔했기 때문이에요.'],
+      ['Body', "Boryeong is a beach town on the west coast, and the festival is basically a giant mud playground. There are mud slides, mud pools, and mud wrestling. My boys had been looking forward to it for weeks. Within ten minutes of arriving, all four of us were covered in gray mud from head to toe, and we couldn't stop laughing.", '보령은 서해안의 해변 도시인데, 축제는 거의 거대한 진흙 놀이터예요. 진흙 미끄럼틀, 진흙 수영장, 진흙 씨름까지 있어요. 아들들은 몇 주 동안 그날만 기다렸어요. 도착한 지 10분 만에 넷 다 머리부터 발끝까지 회색 진흙을 뒤집어썼고, 웃음이 멈추지 않았어요.'],
+      ['Body', "Then my younger son asked to take a picture of me on the mud slide. I handed him my phone, and on my way down, I heard him scream. He'd slipped and dropped it into the deepest mud pool. I jumped in and searched with my hands for about five minutes, while a crowd of strangers cheered me on. Finally, I pulled it out, completely brown.", '그러다 작은아들이 미끄럼틀 타는 제 사진을 찍어주겠다고 했어요. 휴대폰을 건넸는데, 내려가는 길에 아들 비명이 들렸어요. 미끄러지면서 제일 깊은 진흙탕에 휴대폰을 빠뜨린 거예요. 제가 뛰어들어 5분쯤 손으로 더듬었고, 모르는 사람들이 응원을 해줬어요. 결국 완전히 갈색이 된 휴대폰을 건져냈어요.'],
+      ['Conclusion', "Luckily, it was waterproof. After a long shower, it worked perfectly. And the photo my son took right before he slipped is now my favorite picture of the whole summer.", '다행히 방수 폰이었어요. 한참 씻어냈더니 완벽하게 작동했어요. 그리고 아들이 미끄러지기 직전에 찍은 사진은 이제 그해 여름 제일 좋아하는 사진이에요.']
+    ],
+    v: [['disappear', '사라지다'], ['playground', '놀이터'], ['mud slide', '진흙 미끄럼틀'], ['look forward to', '~을 고대하다'], ['be covered in', '~을 뒤집어쓰다'], ['from head to toe', '머리부터 발끝까지'], ['hand', '건네주다'], ['slip', '미끄러지다'], ['cheer A on', 'A를 응원하다'], ['pull ~ out', '~을 끄집어내다'], ['waterproof', '방수의']]
+  }]
+},
+{
+  id: 'energy', group: '돌발', icon: '💡', title: '에너지 절약·환경',
+  desc: '돌발: 에너지 절약 방법, 집에서 하는 습관, 에너지 사용의 변화, 관련 경험. 재활용·날씨 돌발, 15번 환경 이슈와 소재를 공유해요.',
+  items: [{
+    t: '묘사', q: 'What do people in your country do to save energy? Tell me about the ways people try to save energy.',
+    qk: '당신 나라 사람들은 에너지를 아끼기 위해 무엇을 하나요? 사람들이 에너지를 절약하는 방법을 말해주세요.',
+    tip: '묘사 유형. 왜 중요한지(에너지 대부분 수입, 여름·겨울 전기요금) → 가정(에어컨 26도, 대기전력 차단, LED) → 공공(지하철, 건물 실내 온도 제한) → 정부 제도(에너지 효율 등급). 숫자를 넣으면 구체적이에요.',
+    p: [
+      ['MP', "Korea imports almost all of its energy, so saving energy is something people take pretty seriously, especially in summer and winter.", '한국은 에너지 거의 전부를 수입해서, 특히 여름과 겨울엔 사람들이 에너지 절약을 꽤 진지하게 여겨요.'],
+      ['Body', "At home, the most common thing is being careful with the air conditioner and heating. A lot of people keep the AC at around twenty-six degrees in summer and use a fan along with it. People also unplug things or use power strips with switches to cut standby power, and most homes have switched to LED lights.", '집에선 에어컨과 난방을 조심해서 쓰는 게 가장 흔해요. 많은 사람이 여름엔 에어컨을 26도 정도로 두고 선풍기를 같이 틀어요. 플러그를 뽑거나 스위치 달린 멀티탭으로 대기전력을 끊기도 하고, 대부분 집이 LED 조명으로 바꿨어요.'],
+      ['Body', "Public places have rules too. Government buildings aren't allowed to set the AC below a certain temperature, and many stores now have to keep their doors closed when the AC is on. When you buy appliances, they come with an energy efficiency label from one to five, and people really check it, because electricity bills go up a lot if you use more.", '공공장소에도 규칙이 있어요. 관공서는 에어컨을 일정 온도 아래로 설정할 수 없고, 많은 가게가 이제 에어컨을 켤 땐 문을 닫아둬야 해요. 가전제품을 사면 1등급부터 5등급까지 에너지 효율 등급이 붙어 있는데, 많이 쓸수록 전기요금이 크게 올라서 사람들이 정말 확인해요.'],
+      ['Conclusion', "So for most people, saving energy is about both the environment and their wallet. Honestly, for me, the wallet usually wins the argument.", '그래서 대부분 사람에게 에너지 절약은 환경과 지갑 둘 다의 문제예요. 솔직히 저한테는 보통 지갑이 이겨요.']
+    ],
+    v: [['import', '수입하다'], ['take ~ seriously', '~을 진지하게 여기다'], ['air conditioner', '에어컨'], ['unplug', '플러그를 뽑다'], ['power strip', '멀티탭'], ['standby power', '대기전력'], ['switch to', '~로 바꾸다'], ['appliance', '가전제품'], ['energy efficiency', '에너지 효율'], ['electricity bill', '전기요금'], ['win the argument', '논쟁에서 이기다']]
+  }, {
+    t: '루틴', q: 'What do you do at home to save energy? Tell me about your daily habits.',
+    qk: '집에서 에너지를 아끼기 위해 무엇을 하나요? 일상 습관을 말해주세요.',
+    tip: '루틴 유형. 아침(나가기 전 멀티탭 끄기) → 낮(로봇청소기·세탁기 예약을 심야로) → 저녁(아들들 방 불 끄기 순찰, 게임기 대기전력) → 계절(겨울 내복·온수매트). 아들들과의 에피소드로 생동감을.',
+    p: [
+      ['MP', "I wouldn't call myself an environmentalist, but I do have a few energy-saving habits, and I've made them family rules.", '스스로 환경운동가라고 하진 않겠지만, 에너지 절약 습관이 몇 가지 있고 그걸 가족 규칙으로 만들었어요.'],
+      ['Body', "In the morning, before we leave, I do a quick round. I switch off the power strips for the TV and the game console, because they use power even when they're off. During the day, the house is empty, so the heating or AC is set to go on only thirty minutes before we get home. I control it with an app, which, as a tech person, I love.", '아침에 나가기 전에 집을 한 바퀴 돌아요. TV랑 게임기 멀티탭을 끄는데, 꺼져 있어도 전기를 쓰거든요. 낮엔 집이 비어 있어서 난방이나 에어컨이 우리가 도착하기 30분 전에만 켜지게 해둬요. 앱으로 조절하는데, 기술 쪽 사람으로서 정말 좋아해요.'],
+      ['Body', "In the evening, my biggest job is being the light police. My boys leave lights on everywhere, so every night I walk around turning them off. We made a deal: whoever leaves a light on the most in a week has to take out the recycling. My younger son has lost three weeks in a row.", '저녁엔 제 가장 큰 일이 불 끄는 경찰 노릇이에요. 아이들이 여기저기 불을 켜놓고 다녀서 매일 밤 돌아다니며 꺼요. 그래서 약속을 했어요. 일주일에 불을 제일 많이 켜둔 사람이 분리수거를 하기로요. 작은아들이 3주 연속으로 졌어요.'],
+      ['Conclusion', "In winter, instead of turning the heating way up, we wear thick socks and use electric blankets. Our bill dropped about fifteen percent last winter, and the boys learned something, so I'd call it a win.", '겨울엔 난방을 확 올리는 대신 두꺼운 양말을 신고 전기요를 써요. 작년 겨울 요금이 15%쯤 줄었고 아이들도 뭔가 배웠으니, 성공이라고 할 만하죠.']
+    ],
+    v: [['environmentalist', '환경운동가'], ['energy-saving', '에너지 절약의'], ['do a round', '한 바퀴 돌며 점검하다'], ['switch off', '끄다'], ['be set to', '~하도록 설정되다'], ['leave ~ on', '~을 켜두다'], ['make a deal', '약속하다'], ['take out the recycling', '분리수거를 내다'], ['in a row', '연속으로'], ['turn ~ up', '(온도를) 올리다'], ['electric blanket', '전기요']]
+  }, {
+    t: '비교', q: 'How has the way people use energy at home changed compared to the past?',
+    qk: '집에서 에너지를 쓰는 방식은 과거와 비교해 어떻게 변했나요?',
+    tip: '비교 유형. Past(연탄·석유난로, 선풍기 한 대, 가전 몇 개) → Present(에어컨·건조기·식기세척기, 전기차 충전, 태양광·스마트 계량기) → 결론(편해졌지만 더 많이 씀 → 그래서 효율이 중요). 할머니 집 연탄과 대비.',
+    p: [
+      ['MP', "Homes today use much more energy than in the past, but they also use it much more efficiently.", '요즘 집은 예전보다 에너지를 훨씬 많이 쓰지만, 훨씬 효율적으로 쓰기도 해요.'],
+      ['Past', "At my grandparents' house, heating meant coal briquettes, and in my parents' first apartment, there was a kerosene heater in the living room that made the whole place smell. In summer, we had one electric fan for the whole family, and we fought over who got to sit in front of it. There were only a few appliances, like a TV, a fridge, and a rice cooker.", '조부모님 댁에선 난방이 연탄이었고, 부모님 첫 아파트엔 거실에 석유난로가 있어서 온 집에 냄새가 뱄어요. 여름엔 온 가족이 선풍기 한 대를 썼고, 누가 그 앞에 앉을지로 싸웠어요. 가전제품도 TV, 냉장고, 밥솥 정도로 몇 개 없었어요.'],
+      ['Present', "Now my apartment has air conditioners in every room, a dryer, a dishwasher, a robot vacuum, and about fifteen devices charging at any time. Some of my neighbors even charge electric cars in the parking garage. On the other hand, appliances are far more efficient, and new apartments have solar panels on the roof and smart meters, so you can see exactly how much power you're using on your phone.", '지금 우리 집은 방마다 에어컨이 있고, 건조기, 식기세척기, 로봇청소기에, 항상 충전 중인 기기가 열다섯 개쯤 돼요. 이웃 중엔 주차장에서 전기차를 충전하는 사람도 있어요. 반면에 가전은 훨씬 효율적이고, 새 아파트엔 옥상 태양광 패널과 스마트 계량기가 있어서 전기를 얼마나 쓰는지 휴대폰으로 정확히 볼 수 있어요.'],
+      ['Conclusion', "So life is way more comfortable, but we depend on electricity for everything. That's why I think efficiency matters more than ever. My kids can't even imagine a summer with just one fan.", '그래서 생활은 훨씬 편해졌지만 모든 걸 전기에 의존해요. 그래서 효율이 그 어느 때보다 중요하다고 생각해요. 우리 아이들은 선풍기 한 대로 버티는 여름을 상상도 못 해요.']
+    ],
+    v: [['efficiently', '효율적으로'], ['coal briquette', '연탄'], ['kerosene heater', '석유난로'], ['electric fan', '선풍기'], ['rice cooker', '밥솥'], ['device', '기기'], ['parking garage', '주차장'], ['solar panel', '태양광 패널'], ['smart meter', '스마트 계량기'], ['depend on', '~에 의존하다'], ['matter', '중요하다']]
+  }, {
+    t: '과거경험', q: 'Tell me about a time when you experienced a power outage or an energy-related problem. What happened, and how did you deal with it?',
+    qk: '정전이나 에너지 관련 문제를 겪었던 때에 대해 말해주세요. 무슨 일이 있었고 어떻게 대처했나요?',
+    tip: 'Problem 유형. 배경(작년 8월 폭염, 아파트 전체 정전) → 문제(에어컨·엘리베이터·냉장고 멈춤, 12층 계단) → 대처(아이스박스, 손전등, 할머니 챙기기) → 결과(촛불 아래 보드게임, 이웃과 친해짐). 이웃 할머니 설정과 연결돼요.',
+    p: [
+      ['MP', "Last August, during a heat wave, our whole apartment building lost power for almost six hours, and it was one of the longest nights of the summer.", '작년 8월 폭염 때 우리 아파트 전체가 거의 여섯 시간 동안 정전됐는데, 그해 여름 가장 긴 밤 중 하나였어요.'],
+      ['Body', "It was around eight p.m., and it was still over thirty degrees outside. Everyone in the area had their AC on full blast, and a transformer near our complex just gave up. Suddenly, everything went dark and silent. No AC, no elevator, and no internet. And we live on the twelfth floor.", '저녁 8시쯤이었는데 밖은 여전히 30도가 넘었어요. 동네 사람들이 다 에어컨을 최대로 틀어놓으니, 단지 근처 변압기가 그냥 나가버렸어요. 갑자기 모든 게 깜깜하고 조용해졌어요. 에어컨도, 엘리베이터도, 인터넷도 없었어요. 그리고 저희는 12층에 살아요.'],
+      ['Body', "First, I found our camping lantern and flashlights. Then I moved the most important food from the fridge into our camping cooler with ice packs. After that, I went next door to check on the elderly lady who lives alone. She was fine, so I brought her some cold water and a battery-powered fan from our camping gear.", '먼저 캠핑 랜턴이랑 손전등을 찾았어요. 그다음 냉장고에서 제일 중요한 음식을 아이스팩 넣은 캠핑 쿨러로 옮겼어요. 그 뒤엔 혼자 사시는 옆집 할머니가 괜찮으신지 보러 갔어요. 괜찮으셔서 시원한 물이랑 캠핑 장비 중 건전지 선풍기를 갖다 드렸어요.'],
+      ['Conclusion', "Back home, with no screens, we played board games by lantern light, sweating and laughing. When the power finally came back at two a.m., the boys actually groaned. I guess all that camping gear wasn't a waste of money after all.", '집에 돌아와선 화면 없이 랜턴 불빛 아래에서 땀 흘리고 웃으며 보드게임을 했어요. 새벽 2시에 드디어 전기가 들어오자 아이들이 오히려 아쉬워했어요. 그 많은 캠핑 장비가 결국 돈 낭비는 아니었나 봐요.']
+    ],
+    v: [['heat wave', '폭염'], ['lose power', '정전되다'], ['on full blast', '최대로'], ['transformer', '변압기'], ['give up', '멈추다, 포기하다'], ['flashlight', '손전등'], ['cooler', '아이스박스, 쿨러'], ['check on', '~가 괜찮은지 살피다'], ['camping gear', '캠핑 장비'], ['groan', '끙 하며 아쉬워하다'], ['after all', '결국']]
+  }]
+},
+{
   id: 'rp-eva', group: '롤플레이', icon: '🙋', title: 'Eva에게 질문하기',
   desc: '"저도 ~해요. 저에게 질문해 보세요" 유형. 11번 또는 콤보 중간에 나와요. 질문 사이사이 내 의견을 한 줄씩 넣으면 일방적인 나열이 되지 않아요.',
   items: [{
@@ -2554,7 +2701,7 @@ window.TOPICS = [
     tip: '루틴 유형. 설날 하루 일정: 아침 차례(간소화) → 세배와 세뱃돈 → 점심 떡국 → 오후 윷놀이 → 저녁 처가. 순서대로 말하면 구조가 깔끔해요.',
     p: [
       ['MP', "These days, my family spends Seollal, the Lunar New Year, in a pretty fixed way, and it's a lot simpler than when I was a kid.", '요즘 우리 가족은 설날을 꽤 정해진 방식으로 보내는데, 제가 어릴 때보다 훨씬 간단해요.'],
-      ['Body', "On the morning of Seollal, we go to my parents' apartment, which is about twenty minutes away. My younger brother and his wife come too. We do a short memorial ceremony for our ancestors, but my parents have made it much smaller than before, so the cooking only takes a few hours instead of two days.", '설날 아침에 20분 거리인 부모님 댁에 가요. 남동생 부부도 와요. 조상님께 간단히 차례를 지내는데, 부모님이 예전보다 훨씬 간소하게 하셔서 음식 준비도 이틀이 아니라 몇 시간이면 끝나요.'],
+      ['Body', "On the morning of Seollal, we go to my parents' house, which is about twenty minutes away. My younger brother and his wife come too. We do a short memorial ceremony for our ancestors, but my parents have made it much smaller than before, so the cooking only takes a few hours instead of two days.", '설날 아침에 20분 거리인 부모님 댁(주택)에 가요. 남동생 부부도 와요. 조상님께 간단히 차례를 지내는데, 부모님이 예전보다 훨씬 간소하게 하셔서 음식 준비도 이틀이 아니라 몇 시간이면 끝나요.'],
       ['Body', "Then comes the boys' favorite part. They bow to their grandparents and wish them a happy new year, and in return, they get money in envelopes. After that, we all eat tteokguk, rice cake soup. Eating it means you get one year older. In the afternoon, we play yunnori, a traditional board game, and it gets surprisingly competitive. My dad cheats every year.", '그다음이 아이들이 제일 좋아하는 순서예요. 할머니 할아버지께 세배를 하고 새해 인사를 드리면 봉투에 세뱃돈을 받아요. 그 뒤에 다 같이 떡국을 먹어요. 떡국을 먹으면 한 살 더 먹는다고 해요. 오후에는 전통 놀이인 윷놀이를 하는데 생각보다 승부욕이 불타요. 아빠는 매년 반칙을 하세요.'],
       ['Conclusion', "In the evening, we drive to my wife's parents' place and do it all over again, minus the ceremony. By the end of the day, I'm completely full and exhausted, but it's one of my favorite days of the year.", '저녁엔 처가로 가서 차례만 빼고 똑같이 한 번 더 해요. 하루가 끝나면 배도 터질 것 같고 녹초가 되지만, 1년 중 제일 좋아하는 날 중 하나예요.']
     ],
@@ -3837,3 +3984,89 @@ window.TIPS = {
     ['마무리', ["So yeah, that's pretty much it.", 'Looking back, ~', 'It is what it is.', 'Lesson learned.', 'Overall, ~']]
   ]
 };
+
+// 내 설정 요약: 모든 답변이 이 설정을 공유함. 시험장에서 답변끼리 말이 엇갈리지 않게 한 화면에 모아 둠
+window.PERSONA = [
+  ['👤 나', [
+    ['이름', '김환준 (Hwanjun Kim)', "My name is Hwanjun Kim."],
+    ['나이', '40대 초반', "I'm in my early forties."],
+    ['직장', '삼성메디슨 (초음파 기기 제조사) 서울 사무실', "I work for Samsung Medison. We make ultrasound machines."],
+    ['업무', '사이버보안 담당, 경력 15년', "I'm in charge of cybersecurity. I've been working in security for over fifteen years."],
+    ['출퇴근', '지하철, 집에서 회사까지 40분, 환승 한 번', "It takes about forty minutes, door to door."]
+  ]],
+  ['👨‍👩‍👦‍👦 가족', [
+    ['아내', '서윤 (Seoyun)', "My wife, Seoyun"],
+    ['아들', '큰아들 11살 (5학년), 작은아들 9살', "I have two boys. They're eleven and nine."],
+    ['부모님', '20분 거리 마당 있는 주택, 아빠 차를 빌려 씀 (내 차 없음)', "I don't own a car, so I borrow my dad's."],
+    ['남동생', '결혼 4년 차, 아이 없음 · 누나는 없음', "My younger brother is married, but they don't have kids yet."],
+    ['사촌', '태호 형 (음악을 알려준 사촌)', "My older cousin, Taeho, got me into music."],
+    ['반려견', '뭉치, 흰색 수컷 포메라니안 8살, 보호소 입양, 부모님 댁에 삶', "My parents' dog, Mungchi, is an eight-year-old Pomeranian."]
+  ]],
+  ['🏠 집·동네', [
+    ['집', '강동구 아파트 12층, 방 3개, 남향 거실 창', "I live in a three-bedroom apartment on the 12th floor."],
+    ['이사', '3년 전 이사 옴 (장마 첫날)', "We moved in about three years ago."],
+    ['동네', '한강까지 걸어서 10분, 광나루 한강공원, 집 근처 개울(조깅)', "It's about ten minutes' walk from the Han River."],
+    ['단골', '모퉁이 빵집(소금빵), 국숫집, 역 근처 전통시장, 집 근처 공공도서관', "Almost everything my family needs is within walking distance."],
+    ['이웃', '옆집 혼자 사시는 할머니 (선풍기·문 잠김 때 도와주심)', "The elderly lady next door is like a grandmother to my boys."]
+  ]],
+  ['💼 회사 사람들', [
+    ['팀', '보안팀 약 10명, 키카드로 잠긴 별도 방', "There are about ten people on my team."],
+    ['팀장', 'Daniel, 50대, 가장 침착한 사람', "My team leader, Daniel, is the calmest person I know."],
+    ['막내', '지우, 악성코드 분석, 아이스 아메리카노 하루 4잔', "Our youngest member, Jiwoo, is addicted to coffee."],
+    ['동료', '민수, 50대, 매일 아침 수영하는 건강왕', "My coworker Minsu is the healthiest person I know."]
+  ]],
+  ['🧑‍🤝‍🧑 친구', [
+    ['절친', '민지 (대학 1학년 통계 수업에서 만남, 2년 전 결혼식에서 축가)', "My closest friend, Minji, and I met in college."],
+    ['대학 친구들', '금요일 밤 온라인 게임(롤), 한 달에 한 번 가평 캠핑', "Every Friday night, we play an online game together."],
+    ['어릴 적 친구', '유나 (초등학교 단짝, 호주로 이민, 인스타로 재회)', "I found my best friend from elementary school on Instagram."]
+  ]],
+  ['🎯 취향·단골 장소', [
+    ['영화', '스릴러, 반전 있는 영화', "I'm really into thrillers."],
+    ['음악', 'R&B, 인디', "I'm mostly into R&B and indie music."],
+    ['책', '논픽션, 유발 하라리', "My favorite writer is Yuval Noah Harari."],
+    ['야구', 'LG 트윈스 팬 (1994년 아빠와 잠실 첫 직관)', "I've supported the LG Twins since I was a kid."],
+    ['카페', '회사 근처 골목 Slow Morning', "My favorite café is a tiny coffee shop near my office."],
+    ['운동', '회사 건물 지하 24시 헬스장, 집 근처 구민체육센터 수영, 개울가 조깅', "I go to a 24-hour gym right below my office building."],
+    ['특기 요리', '김치볶음밥 (엄마에게 배움)', "My specialty is kimchi fried rice."]
+  ]],
+  ['✈️ 자주 나오는 장소', [
+    ['국내', '강릉(단골 여행지), 경주(어릴 때 길 잃음), 전주(최근 가족 여행), 을왕리(해변), 가평(캠핑)', "Whenever I want a short getaway, I go to Gangneung."],
+    ['해외', '교토(가족), 바르셀로나(소매치기), 방콕(첫 해외여행), 뒤셀도르프(출장)', "One country that really left an impression on me is Japan."],
+    ['산', '북한산(단골), 아차산(아들들 첫 등산), 한라산(민지와)', "The mountain I go to the most is Bukhansan."]
+  ]]
+];
+
+// 스토리 재활용 지도: 에피소드 하나를 여러 질문에 돌려 쓰면 외울 이야기 수가 줄어듦
+// home: 그 이야기가 들어 있는 답변 ID, also: 같은 이야기를 쓴 다른 답변, fit: [주제 ID, 이렇게 쓰면 되는 질문]
+window.STORIES = [
+  { icon: '❄️', title: '폭설 속 아들 생일 귀환', line: "I almost missed my younger son's birthday because of a snowstorm in Germany.",
+    home: 'biztrip-3', also: [], fit: [['weather', '날씨 때문에 겪은 일'], ['overseas', '해외여행 중 문제'], ['appoint', '약속에 늦을 뻔한 경험'], ['friends', '가족과의 기억에 남는 일']] },
+  { icon: '💻', title: '지하철에 두고 내린 노트북', line: "I left my laptop on the subway, and it turned into a stressful but heartwarming day.",
+    home: 'transport-1', also: ['transport-3'], fit: [['rp-bank', '13번: 중요한 물건을 잃어버린 경험'], ['tech', '기기 때문에 곤란했던 일'], ['work', '회사에서 기억에 남는 일']] },
+  { icon: '🫧', title: '세탁기 홍수', line: "My washing machine flooded my bathroom last winter.",
+    home: 'home-2', also: [], fit: [['rp-repair', '13번: 산 물건에 문제가 생긴 경험'], ['chores', '집안일하다 생긴 일'], ['neighbor', '이웃과 있었던 일(아랫집 누수)']] },
+  { icon: '👔', title: '분홍색이 된 흰 셔츠', line: "I turned all my white work shirts pink right before a big presentation.",
+    home: 'chores-2', also: [], fit: [['fashion', '옷 때문에 생긴 실수'], ['work', '중요한 발표 날 있었던 일'], ['shopping', '급하게 물건을 산 경험']] },
+  { icon: '🎣', title: '회사를 속일 뻔한 피싱 메일', line: "A fake email almost tricked half our company.",
+    home: 'industry-2', also: ['work-1'], fit: [['work', '회사에서 기억에 남는 일'], ['internet', '인터넷 관련 기억에 남는 일'], ['adv15', '15번: 개인정보·해킹 이슈의 근거']] },
+  { icon: '📞', title: '엄마가 당할 뻔한 문자 사기', line: "My mom got a text that looked like it came from me.",
+    home: 'bank-2', also: ['adv15-7'], fit: [['tech', '휴대폰 관련 문제'], ['internet', '인터넷의 위험'], ['adv15', '15번: 고령화·가짜 뉴스 이슈의 근거']] },
+  { icon: '🐶', title: '하루 동안 사라진 뭉치', line: "Mungchi went missing for almost a whole day.",
+    home: 'pet-2', also: ['sns-1'], fit: [['town', '동네에서 기억에 남는 일'], ['neighbor', '이웃이 도와준 일'], ['sns', 'SNS 덕분에 생긴 일']] },
+  { icon: '🔩', title: '밤새 조립한 가구', line: "It took four hours, and I had six screws left over.",
+    home: 'home-4', also: ['furniture-1'], fit: [['furniture', '가구를 산 경험'], ['shopping', '온라인 쇼핑 경험'], ['chores', '집안일 관련 경험']] },
+  { icon: '🚗', title: '아빠 차를 긁고 숨기려다 들킴', line: "I scratched my dad's car and tried to hide it from him.",
+    home: 'car-2', also: ['car-3', 'rp-friend-2'], fit: [['rp-friend', '13번: 빌린 물건을 망가뜨린 경험'], ['rp-car', '13번: 운전 중 문제'], ['friends', '가족과의 웃긴 일']] },
+  { icon: '🏃', title: '첫 10km 대회와 가족 응원 팻말', line: "My sons held up a sign that said, GO DAD, YOU ARE NOT OLD.",
+    home: 'jog-4', also: [], fit: [['health', '건강을 위해 한 일'], ['gym', '운동하다 생긴 기억에 남는 일'], ['freetime', '주말에 한 일']] },
+  { icon: '🔙', title: '욕심내다 삐끗한 허리', line: "I hurt my back because of my ego at the gym.",
+    home: 'gym-4', also: ['health-1', 'rp-gym-2'], fit: [['health', '최근 병원에 간 일'], ['rp-gym', '13번: 운동하다 다친 경험'], ['yoga', '다른 운동과 비교']] },
+  { icon: '🪁', title: '나무에 걸린 연과 낚시 할아버지', line: "An old man pulled the kite down with his fishing rod.",
+    home: 'park-4', also: [], fit: [['town', '동네에서 있었던 일'], ['weather', '바람 부는 날의 기억'], ['neighbor', '낯선 사람이 도와준 일']] },
+  { icon: '⛺', title: '장마로 취소된 캠핑, 거실 캠핑', line: "We set up our real tent in the middle of the living room.",
+    home: 'staycation-4', also: [], fit: [['camp', '캠핑 관련 기억에 남는 일'], ['weather', '비 때문에 계획이 바뀐 일'], ['roleplay', '13번: 계획이 취소된 경험']] },
+  { icon: '🔑', title: '문 잠김과 옆집 할머니', line: "I locked myself out, and the lady next door rescued me.",
+    home: 'neighbor-2', also: ['rp-home-2'], fit: [['home', '집에서 생긴 문제'], ['town', '동네 사람들'], ['rp-home', '13번: 이사 때 겪은 문제']] },
+  { icon: '🥘', title: '전주 비빔밥과 고추장 다섯 숟가락', line: "My younger son put in about five spoonfuls of red pepper paste.",
+    home: 'domestic-4', also: [], fit: [['food', '한국 음식 소개·기억에 남는 음식'], ['restaurant', '기억에 남는 식사'], ['holiday', '가족과 보낸 휴일']] }
+];
