@@ -145,14 +145,14 @@ window.TOPICS = [
   }, {
     t: '루틴', q: 'What do you usually do when you go to the park? When do you go, and who do you go with?',
     qk: '공원에 가면 보통 무엇을 하나요? 언제, 누구와 가나요?',
-    tip: '루틴 유형. 평일 저녁(혼자) vs 주말(친구)로 나눠 말하면 구조가 깔끔해요. 치킨 배달, 돗자리 같은 한강공원 디테일이 점수를 올려요.',
+    tip: '루틴 유형. 평일 저녁(혼자) vs 주말(가족)로 나눠 말하면 구조가 깔끔해요. 치킨 배달, 돗자리 같은 한강공원 디테일이 점수를 올려요.',
     p: [
       ['MP', "I go to the Han River park so often that it's basically my second living room. What I do there depends on whether it's a weekday or the weekend.", '한강공원에 너무 자주 가서 거의 제 두 번째 거실이에요. 거기서 뭘 하는지는 평일이냐 주말이냐에 따라 달라요.'],
       ['Body', "On weekday evenings, I usually go alone after dinner. I put in my earbuds and walk along the river for about forty minutes. Then I sit on the steps by the water and just watch the city lights for a while. It's my way of switching off from work. If it's really hot, I grab an ice cream from the convenience store on the way back.", '평일 저녁엔 보통 저녁 먹고 혼자 가요. 이어폰 끼고 강을 따라 40분쯤 걸어요. 그리고 물가 계단에 앉아서 한동안 도시 불빛을 그냥 바라봐요. 그게 일에서 스위치를 끄는 제 방법이에요. 정말 더우면 돌아오는 길에 편의점에서 아이스크림을 하나 사요.'],
-      ['Body', "On weekends, it's more social. A few friends and I bring a big mat, a portable speaker, and some cards, and we stake out a spot on the grass around five. Then we order fried chicken. The delivery guy calls, and you just walk to a pickup zone near the parking lot. We play games, talk, and stay until the sun goes down.", '주말엔 좀 더 사교적이에요. 친구 몇 명이랑 큰 돗자리, 휴대용 스피커, 카드를 챙겨서 5시쯤 잔디밭에 자리를 잡아요. 그리고 치킨을 시켜요. 배달 기사님이 전화하면 주차장 근처 배달존으로 걸어가면 돼요. 게임도 하고 수다도 떨다가 해 질 때까지 있어요.'],
-      ['Conclusion', "So whether I'm alone or with friends, the park is where I recharge. I honestly don't know how people survive in cities without a river.", '그래서 혼자든 친구들이랑이든 공원은 제가 재충전하는 곳이에요. 강 없는 도시에서 사람들이 어떻게 사는지 솔직히 모르겠어요.']
+      ['Body', "On weekends, it's a family thing. Seoyun and I bring a big mat, a portable speaker, and a soccer ball for the boys, and we stake out a spot on the grass around five. While the boys run around kicking the ball, we order fried chicken. The delivery guy calls, and you just walk to a pickup zone near the parking lot. We eat, talk, and stay until the sun goes down.", '주말엔 가족 나들이예요. 서윤이랑 큰 돗자리, 휴대용 스피커, 아이들 축구공을 챙겨서 5시쯤 잔디밭에 자리를 잡아요. 아들들이 공을 차며 뛰어다니는 동안 치킨을 시켜요. 배달 기사님이 전화하면 주차장 근처 배달존으로 걸어가면 돼요. 먹고 수다 떨다가 해 질 때까지 있어요.'],
+      ['Conclusion', "So whether I'm alone or with my family, the park is where I recharge. I honestly don't know how people survive in cities without a river.", '그래서 혼자든 가족이랑이든 공원은 제가 재충전하는 곳이에요. 강 없는 도시에서 사람들이 어떻게 사는지 솔직히 모르겠어요.']
     ],
-    v: [['depend on', '~에 따라 다르다'], ['earbuds', '이어폰'], ['for a while', '한동안'], ['switch off', '스위치를 끄다, 긴장을 풀다'], ['on the way back', '돌아오는 길에'], ['social', '사교적인'], ['stake out a spot', '자리를 잡다'], ['pickup zone', '배달존, 수령 장소'], ['the sun goes down', '해가 지다'], ['recharge', '재충전하다']]
+    v: [['depend on', '~에 따라 다르다'], ['earbuds', '이어폰'], ['for a while', '한동안'], ['switch off', '스위치를 끄다, 긴장을 풀다'], ['on the way back', '돌아오는 길에'], ['a family thing', '가족 행사, 가족끼리 하는 일'], ['stake out a spot', '자리를 잡다'], ['pickup zone', '배달존, 수령 장소'], ['the sun goes down', '해가 지다'], ['recharge', '재충전하다']]
   }, {
     t: '비교', q: 'How have parks in your country changed compared to the past? What are the differences?',
     qk: '당신 나라의 공원은 과거와 비교해 어떻게 변했나요? 차이점은 무엇인가요?',
@@ -343,10 +343,10 @@ window.TOPICS = [
     qk: '국내여행을 할 때 보통 무엇을 하나요? 어떻게 준비하고 여행 중엔 무엇을 하는지 말해주세요.',
     tip: '루틴 유형. 준비(KTX 예매·숙소·맛집 검색) → 여행 중(맛집·카페·산책) → 돌아와서(사진 정리). 해외여행 준비 루틴과 겹치지 않게 "가볍게" 떠나는 스타일로 대비시켰어요.',
     p: [
-      ['MP', "When I travel in Korea, I keep it light and simple. I usually go for just two days, and my trips are basically built around food.", '국내여행을 할 땐 가볍고 단순하게 가요. 보통 1박 2일만 가고, 여행은 거의 음식 위주로 짜여 있어요.'],
-      ['Body', "About a week before, I book KTX tickets on the app, because good times sell out fast on weekends. Then I find a guesthouse or a small hotel near the station. The part I spend the most time on is the food list. I search blogs and maps for local restaurants, and I always pick the ones with lots of locals, not tourists. I only pack a small backpack.", '일주일쯤 전에 앱으로 KTX를 예매해요. 주말엔 좋은 시간대가 빨리 매진되거든요. 그리고 역 근처 게스트하우스나 작은 호텔을 찾아요. 제일 시간을 많이 쓰는 건 맛집 리스트예요. 블로그랑 지도에서 현지 식당을 찾는데, 관광객 말고 현지인이 많은 곳을 꼭 골라요. 짐은 작은 백팩 하나만 싸요.'],
-      ['Body', "Once I get there, I don't really have a schedule. I eat a big local breakfast, walk around the old town or the beach, and stop at a café whenever my legs get tired. In the evening, I usually find a traditional market and try street food. Before I go home, I always buy something the city is famous for, like bread from Daejeon or fish cakes from Busan, for my parents.", '도착하면 딱히 일정이 없어요. 현지 아침을 든든히 먹고, 구시가지나 바닷가를 걷다가 다리가 아프면 카페에 들러요. 저녁엔 보통 전통시장을 찾아가 길거리 음식을 먹어요. 집에 가기 전엔 항상 대전 빵이나 부산 어묵처럼 그 도시에서 유명한 걸 부모님 드리려고 사요.'],
-      ['Conclusion', "It's not a fancy way to travel, but it's cheap, easy, and I always come back feeling refreshed, and a little heavier.", '화려한 여행 방식은 아니지만 싸고 쉽고, 항상 상쾌해져서 돌아와요. 몸무게도 조금 늘어서요.']
+      ['MP', "When my family travels in Korea, we keep it light and simple. We usually go for just two days, and our trips are basically built around food.", '우리 가족은 국내여행을 할 땐 가볍고 단순하게 가요. 보통 1박 2일만 가고, 여행은 거의 음식 위주로 짜여 있어요.'],
+      ['Body', "About a week before, I book four KTX tickets on the app, because good times sell out fast on weekends. Then I find a family room in a small hotel near the station. The part I spend the most time on is the food list. I search blogs and maps for local restaurants, and I always pick the ones with lots of locals, not tourists. Seoyun packs for the boys, and I just bring a small backpack.", '일주일쯤 전에 앱으로 KTX 네 자리를 예매해요. 주말엔 좋은 시간대가 빨리 매진되거든요. 그리고 역 근처 작은 호텔의 가족실을 찾아요. 제일 시간을 많이 쓰는 건 맛집 리스트예요. 블로그랑 지도에서 현지 식당을 찾는데, 관광객 말고 현지인이 많은 곳을 꼭 골라요. 아이들 짐은 서윤이가 싸고, 저는 작은 백팩 하나만 챙겨요.'],
+      ['Body', "Once we get there, we don't really have a schedule. We eat a big local breakfast, walk around the old town or the beach, and stop at a café whenever the boys get tired. In the evening, we usually find a traditional market and try street food, which the boys love. Before we go home, we always buy something the city is famous for, like bread from Daejeon or fish cakes from Busan, for my parents.", '도착하면 딱히 일정이 없어요. 현지 아침을 든든히 먹고, 구시가지나 바닷가를 걷다가 아이들이 지치면 카페에 들러요. 저녁엔 보통 전통시장을 찾아가 아이들이 정말 좋아하는 길거리 음식을 먹어요. 집에 가기 전엔 항상 대전 빵이나 부산 어묵처럼 그 도시에서 유명한 걸 부모님 드리려고 사요.'],
+      ['Conclusion', "It's not a fancy way to travel, but it's cheap, easy, and we always come back feeling refreshed, and a little heavier.", '화려한 여행 방식은 아니지만 싸고 쉽고, 항상 다 같이 상쾌해져서 돌아와요. 몸무게도 조금 늘어서요.']
     ],
     v: [['keep it light', '가볍게 하다'], ['be built around', '~ 위주로 짜이다'], ['sell out', '매진되다'], ['spend the most time on', '~에 시간을 가장 많이 쓰다'], ['local', '현지의; 현지인'], ['pack', '짐을 싸다'], ['old town', '구시가지'], ['stop at', '~에 들르다'], ['street food', '길거리 음식'], ['refreshed', '상쾌한, 재충전된']]
   }, {
@@ -458,6 +458,55 @@ window.TOPICS = [
       ['Conclusion', "So these days, I mix the two. If I have a week off, I travel for three days and then spend the rest at home recovering from the trip.", '그래서 요즘은 둘을 섞어요. 일주일 휴가가 있으면 사흘은 여행하고, 나머지는 집에서 여행 피로를 푸는 데 써요.']
     ],
     v: [['depend on', '~에 달려 있다'], ['make memories', '추억을 만들다'], ['exhausting', '진이 빠지는'], ['deal with', '처리하다, 상대하다'], ['on the other hand', '반면에'], ['pure rest', '순수한 휴식'], ['put off', '미루다'], ['if I\'m not careful', '조심하지 않으면'], ['have a week off', '일주일 쉬다'], ['recover from', '~에서 회복하다']]
+  }]
+},
+{
+  id: 'biztrip', group: '서베이', icon: '🧳', title: '출장',
+  desc: '서베이: 휴가/출장 – 국내·해외 출장. 직장인이라면 고르기 좋은 주제예요. 회사·업무 답변(보안 담당, 삼성메디슨)과 소재를 공유해요.',
+  items: [{
+    t: '묘사', q: 'You indicated that you go on business trips. Tell me about a place you have traveled to for work. What was it like?',
+    qk: '출장을 간다고 하셨는데, 업무로 가본 곳에 대해 말해주세요. 어떤 곳이었나요?',
+    tip: '장소 묘사 = 행사장(규모·분위기) vs 도시(차분함·구시가지)의 대조. 내 역할(병원들의 보안 질문에 답하기)을 한 문장 넣으면 직장 답변과 이어져요. 아들들 초콜릿 이야기로 가족을 살짝 연결.',
+    p: [
+      ['MP', "The place I've been to most for work is Düsseldorf, in Germany. Every November, the world's biggest medical trade fair, MEDICA, is held there, and my company always has a big booth.", '업무로 가장 많이 가본 곳은 독일 뒤셀도르프예요. 매년 11월에 세계 최대 의료기기 박람회인 메디카가 거기서 열리는데, 저희 회사가 항상 큰 부스를 내요.'],
+      ['Body', "The fair itself is huge. There are about seventeen halls, and each one is the size of several soccer fields, packed with everything from hospital beds to surgical robots. Our booth shows off our newest ultrasound machines, and my job is to answer questions from hospitals about security, like how we protect patient data. Honestly, these days almost every hospital asks about it.", '박람회 자체가 엄청 커요. 전시관이 열일곱 개쯤 되는데 하나하나가 축구장 몇 개 크기고, 병원 침대부터 수술 로봇까지 온갖 게 꽉 차 있어요. 저희 부스는 최신 초음파 기기를 선보이고, 제 일은 환자 데이터를 어떻게 보호하는지 같은 보안 질문에 병원 관계자들에게 답하는 거예요. 솔직히 요즘은 거의 모든 병원이 그걸 물어봐요.'],
+      ['Body', "The city is the opposite of the fair. It's calm and pretty, with a long walkway along the Rhine River and an old town full of small breweries. After a long day at the booth, my team usually goes there for a local dark beer and a giant pork knuckle. The first time I ordered one, I couldn't believe it was for just one person.", '도시는 박람회와 정반대예요. 라인강을 따라 긴 산책로가 있고 작은 양조장이 가득한 구시가지가 있어서 차분하고 예뻐요. 부스에서 긴 하루를 보내고 나면 팀원들이랑 보통 거기 가서 그 지역 흑맥주에 커다란 돼지 족발 요리를 먹어요. 처음 시켰을 땐 그게 1인분이라는 게 믿기지 않았어요.'],
+      ['Conclusion', "It's exhausting, but I always come back with new ideas. And my boys always ask for German chocolate, so half my suitcase is full of it on the way home.", '정말 피곤하지만 늘 새로운 아이디어를 얻어서 돌아와요. 그리고 아들들이 독일 초콜릿을 꼭 사 오라고 해서 돌아오는 길엔 캐리어 절반이 초콜릿이에요.']
+    ],
+    v: [['trade fair', '박람회'], ['be held', '열리다, 개최되다'], ['booth', '부스'], ['the size of', '~만 한 크기'], ['show off', '선보이다, 자랑하다'], ['patient data', '환자 데이터'], ['walkway', '산책로'], ['old town', '구시가지'], ['brewery', '양조장'], ['pork knuckle', '독일식 족발'], ['exhausting', '진이 빠지는']]
+  }, {
+    t: '루틴', q: 'What do you usually do when you go on a business trip? Describe what you do from preparing for the trip until you come back.',
+    qk: '출장을 가면 주로 무엇을 하나요? 준비부터 돌아올 때까지 하는 일을 설명해 주세요.',
+    tip: '루틴 = 준비(보안 담당자다운 출장용 노트북·사생활 보호 필름·공용 와이파이 금지) → 출장 중(긴 하루·시차 때문에 아침 시간에 영상통화) → 돌아와서(노트북 점검·시차 적응). 직업이 드러나는 디테일이 기억에 남아요.',
+    p: [
+      ['MP', "Because I work in cybersecurity, my business trip routine is a little different from most people's, and it starts with my laptop.", '사이버보안 일을 하다 보니 제 출장 루틴은 남들과 좀 다른데, 노트북에서부터 시작해요.'],
+      ['Body', "I never take my regular work laptop abroad. Instead, I borrow a clean travel laptop from my team that has almost no data on it. I also put a privacy screen on my phone, and I never connect to public Wi-Fi at airports or hotels. My coworkers tease me for being paranoid, but that's literally my job. Then I pack light, just a carry-on, because waiting for luggage is a waste of time.", '평소 쓰는 업무용 노트북은 절대 해외에 안 가져가요. 대신 팀에서 데이터가 거의 없는 깨끗한 출장용 노트북을 빌려요. 휴대폰엔 사생활 보호 필름을 붙이고, 공항이나 호텔의 공용 와이파이엔 절대 접속 안 해요. 동료들은 제가 너무 예민하다고 놀리는데, 그게 말 그대로 제 일이거든요. 그리고 짐은 기내용 가방 하나로 가볍게 싸요. 수하물 기다리는 건 시간 낭비니까요.'],
+      ['Body', "During the trip, my days are long. I have breakfast at the hotel around seven, spend the day in meetings or at our booth, and usually have dinner with customers. Because of the time difference, I video call my family right before bed, which is breakfast time in Seoul. My younger son always holds up his cereal bowl and asks what I ate.", '출장 중엔 하루가 길어요. 7시쯤 호텔에서 아침을 먹고, 하루 종일 회의나 부스에 있다가, 저녁은 보통 고객들이랑 먹어요. 시차 때문에 자기 직전에 가족이랑 영상통화를 하는데, 서울은 그때가 아침 시간이에요. 작은아들은 늘 시리얼 그릇을 들어 보이면서 아빠는 뭐 먹었냐고 물어요.'],
+      ['Conclusion', "When I get back, my team checks the travel laptop for anything strange before it goes back on the shelf. And then I spend about three days fighting jet lag.", '돌아오면 출장용 노트북을 선반에 다시 올려놓기 전에 팀에서 이상한 게 없는지 점검해요. 그리고 사흘 정도는 시차랑 싸워요.']
+    ],
+    v: [['abroad', '해외로'], ['privacy screen', '사생활 보호 필름'], ['public Wi-Fi', '공용 와이파이'], ['tease', '놀리다'], ['paranoid', '지나치게 걱정하는, 예민한'], ['pack light', '짐을 가볍게 싸다'], ['carry-on', '기내용 가방'], ['a waste of time', '시간 낭비'], ['time difference', '시차'], ['video call', '영상통화(하다)'], ['jet lag', '시차증']]
+  }, {
+    t: '비교', q: 'How have business trips changed compared to the past? What are the biggest differences?',
+    qk: '출장은 과거와 비교해 어떻게 변했나요? 가장 큰 차이는 무엇인가요?',
+    tip: '비교 유형. Past(두 시간 회의에도 비행기, 출장 = 혜택, 팀장님의 보스턴 2박 3일 일화) → Present(팬데믹 후 화상회의, 꼭 필요할 때만, 예산 엄격, 안전 브리핑) → 아빠로서의 개인 의견으로 마무리.',
+    p: [
+      ['MP', "Business trips have changed a lot since I started working, mostly because of video calls.", '제가 일을 시작한 뒤로 출장은 많이 변했는데, 주로 화상통화 때문이에요.'],
+      ['Past', "When I was a junior employee, about fifteen years ago, we flew overseas for almost everything, even a two-hour meeting. My team leader once flew to Boston and back in three days just to shake hands with a partner company. Trips were also kind of a perk. You got to see a new city, and the company paid for nice dinners.", '15년 전쯤 제가 신입이었을 땐 두 시간짜리 회의에도 해외로 날아갔어요. 팀장님은 협력사랑 악수 한 번 하려고 2박 3일로 보스턴에 다녀오신 적도 있어요. 출장은 일종의 혜택이기도 했어요. 새로운 도시도 구경하고, 회사가 근사한 저녁도 사줬으니까요.'],
+      ['Present', "After the pandemic, most meetings moved online. Now we only travel when we really need to be there, like a trade fair or a security inspection at a factory. The company is also much stricter about budgets, so we fly economy and stay at simpler hotels. On the other hand, companies care more about safety now. Before I leave, I get a security briefing about the country, and our travel app keeps track of where I am in case something happens.", '팬데믹 이후로 회의는 대부분 온라인으로 옮겨갔어요. 지금은 박람회나 공장 보안 점검처럼 꼭 현장에 있어야 할 때만 가요. 회사도 예산에 훨씬 엄격해져서 이코노미석을 타고 더 간소한 호텔에 묵어요. 반면에 안전은 더 신경 써요. 떠나기 전에 그 나라에 대한 보안 브리핑을 받고, 출장 앱이 무슨 일이 생길 경우를 대비해 제 위치를 계속 확인해요.'],
+      ['Conclusion', "So there are fewer trips, and they're less glamorous, but they're more meaningful. And honestly, as a dad of two boys, I'm happy to spend more nights at home.", '그래서 출장은 줄고 덜 화려해졌지만 더 의미 있어졌어요. 그리고 솔직히 아들 둘 아빠로서 집에서 자는 날이 많아진 게 좋아요.']
+    ],
+    v: [['junior employee', '신입·하급 직원'], ['fly overseas', '해외로 날아가다'], ['shake hands with', '~와 악수하다'], ['partner company', '협력사'], ['perk', '혜택, 특전'], ['move online', '온라인으로 옮겨가다'], ['inspection', '점검'], ['strict about', '~에 엄격한'], ['security briefing', '보안 브리핑'], ['keep track of', '~을 계속 파악하다'], ['glamorous', '화려한'], ['meaningful', '의미 있는']]
+  }, {
+    t: '과거경험', q: 'Tell me about a memorable business trip you have had. What happened, and why was it memorable?',
+    qk: '기억에 남는 출장에 대해 말해주세요. 무슨 일이 있었고 왜 기억에 남나요?',
+    tip: 'Problem 유형. 약속(작은아들 생일 저녁) → 폭설로 결항(위기) → 공항 바닥에서 밤샘 → 마지막 한 자리(반전) → 정장 차림으로 식당 도착(감동). 지키지 못할 약속은 안 하려고 아들에게 말하지 않은 디테일이 포인트.',
+    p: [
+      ['MP', "The most memorable business trip was two years ago, when I almost missed my younger son's birthday because of a snowstorm in Germany.", '가장 기억에 남는 출장은 2년 전, 독일 폭설 때문에 작은아들 생일을 놓칠 뻔했던 출장이에요.'],
+      ['Body', "I'd been at the trade fair in Düsseldorf for a week, and I'd promised him I'd be home for his birthday dinner. But when I took the train to Frankfurt for my flight, every flight had been canceled because of heavy snow. Hundreds of people were lined up at the counter, and the airline gave us nothing but a blanket and a bottle of water. I ended up sleeping on the floor next to a family from Brazil.", '뒤셀도르프 박람회에 일주일 있었는데, 아들한테 생일 저녁엔 꼭 집에 가겠다고 약속했어요. 그런데 비행기를 타려고 기차로 프랑크푸르트에 갔더니 폭설로 모든 항공편이 결항됐더라고요. 수백 명이 카운터 앞에 줄을 섰고, 항공사는 담요 한 장이랑 물 한 병 말고는 아무것도 안 줬어요. 결국 브라질에서 온 가족 옆 바닥에서 잤어요.'],
+      ['Body', "At five in the morning, I checked the app again and found one seat left on a flight through Munich. I grabbed it without even looking at the price. I didn't tell my son, because I didn't want to make a promise I couldn't keep. I landed in Seoul at five p.m. and took a taxi straight to the restaurant, still in my wrinkled suit.", '새벽 5시에 앱을 다시 봤더니 뮌헨 경유 항공편에 딱 한 자리가 남아 있었어요. 가격도 안 보고 바로 잡았어요. 지키지 못할 약속을 하기 싫어서 아들한텐 말하지 않았어요. 오후 5시에 서울에 내려서 구겨진 정장 차림 그대로 택시를 타고 식당으로 직행했어요.'],
+      ['Conclusion', "When I walked in, my son screamed and ran to hug me, and my wife just laughed and shook her head. He gave me the biggest piece of cake. I've been on a lot of trips, but that taxi ride is the one I'll never forget.", '들어가자마자 아들이 소리를 지르며 달려와 안겼고, 아내는 그냥 웃으면서 고개를 저었어요. 아들은 제일 큰 케이크 조각을 저한테 줬어요. 출장을 많이 다녔지만 그 택시는 절대 잊지 못할 거예요.']
+    ],
+    v: [['snowstorm', '폭설, 눈보라'], ['promise', '약속하다'], ['be canceled', '취소되다, 결항되다'], ['line up', '줄을 서다'], ['nothing but', '~밖에 없는'], ['end up -ing', '결국 ~하게 되다'], ['grab', '잡다, 얼른 차지하다'], ['without even -ing', '~하지도 않고'], ["a promise I couldn't keep", '지키지 못할 약속'], ['land', '착륙하다'], ['wrinkled', '구겨진'], ["shake one's head", '고개를 젓다']]
   }]
 },
 {
@@ -2715,6 +2764,17 @@ window.TOPICS = [
       ['Conclusion', "So shopping is incredibly fast and convenient now, but I think companies should make sure older people aren't left behind.", '그래서 쇼핑은 엄청나게 빠르고 편리해졌지만, 기업들이 어르신들이 소외되지 않도록 신경 써야 한다고 생각해요.']
     ],
     v: [['retail', '유통, 소매업'], ['everyday things', '생필품'], ['checkout line', '계산대 줄'], ['cashier', '계산원'], ['out of luck', '운이 없는'], ['unstaffed', '무인의'], ['keep up', '(변화를) 따라가다'], ['look totally lost', '완전히 막막해 보이다'], ['impatient', '짜증 난, 조급한'], ['be left behind', '뒤처지다, 소외되다']]
+  }, {
+    t: '비교', q: 'How have hospitals and medical technology in your country changed compared to the past?',
+    qk: '당신 나라의 병원과 의료 기술은 과거와 비교해 어떻게 변했나요?',
+    tip: '비교 유형. Past(종이 번호표·종이 차트·X-ray 필름 봉투·흐릿한 초음파) → Present(디지털 예약·키오스크·스마트폰만 한 초음파·AI·3D 영상) → 단점(해킹 표적·어르신의 어려움). 의료기기 회사 직원이라는 내 입장이 근거가 돼요.',
+    p: [
+      ['MP', "Hospitals in Korea have changed a lot since I was a kid, and since I work for a medical device company, I get to see the changes from the inside too.", '한국의 병원은 제가 어릴 때와 비교해 정말 많이 변했어요. 의료기기 회사에 다니다 보니 그 변화를 안에서도 보게 돼요.'],
+      ['Past', "When I was young, going to the hospital meant waiting for hours. You took a paper number, sat in a crowded hallway, and the doctor wrote everything on paper charts. If you moved to a different hospital, you had to carry your X-ray films in a huge envelope. And ultrasound machines were big and heavy, with blurry black-and-white images that only the doctor could understand.", '어릴 땐 병원에 가면 몇 시간씩 기다려야 했어요. 종이 번호표를 뽑고 북적이는 복도에 앉아 있으면, 의사 선생님이 모든 걸 종이 차트에 적었어요. 다른 병원으로 옮기면 X-ray 필름을 커다란 봉투에 들고 다녀야 했고요. 초음파 기기도 크고 무거웠고, 의사만 알아볼 수 있는 흐릿한 흑백 화면이었어요.'],
+      ['Present', "Now, almost everything is digital. You book online, check in at a kiosk, and your records can be sent to another hospital in seconds. Ultrasound machines have become smaller and smarter. Some are as small as a smartphone, and AI helps doctors measure things automatically. When my wife was pregnant with our second son, we even got a 3D video of his face, and we still watch it on his birthday.", '지금은 거의 모든 게 디지털이에요. 온라인으로 예약하고, 키오스크로 접수하고, 진료 기록은 몇 초 만에 다른 병원으로 보낼 수 있어요. 초음파 기기도 작고 똑똑해졌어요. 스마트폰만 한 것도 있고, AI가 의사 대신 크기를 자동으로 재주기도 해요. 아내가 둘째를 가졌을 땐 아이 얼굴이 나온 3D 영상까지 받았는데, 지금도 아이 생일마다 같이 봐요.'],
+      ['Conclusion', "Of course, there are downsides. Because everything is connected, hospitals have become targets for hackers, and a lot of older people find all the apps and kiosks confusing. My dad still asks me to book his appointments. But overall, care has become faster and more accurate, and I'm proud to be a small part of that change.", '물론 단점도 있어요. 모든 게 연결돼 있다 보니 병원이 해커들의 표적이 됐고, 어르신들은 앱이나 키오스크를 많이 어려워하세요. 아빠는 아직도 병원 예약을 저한테 부탁하세요. 그래도 전반적으로 진료는 더 빠르고 정확해졌고, 그 변화의 작은 일부라는 게 자랑스러워요.']
+    ],
+    v: [['from the inside', '안에서, 내부에서'], ['crowded', '붐비는'], ['paper chart', '종이 차트'], ['blurry', '흐릿한'], ['check in', '접수하다, 체크인하다'], ['kiosk', '키오스크'], ['in seconds', '몇 초 만에'], ['be pregnant with', '~을 임신하다'], ['measure', '재다, 측정하다'], ['target', '표적'], ['accurate', '정확한'], ['be proud to', '~해서 자랑스럽다']]
   }]
 },
 {
@@ -2797,6 +2857,17 @@ window.TOPICS = [
       ['Conclusion', "I think electric cars are definitely the future, but the infrastructure and safety rules need to catch up. Until then, I can understand why people hesitate.", '전기차가 분명 미래라고 생각하지만, 인프라와 안전 규정이 따라와야 해요. 그때까지는 사람들이 망설이는 것도 이해가 돼요.']
     ],
     v: [['charging', '충전'], ['charger', '충전기'], ['resident', '주민'], ['like a war', '전쟁 같은'], ['plugged in', '(전원에) 꽂혀 있는'], ['catch fire', '불이 붙다'], ['underground parking lot', '지하주차장'], ['put out', '(불을) 끄다'], ['infrastructure', '기반 시설'], ['catch up', '따라잡다'], ['hesitate', '망설이다']]
+  }, {
+    t: '이슈', q: 'Many people are worried about their personal information being leaked or hacked. What concerns do people have, and what should be done about it?',
+    qk: '많은 사람이 개인정보가 유출되거나 해킹될까 봐 걱정합니다. 어떤 우려가 있고, 어떻게 해야 할까요?',
+    tip: '이슈 구조: 문제 제시(보안 담당자의 시선) → 근거 1(대형 유출 + 보이스피싱, 엄마 사례) → 근거 2(병원 의료 기록, 내 업무) → 해결책(기업 책임 + 개인 습관) → 개인적 실천. 내 직업이 곧 근거라 가장 자연스럽게 말할 수 있는 이슈예요.',
+    p: [
+      ['MP', "These days, almost everyone in Korea is worried about personal information leaks, and as someone who works in cybersecurity, I think they have good reason to be.", '요즘 한국에선 거의 모두가 개인정보 유출을 걱정하는데, 사이버보안 일을 하는 사람으로서 그럴 만한 이유가 충분하다고 생각해요.'],
+      ['Body', "In the past few years, there have been huge data breaches at big Korean companies, like telecom companies and online shopping sites. Millions of people had their names, phone numbers, and addresses exposed. The scary part is what happens next. Criminals use that information for voice phishing. Last year, my mom got a call from a man who knew her full name and address and said he was from the prosecutor's office. She almost sent him money before she called me.", '최근 몇 년 사이 통신사나 온라인 쇼핑몰 같은 대기업에서 대규모 개인정보 유출이 있었어요. 수백만 명의 이름, 전화번호, 주소가 드러났죠. 무서운 건 그다음이에요. 범죄자들이 그 정보로 보이스피싱을 하거든요. 작년에 엄마가 엄마 이름이랑 주소를 다 아는 남자한테서 검찰청이라는 전화를 받았어요. 저한테 전화하기 전에 하마터면 돈을 보낼 뻔하셨어요.'],
+      ['Body', "Another big concern is hospitals. Medical records are actually worth more than credit card numbers on the black market, because you can cancel a card, but you can never change your medical history. That's exactly what my team worries about every day, since our ultrasound machines are connected to hospital networks.", '또 하나 큰 걱정은 병원이에요. 암시장에선 의료 기록이 신용카드 번호보다 더 비싸게 팔려요. 카드는 정지하면 되지만 병력은 절대 바꿀 수 없으니까요. 저희 초음파 기기가 병원 네트워크에 연결돼 있어서, 그게 바로 우리 팀이 매일 걱정하는 부분이에요.'],
+      ['Conclusion', "I think the solution has two sides. Companies need to take security seriously and face real penalties when they leak data, not just say sorry. But people also need basic habits, like using different passwords and never clicking links in strange texts. Personally, I gave my parents one simple rule: if anyone asks for money on the phone, hang up and call me first.", '해결책엔 두 가지 면이 있다고 생각해요. 기업은 보안을 진지하게 여기고, 정보가 유출되면 사과만 할 게 아니라 실질적인 처벌을 받아야 해요. 하지만 개인도 비밀번호를 다르게 쓰고 이상한 문자의 링크는 절대 누르지 않는 기본 습관이 필요해요. 저는 부모님께 규칙을 딱 하나 드렸어요. 전화로 누가 돈 얘기를 하면 끊고 저한테 먼저 전화하시라고요.']
+    ],
+    v: [['personal information', '개인정보'], ['leak', '유출(되다)'], ['data breach', '정보 유출 사고'], ['telecom company', '통신사'], ['expose', '노출하다, 드러내다'], ['voice phishing', '보이스피싱'], ["prosecutor's office", '검찰청'], ['medical record', '의료 기록'], ['black market', '암시장'], ['take ~ seriously', '~을 진지하게 여기다'], ['penalty', '처벌, 벌금'], ['hang up', '전화를 끊다']]
   }]
 }];
 

@@ -26,7 +26,7 @@ const byId = id => ALL.find(x => x.id === id);
 const GROUPS = ['기본', '서베이', '롤플레이', '돌발', '어드밴스'];
 // 카드 표시 순서 — 서베이: 배경 → 여가 → 취미 → 운동 → 여행 / 롤플레이: 쇼핑·예약 → 생활 / 돌발: 환경·기술 → 생활 → 사람 → 장소·소비
 const ORDER = ['home', 'work', 'movie', 'concert', 'tv', 'sportswatch', 'game', 'sns', 'park', 'beach', 'camp', 'cafe',
-  'music', 'read', 'cook', 'pet', 'jog', 'bike', 'gym', 'yoga', 'swim', 'hike', 'domestic', 'overseas', 'staycation',
+  'music', 'read', 'cook', 'pet', 'jog', 'bike', 'gym', 'yoga', 'swim', 'hike', 'domestic', 'overseas', 'staycation', 'biztrip',
   'roleplay', 'rp-shop', 'rp-repair', 'rp-travel', 'rp-hotel', 'rp-car', 'rp-clinic', 'rp-gym', 'rp-friend', 'rp-eva',
   'recycle', 'weather', 'tech', 'internet', 'transport', 'car', 'bank', 'delivery', 'hotel', 'holiday', 'furniture', 'chores',
   'neighbor', 'town', 'friends', 'appoint', 'school', 'freetime', 'industry', 'geo', 'shopping', 'fashion', 'salon', 'health',
@@ -103,7 +103,7 @@ const IRR = Object.fromEntries(('be:is|am|are|was|were|been|being|\'m|\'re|\'s;h
   + 'hang:hangs|hung|hanging;teach:teaches|taught|teaching;fight:fights|fought|fighting;lend:lends|lent|lending;build:builds|built|building;'
   + 'grow:grows|grew|grown|growing;know:knows|knew|known|knowing;forgive:forgives|forgave|forgiven|forgiving;steal:steals|stole|stolen|stealing;'
   + 'spill:spills|spilled|spilt|spilling;burn:burns|burned|burnt|burning;light:lights|lit|lighted|lighting;sell:sells|sold|selling;'
-  + 'lay:lays|laid|laying;stick:sticks|stuck|sticking;sweep:sweeps|swept|sweeping;slide:slides|slid|sliding;'
+  + 'lay:lays|laid|laying;fly:flies|flew|flown|flying;stick:sticks|stuck|sticking;sweep:sweeps|swept|sweeping;slide:slides|slid|sliding;'
   + 'can\'t:cannot|couldn\'t|can not;doesn\'t:don\'t|didn\'t;won\'t:wouldn\'t;haven\'t:hasn\'t|hadn\'t')
   .split(';').map(s => { const [k, v] = s.split(':'); return [k, k + '|' + v]; }));
 const DET = /^(a|an|the|my|your|his|her|our|their|its|someone|something|somebody)$/i;
