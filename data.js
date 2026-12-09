@@ -2603,14 +2603,14 @@ window.TOPICS = [
   }, {
     t: '과거경험', q: 'Have you ever had a problem with a delivery? Tell me what happened and how you solved it.',
     qk: '배송에 문제가 생긴 적이 있나요? 무슨 일이 있었고 어떻게 해결했나요?',
-    tip: '문제 경험 유형. 사라진 택배(사실) → 추리(감정의 오르내림) → 같은 이름의 이웃이라는 반전 → 그 후 친해진 결말.',
+    tip: '문제 경험 유형. 사라진 택배(사실) → 추리(감정의 오르내림) → 기사님이 호수를 착각한 배송 실수라는 반전 → 이웃과 친해진 결말.',
     p: [
       ['MP', "Yes. Last fall, a birthday gift I'd ordered for my mom disappeared, and it turned into a little mystery in my building.", '네. 작년 가을에 엄마 생신 선물로 주문한 게 사라졌는데, 우리 건물에서 작은 미스터리가 됐어요.'],
       ['Body', "The app said it had been delivered, and there was even a photo of it in front of a door. But it wasn't my door. I checked the hallway, the lobby, and even the trash room. Nothing. My mom's birthday was in two days, so I was really stressed. I called the delivery company, and they said they'd check, but nobody called back.", '앱에는 배송 완료라고 나오고 문 앞에 놓인 사진까지 있었어요. 그런데 그게 저희 집 문이 아니었어요. 복도, 로비, 심지어 분리수거장까지 찾아봤는데 없었어요. 엄마 생신이 이틀 남아서 정말 스트레스받았죠. 택배사에 전화했더니 확인해 보겠다고 했는데 아무도 다시 연락이 없었어요.'],
-      ['Body', "So I played detective. I looked at the photo closely and noticed a small sticker on the door, a cartoon cat. I walked up and down every floor and finally found that door, on the eighth floor instead of the eleventh. When I knocked, a guy about my age opened it, holding my package. It turned out his name was Kim Hwanjin, almost the same as mine, and the driver had mixed us up. He'd been trying to figure out why he received a lady's scarf.", '그래서 탐정 놀이를 했어요. 사진을 자세히 보다가 문에 붙은 작은 고양이 캐릭터 스티커를 발견했어요. 층마다 오르내리다가 11층이 아니라 8층에서 드디어 그 문을 찾았어요. 노크하니까 제 또래 남자가 제 택배를 들고 문을 열었어요. 알고 보니 그 사람 이름이 저랑 한 글자 다른 김환진이었고, 기사님이 우리를 헷갈렸던 거예요. 그 사람은 왜 자기한테 여성용 스카프가 왔는지 고민하고 있었대요.'],
-      ['Conclusion', "We laughed so hard. Now we text each other whenever a package gets mixed up, which happens about once a month.", '둘이 엄청 웃었어요. 지금은 택배가 바뀔 때마다 서로 문자해요. 한 달에 한 번쯤은 그래요.']
+      ['Body', "So I played detective. I looked at the photo closely and noticed a small sticker on the door, a cartoon cat. I walked up and down every floor and finally found that door, on the eighth floor instead of the eleventh. When I knocked, a guy about my age opened it, holding my package. It turned out the driver had just left it at the wrong unit, 803 instead of 1103. He was probably in a rush and misread the number. The guy had been trying to figure out why he received a lady's scarf.", '그래서 탐정 놀이를 했어요. 사진을 자세히 보다가 문에 붙은 작은 고양이 캐릭터 스티커를 발견했어요. 층마다 오르내리다가 11층이 아니라 8층에서 드디어 그 문을 찾았어요. 노크하니까 제 또래 남자가 제 택배를 들고 문을 열었어요. 알고 보니 기사님이 1103호가 아니라 803호에 잘못 두고 간 거였어요. 아마 바빠서 호수를 잘못 보신 것 같아요. 그 사람은 왜 자기한테 여성용 스카프가 왔는지 고민하고 있었대요.'],
+      ['Conclusion', "We laughed so hard. We swapped numbers, and now we text each other whenever a package ends up at the wrong door, which happens about once a month.", '둘이 엄청 웃었어요. 그때 번호를 주고받아서, 지금은 택배가 잘못 가면 서로 문자해요. 한 달에 한 번쯤은 그래요.']
     ],
-    v: [['disappear', '사라지다'], ['turn into', '~이 되다'], ['hallway', '복도'], ['call back', '다시 전화하다'], ['play detective', '탐정 놀이를 하다'], ['look at ~ closely', '자세히 보다'], ['walk up and down', '오르내리다'], ['it turned out', '알고 보니'], ['mix up', '혼동하다'], ['figure out', '알아내다']]
+    v: [['disappear', '사라지다'], ['turn into', '~이 되다'], ['hallway', '복도'], ['call back', '다시 전화하다'], ['play detective', '탐정 놀이를 하다'], ['look at ~ closely', '자세히 보다'], ['walk up and down', '오르내리다'], ['it turned out', '알고 보니'], ['leave ~ at the wrong unit', '~을 다른 호수에 두고 가다'], ['misread', '잘못 읽다'], ['swap numbers', '번호를 주고받다'], ['figure out', '알아내다']]
   }, {
     t: '비교', q: 'How have delivery services changed compared to the past? What are the biggest differences?',
     qk: '택배·배송 서비스는 과거와 비교해 어떻게 변했나요? 가장 큰 차이는 무엇인가요?',
