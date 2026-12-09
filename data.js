@@ -1563,7 +1563,7 @@ window.TOPICS = [
       ['MP', "The most fun I've had with games recently was with my own family, and it was also the most humiliating.", '최근에 게임으로 가장 재밌었던 건 우리 가족이랑 한 거였는데, 가장 굴욕적이기도 했어요.'],
       ['Body', "For Children's Day this year, we got the boys a game console, and the first game we bought was a racing game. I've been playing games for thirty years, so I was pretty confident. I told the boys, Okay, let me show you how it's done.", '올해 어린이날에 아이들한테 게임기를 사줬는데, 처음 산 게임이 레이싱 게임이었어요. 저는 30년 동안 게임을 해왔으니까 꽤 자신 있었어요. 애들한테 자, 아빠가 어떻게 하는지 보여줄게라고 했죠.'],
       ['Body', "Big mistake. My nine-year-old beat me in the first race, then the second, then the third. He knew every shortcut, and I kept driving off the track. My older son was laughing so hard that he fell off the sofa. Then my wife, who never plays games, picked up a controller just to try, and she beat me too. I lost seven races in a row.", '큰 실수였어요. 아홉 살짜리가 첫 판에서 저를 이기고, 두 번째, 세 번째 판도 이겼어요. 아들은 지름길을 다 알았고 저는 계속 트랙 밖으로 떨어졌어요. 큰아들은 너무 웃다가 소파에서 굴러떨어졌어요. 그러더니 게임이라곤 안 하는 아내가 한번 해보겠다며 컨트롤러를 잡았는데, 아내한테도 졌어요. 일곱 판 연속으로 졌어요.'],
-      ['Conclusion', "Since then, Friday night is family game night at our house. I still haven't won a single race, but honestly, hearing all four of us screaming and laughing together is better than any win.", '그 뒤로 금요일 밤은 우리 집 가족 게임의 밤이에요. 아직 한 판도 못 이겼지만, 솔직히 넷이서 같이 소리 지르고 웃는 걸 듣는 게 어떤 승리보다 좋아요.']
+      ['Conclusion', "Since then, Sunday night is family game night at our house. I still haven't won a single race, but honestly, hearing all four of us screaming and laughing together is better than any win.", '그 뒤로 일요일 밤은 우리 집 가족 게임의 밤이에요. 아직 한 판도 못 이겼지만, 솔직히 넷이서 같이 소리 지르고 웃는 걸 듣는 게 어떤 승리보다 좋아요.']
     ],
     v: [['humiliating', '굴욕적인'], ['game console', '게임기'], ['confident', '자신 있는'], ["show A how it's done", 'A에게 시범을 보여주다'], ['beat', '이기다'], ['shortcut', '지름길'], ['fall off', '~에서 떨어지다'], ['pick up', '집어 들다'], ['in a row', '연속으로'], ['game night', '게임의 밤'], ['a single', '(부정문) 단 하나의 ~도']]
   }]
@@ -1996,6 +1996,17 @@ window.TOPICS = [
       ['Conclusion', "It's definitely more work than before, but I think it's a good change. I just wish companies used less packaging in the first place.", '확실히 예전보다 일이 많아졌지만 좋은 변화라고 생각해요. 다만 기업들이 애초에 포장을 덜 했으면 좋겠어요.']
     ],
     v: [['go from A to B', 'A에서 B로 바뀌다'], ["you'd better", '~하는 게 좋을 거다(경고)'], ['disposable container', '일회용 용기'], ["a whole different story", '완전히 다른 이야기'], ['rinse', '헹구다'], ['peel off', '떼어내다'], ['charge for', '~에 돈을 받다'], ['bring your own', '개인 ~을 가져오다'], ['lecture A about B', 'A에게 B로 잔소리하다'], ['in the first place', '애초에']]
+  }, {
+    t: '루틴', q: 'How do you usually recycle at home? Tell me about the steps you take, from sorting to taking things out.',
+    qk: '집에서 보통 어떻게 분리수거를 하나요? 분류부터 내다 버리기까지의 과정을 말해주세요.',
+    tip: '루틴 유형. 집 안(베란다 분리함, 아들들 역할) → 수거일(목요일 밤 아파트 수거장) → 까다로운 것(라벨 떼기, 음식물 카드). 경고받았던 과거경험 답변과 이어져요.',
+    p: [
+      ['MP', "In my apartment, recycling is basically a family project, and Thursday night is recycling night.", '우리 집에서 분리수거는 거의 가족 프로젝트고, 목요일 밤이 분리수거하는 날이에요.'],
+      ['Body', "On our balcony, we have four bins for paper, plastic, cans and glass, and vinyl. During the week, the boys have jobs. My older son flattens all the boxes, and my younger son rinses the plastic containers and peels off the labels. He complains every time, but he's actually really good at it.", '베란다에 종이, 플라스틱, 캔과 유리, 비닐용 통이 네 개 있어요. 평일엔 아이들한테 할 일이 있어요. 큰아들은 상자를 전부 납작하게 펴고, 작은아들은 플라스틱 용기를 헹구고 라벨을 떼요. 매번 투덜대지만 사실 정말 잘해요.'],
+      ['Body', "Then on Thursday after dinner, the boys and I carry everything down to the recycling area behind our building. There's a security guard there who checks that everything is sorted correctly. Food waste is separate. We take it out every other day and drop it into a special bin that opens with a card and weighs it, so you pay for how much you throw away.", '그리고 목요일 저녁을 먹고 나면 아이들이랑 전부 들고 동 뒤에 있는 분리수거장으로 내려가요. 경비 아저씨가 제대로 분류됐는지 확인하세요. 음식물 쓰레기는 따로예요. 이틀에 한 번 내다 버리는데, 카드로 열리는 전용 수거함에 넣으면 무게를 재서 버린 만큼 돈을 내요.'],
+      ['Conclusion', "It takes some effort, but the boys have learned a lot from it. Now my younger son lectures me if I forget to remove a label.", '손이 좀 가지만 아이들이 많이 배웠어요. 이제 제가 라벨 떼는 걸 깜빡하면 작은아들이 잔소리를 해요.']
+    ],
+    v: [['bin', '수거통, 쓰레기통'], ['flatten', '납작하게 하다'], ['rinse', '헹구다'], ['peel off', '떼어 내다, 벗기다'], ['sort', '분류하다'], ['food waste', '음식물 쓰레기'], ['every other day', '이틀에 한 번'], ['weigh', '무게를 재다'], ['throw away', '버리다'], ['take some effort', '노력이 좀 들다'], ['lecture', '잔소리하다, 훈계하다']]
   }]
 },
 {
@@ -2034,6 +2045,17 @@ window.TOPICS = [
       ['Conclusion', "On tropical nights, when it's too hot to sleep, I go to the Han River park and sit by the water with a cold drink. Honestly, that's my favorite part of summer.", '너무 더워서 잠이 안 오는 열대야에는 한강공원에 가서 시원한 음료를 들고 물가에 앉아 있어요. 솔직히 그게 여름에서 제일 좋아하는 부분이에요.']
     ],
     v: [['brutally hot', '지독하게 더운'], ['humid', '습한'], ['survive the heat', '더위를 견디다'], ['heat wave warning', '폭염 경보'], ['handheld fan', '손선풍기'], ['by the time ~', '~할 때쯤엔'], ['the opposite', '정반대'], ['every other day', '이틀에 한 번'], ['rainy season', '장마철'], ['dehumidifier', '제습기'], ['tropical night', '열대야']]
+  }, {
+    t: '묘사', q: 'What is your favorite season? Describe what the weather is like during that season and why you like it.',
+    qk: '가장 좋아하는 계절은 무엇인가요? 그 계절의 날씨가 어떤지, 왜 좋아하는지 말해주세요.',
+    tip: '묘사 유형. 계절 선택(가을) → 날씨·풍경 묘사(맑은 하늘, 단풍, 선선함) → 그 계절에 하는 일(캠핑, 야구 가을야구) → 아쉬움(점점 짧아짐). 감각 묘사를 많이 넣어요.',
+    p: [
+      ['MP', "My favorite season is definitely fall. If I could live in one season all year, it would be October in Seoul.", '제가 제일 좋아하는 계절은 단연 가을이에요. 1년 내내 한 계절에서 살 수 있다면 서울의 10월을 고를 거예요.'],
+      ['Body', "After a long, sticky summer, the air suddenly turns cool and dry. The sky gets incredibly high and blue, without a single cloud. Then the leaves start changing color. The ginkgo trees along the streets turn bright yellow, and the mountains around Seoul become red and orange. Even my boring walk to the subway station feels like a walk through a painting.", '길고 끈적한 여름이 지나면 공기가 갑자기 선선하고 건조해져요. 하늘은 구름 한 점 없이 엄청 높고 파래져요. 그러다 나뭇잎 색이 바뀌기 시작해요. 길가 은행나무는 샛노래지고, 서울을 둘러싼 산들은 빨갛고 주황빛으로 물들어요. 지하철역까지 가는 지루한 길도 그림 속을 걷는 것 같아요.'],
+      ['Body', "It's also the best season for everything I like. It's perfect for camping with the boys, because it's cool enough for a campfire but not freezing. And if my baseball team is good that year, October is when the playoffs happen.", '제가 좋아하는 모든 걸 하기에도 최고의 계절이에요. 모닥불을 피울 만큼 선선하지만 얼어붙을 정도는 아니라서 아이들이랑 캠핑 가기 딱 좋아요. 그리고 응원하는 야구팀이 그해 잘하면 10월에 가을야구가 열려요.'],
+      ['Conclusion', "The only problem is that fall keeps getting shorter. It feels like it lasts about three weeks now, so I try to enjoy every single day of it.", '유일한 문제는 가을이 점점 짧아진다는 거예요. 이제는 3주 정도밖에 안 가는 것 같아서 하루하루를 즐기려고 해요.']
+    ],
+    v: [['definitely', '단연, 분명히'], ['sticky', '끈적한'], ['turn cool', '선선해지다'], ['change color', '색이 변하다'], ['ginkgo tree', '은행나무'], ['freezing', '꽁꽁 얼 듯이 추운'], ['playoffs', '포스트시즌, 가을야구'], ['keep getting shorter', '점점 짧아지다'], ['last', '지속되다'], ['every single day', '하루하루, 매일']]
   }]
 },
 {
@@ -2072,6 +2094,17 @@ window.TOPICS = [
       ['Conclusion', "So phones have made life way more convenient, but sometimes I miss that simple flip phone that I could just close and forget about.", '그래서 폰 덕분에 삶이 훨씬 편해졌지만, 가끔은 딱 닫고 잊어버릴 수 있던 그 단순한 폴더폰이 그리워요.']
     ],
     v: [['device', '기기'], ['flip phone', '폴더폰'], ['blurry', '흐릿한'], ['squeeze A into B', 'A를 B에 꾹꾹 담다'], ['go over the limit', '한도를 넘다'], ['take ~ away', '~을 빼앗다'], ['unlock', '잠금을 풀다'], ['be attached to', '~에 집착하다, 매여 있다'], ['screen time', '화면 사용 시간'], ['forget about', '~을 잊다']]
+  }, {
+    t: '루틴', q: 'How do you usually use your phone during the day? Tell me about your phone habits from morning to night.',
+    qk: '하루 동안 휴대폰을 보통 어떻게 쓰나요? 아침부터 밤까지 휴대폰 습관을 말해주세요.',
+    tip: '루틴 유형. 아침(알람·뉴스·보안 알림) → 낮(업무 메신저, 인증 앱) → 저녁(가족 규칙: 식탁에 휴대폰 금지) → 밤(충전은 거실에서). 보안 담당자와 아빠라는 두 입장이 드러나요.',
+    p: [
+      ['MP', "Like most people, I use my phone from the moment I wake up, but I've also set some strict rules for myself and my family.", '대부분 사람처럼 저도 눈 뜨는 순간부터 휴대폰을 쓰지만, 저와 가족을 위한 엄격한 규칙도 몇 가지 정해 뒀어요.'],
+      ['Body', "My alarm goes off at six thirty, and the first thing I check isn't social media. It's the security alerts from work, to see if anything happened overnight. On the subway, I read the news and listen to podcasts. During the day, my phone is basically a work tool. I use a messenger app with my team and an authentication app to log in to company systems.", '6시 반에 알람이 울리면, 제일 먼저 확인하는 건 SNS가 아니에요. 밤사이 무슨 일이 없었는지 회사 보안 알림을 봐요. 지하철에서는 뉴스를 읽고 팟캐스트를 들어요. 낮에는 휴대폰이 거의 업무 도구예요. 팀이랑 메신저 앱을 쓰고, 회사 시스템에 로그인할 때 인증 앱을 써요.'],
+      ['Body', "When I get home, though, the rules start. Nobody is allowed to use a phone at the dinner table, including me. And at nine o'clock, all the phones in our house go into a basket in the living room to charge overnight. The boys hated it at first, but now it's just normal.", '그런데 집에 오면 규칙이 시작돼요. 저를 포함해서 아무도 식탁에서 휴대폰을 쓰면 안 돼요. 그리고 9시가 되면 집안의 모든 휴대폰이 거실 바구니로 들어가서 밤새 충전돼요. 아이들은 처음엔 싫어했지만 이제는 그냥 당연한 일이에요.'],
+      ['Conclusion', "Honestly, the rule is as much for me as for the kids. I sleep much better without my phone next to my pillow.", '솔직히 그 규칙은 아이들만큼이나 저를 위한 거예요. 베개 옆에 휴대폰이 없으니 훨씬 잘 자요.']
+    ],
+    v: [['go off', '(알람이) 울리다'], ['security alert', '보안 알림'], ['overnight', '밤사이에, 밤새'], ['authentication', '인증'], ['log in to', '~에 로그인하다'], ['be allowed to', '~하는 것이 허락되다'], ['including', '~을 포함해서'], ['charge', '충전하다'], ['at first', '처음에는'], ['as much for A as for B', 'B만큼이나 A를 위한']]
   }]
 },
 {
@@ -2110,6 +2143,17 @@ window.TOPICS = [
       ['Conclusion', "So overall, it's way more convenient now. If they could just do something about rush hour, it would be perfect.", '그래서 전반적으로 지금이 훨씬 편해요. 출퇴근 시간만 어떻게 해결하면 완벽할 거예요.']
     ],
     v: [['be jealous of', '~을 부러워하다'], ['token', '토큰(승차용 동전)'], ['at the same time', '동시에'], ['tap', '(카드를) 찍다'], ['transfer', '환승'], ['down to the minute', '분 단위까지'], ['crowded', '붐비는'], ['unlimited monthly pass', '무제한 정기권'], ['packed like (a can of) sardines', '콩나물시루처럼 꽉 찬'], ['do something about', '~을 어떻게 해결하다']]
+  }, {
+    t: '루틴', q: 'How do you usually get to work or school? Describe your daily commute in detail.',
+    qk: '보통 어떻게 출근하나요? 매일의 출퇴근 과정을 자세히 말해주세요.',
+    tip: '루틴 유형. 출발(7시 반, 걸어서 역까지) → 지하철(환승 한 번, 서서 가는 요령) → 퇴근(가끔 버스로 한강 다리). 노트북을 두고 내린 과거경험 답변과 이어져요.',
+    p: [
+      ['MP', "I take the subway to work every day, and after a few years, I've turned my commute into a pretty efficient routine.", '매일 지하철로 출근하는데, 몇 년 하다 보니 출퇴근을 꽤 효율적인 루틴으로 만들었어요.'],
+      ['Body', "I leave home at seven thirty and walk about ten minutes to the station. I always get on the third car, because that's where the transfer stairs are at the station where I change lines. It saves me about three minutes, which sounds small, but it adds up. The whole trip takes about forty minutes, door to door.", '7시 반에 집을 나서서 역까지 10분쯤 걸어요. 항상 세 번째 칸에 타는데, 갈아타는 역에서 환승 계단이 거기 있거든요. 3분쯤 아끼는데, 별것 아닌 것 같아도 쌓이면 커요. 집에서 회사까지 다 해서 40분쯤 걸려요.'],
+      ['Body', "The morning train is always packed, so I usually stand. I keep my bag in front of me and listen to an English podcast to practice my listening. On the way home, if I'm not in a hurry, I sometimes take the bus instead. It's slower, but it crosses a bridge over the Han River, and the view of the city lights at night is really relaxing.", '아침 지하철은 늘 꽉 차서 보통 서서 가요. 가방은 앞으로 메고 영어 듣기 연습 삼아 영어 팟캐스트를 들어요. 퇴근길엔 급하지 않으면 가끔 대신 버스를 타요. 더 느리지만 한강 다리를 건너서, 밤에 보는 도시 불빛이 정말 마음을 편하게 해줘요.'],
+      ['Conclusion', "And ever since I left my laptop on the train, I have one more step. Before I get off, I always touch my bag twice, just to make sure.", '그리고 지하철에 노트북을 두고 내린 이후로 단계가 하나 더 생겼어요. 내리기 전에 확인 삼아 항상 가방을 두 번 만져요.']
+    ],
+    v: [['commute', '통근(하다)'], ['efficient', '효율적인'], ['get on', '(교통수단에) 타다'], ['transfer', '환승'], ['change lines', '노선을 갈아타다'], ['add up', '쌓이다, 누적되다'], ['door to door', '집에서 목적지까지'], ['packed', '꽉 찬'], ['in a hurry', '서두르는'], ['get off', '(교통수단에서) 내리다'], ['make sure', '확인하다, 확실히 하다']]
   }]
 },
 {
@@ -2148,6 +2192,17 @@ window.TOPICS = [
       ['Conclusion', "Since then, our family has a secret code word. If anyone asks for money by text, we have to say the code word first. I also brought that teller a box of cookies the next week.", '그 이후로 우리 가족은 비밀 암호가 있어요. 누구든 문자로 돈을 부탁하면 먼저 암호를 말해야 해요. 그리고 그다음 주에 그 직원분께 쿠키 한 상자를 갖다 드렸어요.']
     ],
     v: [['bank teller', '은행 창구 직원'], ['savings', '저금, 예금'], ['urgently', '급하게'], ['panic', '당황하다'], ['rush to', '~로 달려가다'], ['something was off', '뭔가 이상했다'], ['totally fine', '완전히 멀쩡한'], ['counter', '창구'], ['phishing scam', '피싱 사기'], ['code word', '암호']]
+  }, {
+    t: '루틴', q: 'How do you usually do your banking? Tell me about the banking services you use and how you use them.',
+    qk: '보통 은행 업무를 어떻게 보나요? 이용하는 은행 서비스와 이용 방법을 말해주세요.',
+    tip: '루틴 유형. 앱으로 하는 일(이체·공과금·적금) → 보안 습관(알림 설정, 공용 와이파이 금지) → 아이들 용돈 계좌. 엄마의 문자 사기 과거경험과 연결돼요.',
+    p: [
+      ['MP', "I do almost all my banking on my phone, and since I work in security, I'm probably a little more careful about it than most people.", '은행 업무는 거의 다 휴대폰으로 하는데, 보안 일을 하다 보니 아마 남들보다 조금 더 조심하는 편이에요.'],
+      ['Body', "On payday, the first thing I do is open the banking app and move money into different accounts: one for bills, one for savings, and one for family trips. Bills like electricity and the apartment maintenance fee are paid automatically. I only go to a branch maybe once a year, for something like a new card.", '월급날 제일 먼저 하는 일은 은행 앱을 열어서 돈을 여러 통장으로 나누는 거예요. 공과금용, 저축용, 가족 여행용으로요. 전기요금이나 아파트 관리비 같은 공과금은 자동이체로 나가요. 지점에는 새 카드 발급 같은 일로 1년에 한 번쯤 가요.'],
+      ['Body', "I also have a few security habits. I turn on notifications for every transaction, so I know right away if anything strange happens. I never do banking on public Wi-Fi, and I use a different password for my bank than for anything else. After what happened to my mom, I set up the same notifications on her phone too.", '보안 습관도 몇 가지 있어요. 모든 거래에 알림을 켜둬서 이상한 일이 생기면 바로 알 수 있어요. 공용 와이파이에서는 절대 은행 업무를 안 보고, 은행 비밀번호는 다른 어떤 것과도 다르게 써요. 엄마한테 그 일이 있은 뒤로는 엄마 휴대폰에도 똑같은 알림을 설정해 드렸어요.'],
+      ['Conclusion', "Recently, I opened kids' accounts for my two boys. Every Sunday, I send them their allowance, and they check the app to see how much they've saved. It's a good way to teach them about money.", '최근엔 두 아들 이름으로 어린이 통장을 만들었어요. 매주 일요일에 용돈을 보내주면 아이들이 앱으로 얼마나 모았는지 확인해요. 돈에 대해 가르치기 좋은 방법이에요.']
+    ],
+    v: [['payday', '월급날'], ['account', '계좌, 통장'], ['bill', '청구서, 공과금'], ['savings', '저축(금)'], ['maintenance fee', '관리비'], ['automatically', '자동으로'], ['branch', '지점'], ['notification', '알림'], ['transaction', '거래'], ['right away', '즉시'], ['allowance', '용돈']]
   }]
 },
 {
@@ -2186,6 +2241,17 @@ window.TOPICS = [
       ['Conclusion', "Hotels are definitely nicer and easier now. But my favorite travel memories are still from those tiny guesthouses with my family.", '호텔은 확실히 더 좋아지고 편해졌어요. 그래도 제일 좋아하는 여행 추억은 여전히 가족이랑 간 그 작은 민박들이에요.']
     ],
     v: [['a place to sleep', '잠만 자는 곳'], ['guesthouse', '민박, 게스트하우스'], ['book by phone', '전화로 예약하다'], ['have no idea', '전혀 모르다'], ['heated floor', '온돌 바닥'], ['compare prices', '가격을 비교하다'], ['guest', '투숙객'], ['self check-in', '셀프 체크인'], ['condo', '콘도'], ['room service', '룸서비스']]
+  }, {
+    t: '루틴', q: 'What do you usually do when you stay at a hotel? Tell me about what you do from check-in to check-out.',
+    qk: '호텔에 묵을 때 보통 무엇을 하나요? 체크인부터 체크아웃까지 하는 일을 말해주세요.',
+    tip: '루틴 유형. 체크인(아이들의 방 탐험, 창밖 구경) → 저녁(수영장, 룸서비스 대신 편의점) → 아침(조식 뷔페가 하이라이트) → 체크아웃(두고 온 물건 확인). 가족 여행 버전이에요.',
+    p: [
+      ['MP', "When I stay at a hotel with my family, we have a routine that the boys look forward to almost more than the trip itself.", '가족이랑 호텔에 묵을 땐 루틴이 있는데, 아이들은 여행 자체보다 그걸 더 기다리는 것 같아요.'],
+      ['Body', "The moment we check in, the boys run into the room and explore everything. They open every drawer, jump on the beds, and fight over who gets the bed by the window. Meanwhile, I check where the emergency exit is. It's a habit from work, I guess. Then, if there's a pool, we go swimming before dinner.", '체크인하자마자 아이들은 방으로 뛰어들어가서 모든 걸 탐험해요. 서랍이란 서랍은 다 열어보고, 침대에서 뛰고, 누가 창가 침대를 차지할지로 싸워요. 그동안 저는 비상구가 어디 있는지 확인해요. 아마 직업병인 것 같아요. 그리고 수영장이 있으면 저녁 먹기 전에 수영하러 가요.'],
+      ['Body', "Room service is way too expensive, so at night we usually buy snacks at a convenience store and watch a movie in bed. But the real highlight is the breakfast buffet. My sons treat it like a mission. They eat pancakes, waffles, and about five plates of fruit.", '룸서비스는 너무 비싸서 밤엔 보통 편의점에서 간식을 사 와서 침대에서 영화를 봐요. 그래도 진짜 하이라이트는 조식 뷔페예요. 아들들은 그걸 무슨 임무처럼 대해요. 팬케이크, 와플에 과일을 다섯 접시는 먹어요.'],
+      ['Conclusion', "Before check-out, I do one last sweep of the room, checking under the beds and in the drawers. With two kids, something always gets left behind, usually a sock.", '체크아웃 전엔 침대 밑이랑 서랍까지 마지막으로 방을 싹 훑어요. 아이가 둘이라 꼭 뭔가 두고 나오거든요. 대개 양말 한 짝이요.']
+    ],
+    v: [['look forward to', '~을 고대하다'], ['explore', '탐험하다'], ['drawer', '서랍'], ['meanwhile', '그동안'], ['emergency exit', '비상구'], ['room service', '룸서비스'], ['highlight', '하이라이트'], ['breakfast buffet', '조식 뷔페'], ['treat A like B', 'A를 B처럼 대하다'], ['sweep', '훑어보기, 점검'], ['leave ~ behind', '~을 두고 오다']]
   }]
 },
 {
@@ -2224,6 +2290,17 @@ window.TOPICS = [
       ['Conclusion', "I sometimes miss the noise and all my cousins, but I think the new way is fairer, especially for moms.", '가끔 그 북적임이랑 사촌들이 그립지만, 새로운 방식이 특히 엄마들한테는 더 공평한 것 같아요.']
     ],
     v: [['relaxed', '여유로운'], ['relatives', '친척'], ['gather', '모이다'], ['fry', '부치다, 튀기다'], ['ancestral rites', '차례, 제사'], ['sit still', '가만히 앉아 있다'], ['torture', '고문'], ['pass away', '돌아가시다'], ['long holiday', '긴 연휴'], ['fair', '공평한']]
+  }, {
+    t: '루틴', q: 'What does your family usually do during a major holiday these days? Tell me about your holiday routine.',
+    qk: '요즘 큰 명절에 가족이 보통 무엇을 하나요? 명절 루틴에 대해 말해주세요.',
+    tip: '루틴 유형. 설날 하루 일정: 아침 차례(간소화) → 세배와 세뱃돈 → 점심 떡국 → 오후 윷놀이 → 저녁 처가. 순서대로 말하면 구조가 깔끔해요.',
+    p: [
+      ['MP', "These days, my family spends Seollal, the Lunar New Year, in a pretty fixed way, and it's a lot simpler than when I was a kid.", '요즘 우리 가족은 설날을 꽤 정해진 방식으로 보내는데, 제가 어릴 때보다 훨씬 간단해요.'],
+      ['Body', "On the morning of Seollal, we go to my parents' apartment, which is about twenty minutes away. My younger brother and his wife come too. We do a short memorial ceremony for our ancestors, but my parents have made it much smaller than before, so the cooking only takes a few hours instead of two days.", '설날 아침에 20분 거리인 부모님 댁에 가요. 남동생 부부도 와요. 조상님께 간단히 차례를 지내는데, 부모님이 예전보다 훨씬 간소하게 하셔서 음식 준비도 이틀이 아니라 몇 시간이면 끝나요.'],
+      ['Body', "Then comes the boys' favorite part. They bow to their grandparents and wish them a happy new year, and in return, they get money in envelopes. After that, we all eat tteokguk, rice cake soup. Eating it means you get one year older. In the afternoon, we play yunnori, a traditional board game, and it gets surprisingly competitive. My dad cheats every year.", '그다음이 아이들이 제일 좋아하는 순서예요. 할머니 할아버지께 세배를 하고 새해 인사를 드리면 봉투에 세뱃돈을 받아요. 그 뒤에 다 같이 떡국을 먹어요. 떡국을 먹으면 한 살 더 먹는다고 해요. 오후에는 전통 놀이인 윷놀이를 하는데 생각보다 승부욕이 불타요. 아빠는 매년 반칙을 하세요.'],
+      ['Conclusion', "In the evening, we drive to my wife's parents' place and do it all over again, minus the ceremony. By the end of the day, I'm completely full and exhausted, but it's one of my favorite days of the year.", '저녁엔 처가로 가서 차례만 빼고 똑같이 한 번 더 해요. 하루가 끝나면 배도 터질 것 같고 녹초가 되지만, 1년 중 제일 좋아하는 날 중 하나예요.']
+    ],
+    v: [['fixed', '정해진'], ['memorial ceremony', '차례, 제사'], ['ancestor', '조상'], ['bow to', '~에게 절하다'], ['in return', '그 대가로, 답례로'], ['envelope', '봉투'], ['rice cake soup', '떡국'], ['competitive', '승부욕 강한, 경쟁적인'], ['cheat', '반칙하다, 속이다'], ['all over again', '처음부터 다시'], ['minus', '~을 빼고']]
   }]
 },
 {
@@ -2262,6 +2339,17 @@ window.TOPICS = [
       ['Conclusion', "So furniture went from heavy and permanent to light and practical, and now it's coming back around in a funny way.", '그래서 가구는 무겁고 영구적인 것에서 가볍고 실용적인 걸로 바뀌었고, 지금은 재밌게 다시 돌아오고 있어요.']
     ],
     v: [['built to last', '오래가게 만들어진'], ['wardrobe', '옷장, 장롱'], ['mother-of-pearl', '자개'], ['replace', '바꾸다, 교체하다'], ['put together', '조립하다'], ['practical', '실용적인'], ['washable cover', '빨 수 있는 커버'], ['secondhand', '중고로'], ['practical', '실용적인'], ['come back around', '(유행이) 다시 돌아오다']]
+  }, {
+    t: '루틴', q: 'How do you usually shop for furniture? Tell me about the process, from deciding what to buy to getting it home.',
+    qk: '가구는 보통 어떻게 사나요? 무엇을 살지 정하는 것부터 집에 들이기까지의 과정을 말해주세요.',
+    tip: '루틴 유형. 측정(줄자, 사진) → 온라인 검색·후기 → 매장에서 직접 앉아 보기 → 주문·배송·조립 여부. 책상 조립 실패담(과거경험) 이후 생긴 규칙으로 마무리해요.',
+    p: [
+      ['MP', "Shopping for furniture is a slow process in my house, because my wife and I have very different styles. She plans everything, and I just want to buy it and be done.", '우리 집에서 가구 사기는 느린 과정이에요. 아내랑 저는 스타일이 완전히 다르거든요. 아내는 모든 걸 계획하고, 저는 그냥 사고 끝내고 싶어요.'],
+      ['Body', "First, Seoyun measures the space with a tape measure and takes pictures. Then we both search online and send each other links for about a week. We read the reviews carefully, especially the bad ones, because they tell you the real problems, like whether the drawers break easily.", '먼저 서윤이가 줄자로 공간을 재고 사진을 찍어요. 그다음 일주일쯤 둘 다 온라인에서 검색하고 서로 링크를 보내요. 후기는 꼼꼼히 읽는데, 특히 나쁜 후기를 봐요. 서랍이 쉽게 망가지는지 같은 진짜 문제를 알려주거든요.'],
+      ['Body', "If it's something big, like a sofa or a mattress, we always go to a store to try it out first. We sit on it, lie down on it, and the boys usually jump on it until a staff member gives us a look. Then we often go home and order the same thing online, because it's cheaper.", '소파나 매트리스처럼 큰 물건이면 꼭 매장에 가서 먼저 써봐요. 앉아 보고 누워 보고, 아이들은 보통 직원이 눈치를 줄 때까지 그 위에서 뛰어요. 그러고는 집에 와서 더 싸니까 같은 걸 온라인으로 주문할 때가 많아요.'],
+      ['Conclusion', "After my desk disaster, we have one new rule. If it needs to be assembled, we pay a little extra for the delivery team to put it together. It's the best money we spend.", '책상 사건 이후로 새 규칙이 하나 생겼어요. 조립이 필요한 거면 돈을 조금 더 내고 배송팀에게 조립을 맡겨요. 우리가 쓰는 돈 중에 제일 아깝지 않아요.']
+    ],
+    v: [['be done', '끝내다'], ['measure', '재다, 측정하다'], ['tape measure', '줄자'], ['send each other', '서로 보내다'], ['review', '후기'], ['try ~ out', '~을 시험해 보다'], ['staff member', '직원'], ['give A a look', 'A에게 눈치를 주다'], ['assemble', '조립하다'], ['pay a little extra', '돈을 조금 더 내다'], ['put together', '조립하다']]
   }]
 },
 {
@@ -2300,6 +2388,17 @@ window.TOPICS = [
       ['Conclusion', "We were totally fine, just covered in mud from head to toe. My son still tells everyone that his dad saved him from the ocean, and my wife still tells everyone that I almost lost our son.", '우린 완전히 괜찮았고, 그냥 머리부터 발끝까지 진흙투성이였어요. 아들은 아직도 아빠가 바다에서 구해줬다고 말하고 다니고, 아내는 아직도 제가 아들을 잃어버릴 뻔했다고 말하고 다녀요.']
     ],
     v: [['mudflat', '갯벌'], ['end up', '결국 ~하게 되다'], ['fishing village', '어촌'], ['low tide', '썰물'], ['rubber boots', '고무장화'], ['dig for', '~을 캐다'], ['come back in', '(물이) 다시 들어오다'], ['up to one\'s ankles', '발목까지'], ['shore', '해안, 물가'], ['from head to toe', '머리부터 발끝까지']]
+  }, {
+    t: '비교', q: 'Compare the mountains and the beaches in your country. What are the differences, and which do you prefer?',
+    qk: '당신 나라의 산과 바다를 비교해 주세요. 차이점은 무엇이고 어느 쪽을 더 좋아하나요?',
+    tip: '비교 유형. 산(어디서나 가까움, 사계절, 운동) vs 바다(동해·서해·남해 성격 차이, 여름·여행) → 내 선호(지금은 산, 아이들 때문에 바다). 지형 묘사 답변의 반도·산 70% 이야기와 이어져요.',
+    p: [
+      ['MP', "Korea has both great mountains and great beaches, but they offer really different experiences.", '한국엔 멋진 산과 멋진 바다가 다 있지만, 주는 경험은 완전히 달라요.'],
+      ['Body', "Mountains are everywhere, so they're part of everyday life. There are mountains inside Seoul, and you can reach a trailhead by subway in thirty minutes. People hike in every season, from cherry blossoms in spring to snow in winter. It's more like exercise, and you go in hiking clothes with a packed lunch.", '산은 어디에나 있어서 일상의 일부예요. 서울 안에도 산이 있고, 지하철로 30분이면 등산로 입구에 갈 수 있어요. 봄 벚꽃부터 겨울 눈까지 사계절 내내 등산을 해요. 운동에 더 가깝고, 등산복에 도시락을 싸 들고 가요.'],
+      ['Body', "Beaches, on the other hand, feel like a trip. And each coast has its own personality. The East Sea has deep blue water and sandy beaches. The West Sea is famous for mudflats and sunsets. The South Sea has hundreds of small islands. Going to the beach usually means a long drive and staying overnight, mostly in summer.", '반면에 바다는 여행 같은 느낌이에요. 그리고 해안마다 성격이 달라요. 동해는 물이 짙은 파란색이고 모래사장이 있어요. 서해는 갯벌과 노을로 유명해요. 남해에는 작은 섬이 수백 개 있어요. 바다에 간다는 건 보통 오래 운전하고 하룻밤 자고 오는 거고, 주로 여름이에요.'],
+      ['Conclusion', "Personally, I'm a mountain person. It clears my head. But my boys love the beach, so our family vacations always end up by the sea. I guess that's what being a dad is.", '개인적으로 저는 산파예요. 머리가 맑아지거든요. 그런데 아이들은 바다를 좋아해서 가족 휴가는 늘 바닷가로 가게 돼요. 아빠라는 게 그런 거겠죠.']
+    ],
+    v: [['offer', '제공하다'], ['everyday life', '일상생활'], ['trailhead', '등산로 입구'], ['packed lunch', '도시락'], ['on the other hand', '반면에'], ['coast', '해안'], ['personality', '성격, 개성'], ['mudflat', '갯벌'], ['stay overnight', '하룻밤 묵다'], ['a mountain person', '산을 좋아하는 사람'], ["clear one's head", '머리를 맑게 하다']]
   }]
 },
 {
@@ -2338,6 +2437,17 @@ window.TOPICS = [
       ['Conclusion', "The only downside is that on weekends, it's so packed that you can barely move. So I try to go on weekday evenings when it's a lot quieter.", '유일한 단점은 주말엔 너무 붐벼서 거의 움직일 수가 없다는 거예요. 그래서 훨씬 한산한 평일 저녁에 가려고 해요.']
     ],
     v: [['department store', '백화점'], ['walk around', '돌아다니다, 구경하다'], ['natural light', '자연광'], ['upper floor', '위층'], ['indoor garden', '실내 정원'], ['artificial', '인공의'], ['basement', '지하'], ['pop-up store', '팝업 스토어'], ['check out', '구경하다, 살펴보다'], ['barely', '거의 ~ 못하다']]
+  }, {
+    t: '루틴', q: 'How do you usually shop for groceries? Tell me about your grocery shopping routine.',
+    qk: '장은 보통 어떻게 보나요? 장보기 루틴에 대해 말해주세요.',
+    tip: '루틴 유형. 평일(새벽배송 앱, 밤 11시 전 주문) → 주말(대형마트에 가족과, 아이들 카트 운전) → 시식 코너 · 결제. 온라인 vs 오프라인을 나눠 말하면 깔끔해요.',
+    p: [
+      ['MP', "My family shops for groceries in two ways: online during the week and at a big supermarket on the weekend.", '우리 가족은 두 가지 방식으로 장을 봐요. 평일엔 온라인으로, 주말엔 대형마트에서요.'],
+      ['Body', "On weeknights, before going to bed, Seoyun and I check the fridge and order the basics on an early-morning delivery app, like milk, eggs, and fruit. If you order before eleven p.m., it's sitting in front of our door by seven the next morning. Honestly, it still feels like magic.", '평일 밤엔 자기 전에 서윤이랑 냉장고를 확인하고 우유, 달걀, 과일 같은 기본적인 걸 새벽배송 앱으로 주문해요. 밤 11시 전에 주문하면 다음 날 아침 7시엔 현관 앞에 와 있어요. 솔직히 아직도 마법 같아요.'],
+      ['Body', "On Saturday mornings, we all go to a big supermarket near our place for the big stuff, like meat, rice, and snacks for the week. The boys take turns pushing the cart, and their favorite part is the free samples. They walk around eating tiny pieces of dumplings and sausages until they're basically full. I try to stick to the list, but somehow I always come home with something extra, usually a new kind of ramen.", '토요일 아침엔 다 같이 집 근처 대형마트에 가서 고기, 쌀, 일주일 치 간식 같은 큰 장을 봐요. 아이들은 번갈아 카트를 밀고, 제일 좋아하는 건 시식 코너예요. 만두랑 소시지 조각을 먹으면서 돌아다니다 거의 배가 불러요. 저는 목록대로만 사려고 하는데, 어쩐지 늘 뭔가 하나 더 사서 와요. 대개 새로 나온 라면이요.'],
+      ['Conclusion', "Online is faster, but the Saturday trip has become a little family outing. I think we'd keep doing it even if we didn't need anything.", '온라인이 더 빠르지만, 토요일 장보기는 작은 가족 나들이가 됐어요. 필요한 게 없어도 계속 갈 것 같아요.']
+    ],
+    v: [['groceries', '식료품'], ['the basics', '기본적인 것들'], ['early-morning delivery', '새벽배송'], ['the big stuff', '큰 물건들'], ['take turns', '번갈아 하다'], ['cart', '카트'], ['free sample', '시식, 무료 샘플'], ['stick to', '~을 고수하다'], ['somehow', '어쩐지, 왠지'], ['outing', '나들이']]
   }]
 },
 {
@@ -2376,6 +2486,17 @@ window.TOPICS = [
       ['Conclusion', "I'm not perfect. I still have late-night ramen sometimes. But my last checkup results were much better, so I think it's working.", '완벽하진 않아요. 아직도 가끔 밤에 라면을 먹어요. 그래도 지난번 건강검진 결과가 훨씬 좋아져서 효과가 있는 것 같아요.']
     ],
     v: [['care about', '~에 신경 쓰다'], ['stick to', '~을 지키다, 고수하다'], ['take the stairs', '계단을 이용하다'], ['set an alarm', '알람을 맞추다'], ['laugh at', '~을 비웃다'], ['clear one\'s head', '머리를 맑게 하다'], ['side dishes', '반찬'], ['be tempted to', '~하고 싶은 유혹을 받다'], ['late-night', '야식의, 늦은 밤의'], ['checkup', '건강검진']]
+  }, {
+    t: '비교', q: "How have people's attitudes toward health changed in your country compared to the past?",
+    qk: '당신 나라에서 건강에 대한 사람들의 태도는 과거와 비교해 어떻게 변했나요?',
+    tip: '비교 유형. Past(아프면 병원, 회식·담배·야근이 당연) → Present(예방, 건강검진, 운동 앱, 정신 건강) → 부작용(건강 강박, 영양제) → 내 경우(허리 통증 이후). 건강 루틴 답변과 연결돼요.',
+    p: [
+      ['MP', "In Korea, people used to think about health only when they got sick. Now, it's something people think about every single day.", '한국에서는 예전엔 아플 때만 건강을 생각했어요. 지금은 매일매일 생각하는 거예요.'],
+      ['Body', "When my dad was my age, office workers smoked at their desks, drank almost every night at company dinners, and worked until ten. That was just normal. Nobody exercised on purpose, and going to the doctor meant something was seriously wrong.", '아빠가 제 나이였을 땐 회사원들이 자리에서 담배를 피우고, 거의 매일 밤 회식에서 술을 마시고, 10시까지 일했어요. 그게 그냥 당연했어요. 일부러 운동하는 사람도 없었고, 병원에 간다는 건 뭔가 심각하게 잘못됐다는 뜻이었어요.'],
+      ['Body', "Now it's all about prevention. Most companies pay for a full health checkup every year, and people actually compare their results. Everyone tracks their steps and sleep on their phones, and people in their twenties go to the gym like it's a part-time job. People also talk about mental health much more openly, which never happened before.", '지금은 온통 예방이에요. 대부분 회사가 매년 종합검진 비용을 내주고, 사람들은 실제로 결과를 서로 비교해요. 다들 휴대폰으로 걸음 수와 수면을 기록하고, 20대들은 무슨 아르바이트하듯 헬스장에 가요. 정신 건강에 대해서도 훨씬 터놓고 얘기하는데, 예전엔 없던 일이에요.'],
+      ['Conclusion', "Of course, some people go too far. My coworker takes about ten different vitamins a day. But overall, I think it's a good change. I definitely wouldn't want to go back to my dad's office days.", '물론 너무 지나친 사람들도 있어요. 제 동료는 하루에 영양제를 열 가지쯤 먹어요. 그래도 전반적으로는 좋은 변화라고 생각해요. 아빠 시절 회사 생활로는 절대 돌아가고 싶지 않아요.']
+    ],
+    v: [['used to', '예전엔 ~했다'], ['company dinner', '회식'], ['on purpose', '일부러'], ['seriously', '심각하게'], ['prevention', '예방'], ['health checkup', '건강검진'], ['track', '기록하다, 추적하다'], ['mental health', '정신 건강'], ['openly', '터놓고, 공개적으로'], ['go too far', '지나치다'], ['overall', '전반적으로']]
   }]
 },
 {
@@ -2414,6 +2535,17 @@ window.TOPICS = [
       ['Conclusion', "My mom said it was better than any table by the window. Now we go back every year, and I always double-check the date.", '엄마는 어떤 창가 자리보다 좋았다고 하셨어요. 지금은 매년 다시 가는데, 저는 항상 날짜를 두 번 확인해요.']
     ],
     v: [['wedding anniversary', '결혼기념일'], ['in advance', '미리'], ['brag about', '~을 자랑하다'], ['reservation', '예약'], ['sink into the floor', '바닥으로 꺼지고 싶다'], ['occasion', '특별한 일, 행사'], ['clear a table', '테이블을 치우다'], ['bring out', '내오다'], ['even on the menu', '메뉴에도 (없는)'], ['double-check', '두 번 확인하다']]
+  }, {
+    t: '루틴', q: 'When do you usually eat out, and who do you go with? Tell me about your routine when you go to a restaurant.',
+    qk: '보통 언제 외식하고 누구와 가나요? 식당에 갈 때의 루틴을 말해주세요.',
+    tip: '루틴 유형. 언제(금요일 저녁 가족 외식, 평일 점심 동료) → 식당 고르기(아이들이 번갈아 선택) → 웨이팅 앱 · 키오스크 주문 → 계산(동료들과는 번갈아 쏘기). 단골 고깃집(묘사)과 연결돼요.',
+    p: [
+      ['MP', "I eat out in two very different ways: quick lunches with my coworkers during the week, and a family dinner every Friday night.", '저는 아주 다른 두 가지 방식으로 외식해요. 평일엔 동료들과 빠른 점심, 금요일 밤마다 가족 저녁이요.'],
+      ['Body', "At work, lunch is basically a race. At twelve sharp, my team walks out together, because the good places near our office fill up in ten minutes. We usually go to the same five places in rotation, like kimchi stew or noodles. We take turns paying, so nobody has to split the bill.", '회사에선 점심이 거의 경주예요. 12시 땡 하면 팀이 같이 나가는데, 회사 근처 괜찮은 식당은 10분이면 꽉 차거든요. 보통 김치찌개나 국수 같은 단골집 다섯 곳을 돌아가며 가요. 계산은 돌아가면서 해서 아무도 더치페이를 안 해도 돼요.'],
+      ['Body', "Friday dinner is more relaxed. The boys take turns choosing the restaurant, so one week it's pork cutlet, and the next week it's the barbecue place near our apartment. If it's a popular place, I put our name on the waiting list through an app before we leave home, so we don't have to stand outside. These days, we often order on a tablet at the table, which the boys love doing.", '금요일 저녁은 더 여유로워요. 아이들이 번갈아 식당을 고르는데, 한 주는 돈가스, 다음 주는 집 근처 고깃집이에요. 인기 있는 곳이면 집에서 나가기 전에 앱으로 웨이팅을 걸어서 밖에서 기다리지 않아도 돼요. 요즘은 테이블에 있는 태블릿으로 주문할 때가 많은데, 아이들이 그걸 정말 좋아해요.'],
+      ['Conclusion', "Friday dinner is my favorite meal of the week. No cooking, no dishes, and everyone's in a good mood because the weekend is starting.", '금요일 저녁은 일주일 중 제일 좋아하는 식사예요. 요리도 설거지도 없고, 주말이 시작되니까 다들 기분이 좋거든요.']
+    ],
+    v: [['eat out', '외식하다'], ['sharp', '(시각) 정각에'], ['fill up', '꽉 차다'], ['in rotation', '돌아가며, 교대로'], ['take turns', '번갈아 하다'], ['split the bill', '나눠서 계산하다'], ['pork cutlet', '돈가스'], ['waiting list', '대기 명단'], ['in a good mood', '기분이 좋은'], ['relaxed', '여유로운, 느긋한']]
   }]
 },
 {
@@ -2452,6 +2584,17 @@ window.TOPICS = [
       ['Conclusion', "So the internet has become faster and smarter, but I kind of miss the days when I logged off and actually went outside.", '그래서 인터넷은 더 빠르고 똑똑해졌지만, 로그아웃하고 진짜 밖에 나가 놀던 시절이 좀 그리워요.']
     ],
     v: [['go on (the internet)', '(인터넷에) 접속하다'], ['take forever', '한참 걸리다'], ['decorate', '꾸미다'], ['internet café', 'PC방'], ['from the moment ~', '~하는 순간부터'], ['personalized', '개인 맞춤의'], ['keep coming', '계속 나오다'], ['draft', '초안을 쓰다'], ['tell what\'s true', '무엇이 사실인지 구별하다'], ['log off', '로그아웃하다']]
+  }, {
+    t: '이슈', q: 'What concerns do people in your country have about children and the internet? What do you think should be done?',
+    qk: '당신 나라 사람들은 아이들과 인터넷에 대해 어떤 걱정을 하나요? 어떻게 해야 한다고 생각하나요?',
+    tip: '이슈 유형. 문제 제시(아이들 스마트폰 사용 연령이 낮아짐) → 우려 1(짧은 영상 중독) → 우려 2(낯선 사람·개인정보, 보안 담당자 시선) → 해결책(금지보다 대화, 우리 집 규칙). 아빠 + 보안 전문가라는 두 입장이 강점이에요.',
+    p: [
+      ['MP', "As a dad of two boys and someone who works in cybersecurity, this is an issue I think about almost every day.", '아들 둘 아빠이자 사이버보안 일을 하는 사람으로서, 이건 제가 거의 매일 생각하는 문제예요.'],
+      ['Body', "In Korea, kids get smartphones really early. Most of my older son's classmates got one in second or third grade. The biggest concern is short videos. They're designed to keep you watching, and kids can scroll for hours without noticing. Teachers say children can't focus on a whole book anymore.", '한국은 아이들이 스마트폰을 정말 일찍 가져요. 큰아들 반 친구들은 대부분 2, 3학년 때 생겼어요. 가장 큰 걱정은 짧은 영상이에요. 계속 보게 만들도록 설계돼서, 아이들은 모르는 새 몇 시간씩 스크롤을 해요. 선생님들은 아이들이 이제 책 한 권에 집중을 못 한다고 해요.'],
+      ['Body', "The other concern, the one that scares me more, is safety. Kids share way too much online, like their school name or photos of their house, without realizing who can see it. Strangers can contact them through games and chat apps. At work, I see how easily adults get tricked, so kids are an even easier target.", '또 하나, 저를 더 무섭게 하는 건 안전이에요. 아이들은 누가 볼 수 있는지도 모르고 학교 이름이나 집 사진 같은 걸 너무 많이 올려요. 낯선 사람들이 게임이나 채팅 앱으로 연락할 수도 있어요. 회사에서 어른들도 얼마나 쉽게 속는지 보니까, 아이들은 훨씬 더 쉬운 표적이죠.'],
+      ['Conclusion', "I don't think banning the internet works. Kids just find a way around it. Instead, parents need to talk with kids and teach them the risks, and apps need stronger age limits. At home, we have one rule: before you post anything, show it to Dad.", '인터넷을 금지하는 건 효과가 없다고 생각해요. 아이들은 어떻게든 빠져나갈 방법을 찾거든요. 대신 부모가 아이들과 대화하면서 위험을 가르쳐야 하고, 앱들도 연령 제한을 더 강하게 해야 해요. 우리 집엔 규칙이 하나 있어요. 뭘 올리기 전에 아빠한테 보여주기.']
+    ],
+    v: [['be designed to', '~하도록 설계되다'], ['scroll', '스크롤하다'], ['without noticing', '알아차리지 못한 채'], ['focus on', '~에 집중하다'], ['realize', '깨닫다'], ['contact', '연락하다'], ['get tricked', '속다'], ['target', '표적'], ['ban', '금지하다'], ['find a way around', '빠져나갈 방법을 찾다'], ['age limit', '연령 제한']]
   }]
 },
 {
@@ -2490,6 +2633,17 @@ window.TOPICS = [
       ['Conclusion', "Minji says it was the best part of her wedding, and the video has been watched in her family group chat probably a hundred times. I'm still embarrassed, but I'm also kind of proud.", '민지는 그게 결혼식에서 제일 좋은 부분이었다고 하고, 그 영상은 민지네 가족 단톡방에서 아마 백 번은 재생됐을 거예요. 아직도 창피하지만 한편으론 좀 뿌듯해요.']
     ],
     v: [['freeze', '얼어붙다'], ['say no', '거절하다'], ['mouth the words', '소리 없이 입으로 따라 하다'], ['verse', '(노래의) 절'], ['my mind went blank', '머릿속이 하얘졌다'], ['keep -ing', '계속 ~하다'], ['join in', '함께하다, 참여하다'], ['groom', '신랑'], ['group chat', '단체 대화방'], ['embarrassed', '창피한']]
+  }, {
+    t: '루틴', q: 'How do you usually spend time with your friends these days? How often do you meet, and what do you do together?',
+    qk: '요즘 친구들과 보통 어떻게 시간을 보내나요? 얼마나 자주 만나고 함께 무엇을 하나요?',
+    tip: '루틴 유형. 40대 현실: 자주 못 만남 → 온라인(금요일 밤 게임, 단톡방) → 오프라인(한 달에 한 번 캠핑, 가족 동반 모임) → 결론. 게임·캠핑 답변의 대학 친구들과 이어져요.',
+    p: [
+      ['MP', "Now that I'm in my forties with two kids, I don't see my friends nearly as much as I used to, so we've found some creative ways to stay close.", '40대에 아이가 둘이다 보니 예전만큼 친구들을 자주 못 봐서, 가까이 지내는 나름의 방법을 찾았어요.'],
+      ['Body', "Most of our friendship happens online now. My college friends and I have a group chat that never stops. It's mostly jokes and complaints about work, but it keeps us connected every day. And every Friday night, after the kids are asleep, we play an online game together for an hour or two, just like we did in college.", '이제 우정은 대부분 온라인에서 이어져요. 대학 친구들과 쉴 새 없이 울리는 단톡방이 있어요. 대부분 농담이랑 회사 불평이지만 덕분에 매일 연결돼 있어요. 그리고 매주 금요일 밤엔 아이들이 잠든 뒤에 대학 때처럼 한두 시간 같이 온라인 게임을 해요.'],
+      ['Body', "In person, we try to meet about once a month. In warm weather, two of them and I go camping. A few times a year, we also have a family gathering, where everyone brings their spouse and kids. The kids play together, and we finally get to talk face to face. It's loud and chaotic, but it's the best.", '직접은 한 달에 한 번쯤 만나려고 해요. 날씨가 따뜻하면 그중 두 명이랑 캠핑을 가요. 1년에 몇 번은 다들 배우자와 아이들을 데리고 오는 가족 모임도 해요. 아이들은 같이 놀고, 우리는 드디어 얼굴 보고 이야기해요. 시끄럽고 정신없지만 최고예요.'],
+      ['Conclusion', "We don't hang out every day like we did at twenty, but honestly, these friendships feel stronger than ever.", '스무 살 때처럼 매일 어울리진 않지만, 솔직히 이 우정은 그 어느 때보다 단단하게 느껴져요.']
+    ],
+    v: [['nearly as much as', '거의 ~만큼 (부정문: ~에 훨씬 못 미치게)'], ['stay close', '가깝게 지내다'], ['group chat', '단체 채팅방'], ['complaint', '불평'], ['keep A connected', 'A가 계속 연결되게 하다'], ['in person', '직접'], ['gathering', '모임'], ['spouse', '배우자'], ['face to face', '얼굴을 마주하고'], ['chaotic', '정신없는, 혼란스러운'], ['hang out', '어울리다, 놀다']]
   }]
 },
 {
@@ -2528,6 +2682,17 @@ window.TOPICS = [
       ['Conclusion', "After that night, I set up video calls on her phone so she can see her son every week. And now I'm the one who brings her snacks.", '그날 밤 이후로 할머니 폰에 영상통화를 설정해 드려서 매주 아드님을 보실 수 있어요. 그리고 이젠 제가 간식을 챙겨 드려요.']
     ],
     v: [['lock oneself out', '문이 잠겨 못 들어가다'], ['rescue', '구하다'], ['company dinner', '회식'], ['the battery died', '배터리가 나갔다'], ['locksmith', '열쇠 수리공'], ['shiver', '덜덜 떨다'], ['before I knew it', '어느새'], ['barley tea', '보리차'], ['I could tell', '~라는 게 느껴졌다'], ['set up', '설정하다']]
+  }, {
+    t: '이슈', q: 'What kinds of problems do neighbors in your country often have with each other? How do people deal with them?',
+    qk: '당신 나라에서 이웃끼리 흔히 겪는 문제는 무엇인가요? 사람들은 어떻게 대처하나요?',
+    tip: '이슈 유형. 대표 문제(층간소음) → 왜 심각한지(아파트 구조, 뉴스 속 갈등) → 우리 집 사례(아들들 뛰는 소리, 매트·과일 선물·쪽지) → 해결책(소통과 배려). 한국적인 이슈라 설명 한 줄을 꼭 붙여요.',
+    p: [
+      ['MP', "The biggest problem between neighbors in Korea is noise between floors. There's even a special word for it, and as a dad of two boys living on the twelfth floor, I know it very well.", '한국에서 이웃 간 가장 큰 문제는 층간소음이에요. 그걸 뜻하는 단어가 따로 있을 정도인데, 12층에 사는 아들 둘 아빠로서 아주 잘 알아요.'],
+      ['Body', "Most people live in apartment buildings, and the floors aren't very thick. So footsteps, furniture being moved, or a dropped toy can sound like thunder to the people downstairs. It sounds like a small thing, but it can cause serious fights. Sometimes it's even on the news, when neighbors end up in court.", '대부분 아파트에 사는데 바닥이 그렇게 두껍지 않아요. 그래서 발소리, 가구 끄는 소리, 떨어진 장난감 소리가 아랫집엔 천둥처럼 들릴 수 있어요. 사소해 보여도 심각한 싸움으로 번질 수 있어요. 가끔은 이웃끼리 소송까지 가서 뉴스에 나오기도 해요.'],
+      ['Body', "When we moved in, the boys were six and eight, and they never walked. They ran everywhere. So we covered the floors with thick mats and made a rule: no jumping after eight p.m. We also visited the family downstairs with a box of fruit and a note from the boys saying sorry in advance. They were really kind about it, and now they even wave at the boys in the elevator.", '이사 왔을 때 아이들이 여섯 살, 여덟 살이었는데, 걸어 다니는 법이 없었어요. 어디든 뛰어다녔죠. 그래서 바닥에 두꺼운 매트를 깔고 저녁 8시 이후엔 뛰지 않기 규칙을 만들었어요. 아랫집에도 과일 한 상자랑 아이들이 미리 사과하는 쪽지를 들고 찾아갔어요. 아랫집이 정말 너그럽게 이해해 주셨고, 이제는 엘리베이터에서 아이들한테 손도 흔들어 주세요.'],
+      ['Conclusion', "I think builders should make thicker floors, and the government has started requiring it. But until then, the best solution is simple: talk to your neighbors before there's a problem.", '건설사가 바닥을 더 두껍게 지어야 하고, 정부도 그걸 의무화하기 시작했어요. 하지만 그때까지는 해결책이 간단해요. 문제가 생기기 전에 이웃과 대화하는 거예요.']
+    ],
+    v: [['noise between floors', '층간소음'], ['footstep', '발소리'], ['downstairs', '아래층(에)'], ['cause', '일으키다'], ['end up in court', '결국 소송까지 가다'], ['cover A with B', 'A를 B로 덮다'], ['in advance', '미리'], ['be kind about', '~을 너그럽게 이해하다'], ['wave at', '~에게 손을 흔들다'], ['require', '의무화하다, 요구하다'], ['until then', '그때까지는']]
   }]
 },
 {
@@ -2566,6 +2731,17 @@ window.TOPICS = [
       ['Conclusion', "So technology made appointments more flexible, but I think we lost a little bit of the patience and commitment my parents had.", '그래서 기술 덕분에 약속은 더 유연해졌지만, 부모님 세대가 가졌던 인내심이랑 책임감은 조금 잃은 것 같아요.']
     ],
     v: [['ironically', '아이러니하게도'], ['be serious about', '~을 진지하게 여기다'], ['agree on', '~에 합의하다, 정하다'], ['break down', '고장 나다'], ['make plans', '약속을 잡다'], ['run late', '늦어지다'], ['share one\'s location', '위치를 공유하다'], ['at the last minute', '막판에'], ['flexible', '유연한'], ['commitment', '책임감, 헌신']]
+  }, {
+    t: '묘사', q: 'Tell me about an important appointment you have coming up. What is it, and how are you preparing for it?',
+    qk: '곧 있을 중요한 약속에 대해 말해주세요. 무엇이고, 어떻게 준비하고 있나요?',
+    tip: '묘사 유형(현재·미래 시제). 약속 소개(다음 주 큰아들 학부모 상담) → 왜 중요한지(처음으로 아빠가 감) → 준비(질문 목록, 휴가 신청) → 기대와 걱정. 다가오는 약속 질문은 미래 시제를 섞어요.',
+    p: [
+      ['MP', "The most important appointment I have coming up is a parent-teacher meeting at my older son's school next Thursday.", '곧 있을 가장 중요한 약속은 다음 주 목요일 큰아들 학교의 학부모 상담이에요.'],
+      ['Body', "Usually, my wife goes to these meetings, but this time she has a business trip, so I'm going alone for the first time. Honestly, I'm a little more nervous than I'd like to admit. I present to company executives all the time, but sitting in a tiny chair in a fifth-grade classroom feels different.", '보통은 아내가 상담에 가는데, 이번엔 아내가 출장이라 처음으로 혼자 가요. 솔직히 인정하고 싶은 것보다 조금 더 긴장돼요. 회사 임원들 앞에서는 늘 발표하는데, 5학년 교실의 조그만 의자에 앉는 건 느낌이 달라요.'],
+      ['Body', "So I'm preparing like it's a work meeting. I've taken half a day off, and I've made a list of questions with my wife. How is he doing with his friends? Is he speaking up in class? Is there anything we should work on at home? I've also asked my son if there's anything he wants me to know, and he just said, Please don't embarrass me.", '그래서 회사 회의처럼 준비하고 있어요. 반차를 냈고, 아내랑 질문 목록도 만들었어요. 친구들이랑은 잘 지내는지, 수업 시간에 발표는 잘 하는지, 집에서 신경 써야 할 게 있는지요. 아들한테도 아빠가 알아야 할 게 있냐고 물었더니, 제발 창피하게만 하지 말라고 하더라고요.'],
+      ['Conclusion', "I'm hoping to hear good things, but either way, I'm glad I get to see what his school life is really like. And I promised I won't embarrass him. Probably.", '좋은 얘기를 듣길 바라지만, 어떻든 아이의 학교생활이 실제로 어떤지 볼 수 있어서 좋아요. 그리고 창피하게 안 하겠다고 약속했어요. 아마도요.']
+    ],
+    v: [['coming up', '다가오는'], ['parent-teacher meeting', '학부모 상담'], ['admit', '인정하다'], ['executive', '임원'], ['take ~ off', '(휴가를) 내다'], ['speak up', '의견을 말하다, 발표하다'], ['work on', '~을 노력하다, 개선하다'], ['embarrass', '창피하게 하다'], ['either way', '어떻든, 어느 쪽이든'], ['get to', '~할 기회를 얻다']]
   }]
 },
 {
@@ -2604,6 +2780,17 @@ window.TOPICS = [
       ['Conclusion', "I gave it to a donation box the next week. Since then, I always try clothes on in a real store before buying, and I don't trust influencers who are six feet tall.", '그다음 주에 기부함에 넣었어요. 그 후로는 사기 전에 꼭 실제 매장에서 입어보고, 키 185cm 인플루언서는 믿지 않아요.']
     ],
     v: [['oversized', '오버사이즈의'], ['on sale', '세일 중인'], ['without even thinking', '생각도 안 하고'], ["it's supposed to be", '원래 ~하게 되어 있다'], ['confident', '자신 있는'], ['crossing guard', '교통정리 요원'], ['burst out laughing', '빵 터지다'], ['point at', '~을 가리키다'], ['that was it', '그걸로 끝이었다'], ['try on', '입어 보다']]
+  }, {
+    t: '루틴', q: 'What do you usually wear on weekdays and on weekends? How do you usually shop for clothes?',
+    qk: '평일과 주말에 보통 어떤 옷을 입나요? 옷은 보통 어떻게 사나요?',
+    tip: '루틴 유형. 평일(비즈니스 캐주얼, 셔츠 다섯 벌 로테이션) → 주말(편한 옷, 아이들과 맞춘 운동복) → 쇼핑(온라인 정기 세일, 아내가 최종 결정). 노란 코트 실패담 이후 생긴 규칙으로 마무리해요.',
+    p: [
+      ['MP', "My style is pretty simple, and I'd say I have two uniforms: one for weekdays and one for weekends.", '제 스타일은 꽤 단순해서, 유니폼이 두 벌 있다고 할 수 있어요. 평일용이랑 주말용이요.'],
+      ['Body', "On weekdays, I wear business casual. My company doesn't require a suit, so I wear a plain shirt, dark pants, and comfortable shoes. I have five shirts in basically the same colors, white, light blue, and gray, and I just rotate them. That way, I never have to think about what to wear at seven in the morning.", '평일엔 비즈니스 캐주얼을 입어요. 회사에서 정장을 요구하지 않아서 무지 셔츠에 어두운 바지, 편한 신발을 신어요. 흰색, 하늘색, 회색으로 거의 같은 색 셔츠가 다섯 벌 있는데 그냥 돌려 입어요. 그러면 아침 7시에 뭘 입을지 고민할 필요가 없어요.'],
+      ['Body', "On weekends, it's all about comfort. I wear a hoodie, jeans or track pants, and sneakers, because I'm usually chasing my boys around a park. My wife once bought matching tracksuits for the three of us, and the boys love wearing them when we go out together.", '주말엔 무조건 편한 게 최고예요. 보통 공원에서 아이들을 쫓아다니니까 후드티에 청바지나 트레이닝 바지, 운동화를 신어요. 아내가 한번은 우리 셋이 맞춰 입을 트레이닝복을 사 왔는데, 아이들은 같이 나갈 때 그걸 입는 걸 정말 좋아해요.'],
+      ['Conclusion', "I buy almost all my clothes online during big seasonal sales. But after my yellow coat disaster, I have one rule: before I click buy, I send the link to my wife. If she doesn't reply, the answer is no.", '옷은 거의 다 큰 시즌 세일 때 온라인으로 사요. 그런데 노란 코트 사건 이후 규칙이 하나 생겼어요. 구매 버튼을 누르기 전에 아내한테 링크를 보내는 거예요. 답이 없으면 안 된다는 뜻이에요.']
+    ],
+    v: [['uniform', '유니폼, 늘 입는 옷'], ['business casual', '비즈니스 캐주얼'], ['plain', '무늬 없는, 수수한'], ['rotate', '돌려 쓰다, 교대로 하다'], ['that way', '그렇게 하면'], ['be all about', '~이 전부다, 가장 중요하다'], ['hoodie', '후드티'], ['track pants', '트레이닝 바지'], ['chase ~ around', '~을 쫓아다니다'], ['matching', '맞춰 입은, 짝을 이루는'], ['seasonal sale', '시즌 세일']]
   }]
 },
 {
@@ -2642,6 +2829,17 @@ window.TOPICS = [
       ['Conclusion', "So I definitely look better now than I did in those barbershop days, but my wallet misses that old man a lot.", '그래서 확실히 이발소 시절보다 지금이 더 보기 좋지만, 제 지갑은 그 할아버지를 많이 그리워해요.']
     ],
     v: [['chore', '귀찮은 일'], ['perm', '펌, 파마'], ['styling product', '스타일링 제품'], ['barbershop', '이발소'], ['barber', '이발사'], ['add volume', '볼륨을 넣다'], ['portfolio', '포트폴리오, 작업 사진'], ['pay in advance', '선결제하다'], ['groceries', '장보기, 식료품'], ['miss', '그리워하다']]
+  }, {
+    t: '루틴', q: 'What do you usually do when you get a haircut? Tell me about the process, from making an appointment to leaving the salon.',
+    qk: '머리를 자를 때 보통 무엇을 하나요? 예약부터 미용실을 나올 때까지 과정을 말해주세요.',
+    tip: '루틴 유형. 예약(앱, 한 달에 한 번) → 도착(커피, 사진 보여주기는 이제 필요 없음) → 커트·샴푸·스타일링 → 아들들과 같이 가는 날. 부산 미용실 실패담 이후 단골만 간다는 점과 이어져요.',
+    p: [
+      ['MP', "I get my hair cut about once a month at the same salon near my apartment, and the whole thing is so routine now that I barely have to say a word.", '한 달에 한 번쯤 집 근처 같은 미용실에서 머리를 자르는데, 이제는 너무 익숙해서 거의 말 한마디 할 필요가 없어요.'],
+      ['Body', "I book a time on an app, usually on a Saturday morning. When I walk in, the receptionist offers me coffee, and I sit in the waiting area for a few minutes. My stylist has been cutting my hair for four years, so she just asks, The usual? I say yes, and that's basically our whole conversation about my hair.", '보통 토요일 오전으로 앱에서 시간을 예약해요. 들어가면 직원분이 커피를 권하고, 대기석에서 몇 분 기다려요. 담당 디자이너가 4년째 제 머리를 잘라서 그냥 늘 하던 대로요? 하고 물어요. 제가 네 하면 머리에 대한 대화는 그걸로 거의 끝이에요.'],
+      ['Body', "The cut takes about twenty minutes. Then someone washes my hair, which is honestly the most relaxing part of my month. After that, she styles it with a little wax and shows me the back with a mirror. Every other month, I bring my two boys too, and the salon gets a lot louder.", '커트는 20분쯤 걸려요. 그다음에 머리를 감겨주는데, 솔직히 한 달 중 제일 편안한 시간이에요. 그 뒤에 왁스로 살짝 스타일링해 주고 거울로 뒷머리를 보여줘요. 두 달에 한 번은 아들 둘도 데려가서 미용실이 훨씬 시끄러워져요.'],
+      ['Conclusion', "After my disaster in Busan, I learned my lesson. I'll travel across the city if I have to, but I'm never letting a stranger cut my hair again.", '부산에서 망한 뒤로 교훈을 얻었어요. 필요하면 도시를 가로질러서라도 가지, 모르는 사람한테 다시는 머리를 안 맡길 거예요.']
+    ],
+    v: [["get one's hair cut", '머리를 자르다'], ['barely', '거의 ~않다'], ['book', '예약하다'], ['receptionist', '접수 직원'], ['waiting area', '대기 공간'], ['the usual', '늘 하던 것'], ['style', '스타일링하다'], ['every other month', '두 달에 한 번'], ["learn one's lesson", '교훈을 얻다'], ['across the city', '도시를 가로질러']]
   }]
 },
 {
@@ -2680,6 +2878,17 @@ window.TOPICS = [
       ['Conclusion', "The presentation went great, and I actually still wear those shirts. But now I sort my laundry by color like my life depends on it.", '발표는 잘됐고, 사실 그 셔츠들은 아직도 입어요. 그래도 지금은 목숨이 걸린 것처럼 빨래를 색깔별로 나눠요.']
     ],
     v: [['disaster', '참사, 재앙'], ['in a hurry', '서둘러'], ['get mixed in with', '~에 섞여 들어가다'], ['whites', '흰 옷(빨래)'], ['bleach', '표백제'], ['have no choice but to', '~할 수밖에 없다'], ['be teased', '놀림받다'], ['thumbs-up', '엄지 척'], ['sort ~ by color', '~을 색깔별로 분류하다'], ['like one\'s life depends on it', '목숨이 걸린 것처럼']]
+  }, {
+    t: '묘사', q: 'Tell me about the home appliances that help you with household chores. Which one do you use the most, and why?',
+    qk: '집안일을 도와주는 가전제품에 대해 말해주세요. 무엇을 가장 많이 쓰고, 왜 그런가요?',
+    tip: '묘사 유형. 가전 소개(세탁기·건조기·식기세척기·로봇청소기) → 최애 하나 집중 묘사(로봇청소기: 생김새·작동·별명) → 에피소드(레고 조각, 아이들의 반응) → 결론.',
+    p: [
+      ['MP', "With two boys in the house, we rely on a lot of machines, but my favorite is definitely our robot vacuum cleaner.", '집에 아들이 둘이라 기계에 많이 의존하는데, 제일 좋아하는 건 단연 로봇청소기예요.'],
+      ['Body', "We have the usual ones: a washing machine, a dryer, and a dishwasher. The dryer was the best purchase we made after the boys were born, because there's laundry every single day. But the robot vacuum is the one that changed our lives.", '세탁기, 건조기, 식기세척기 같은 흔한 것들이 있어요. 건조기는 아이들이 태어나고 나서 한 최고의 구매였어요. 빨래가 하루도 빠짐없이 나오거든요. 그래도 우리 삶을 바꾼 건 로봇청소기예요.'],
+      ['Body', "It's a round, flat machine, about the size of a large pizza, and it's dark gray. Every morning at ten, when everyone's out, it starts on its own, vacuums and mops the whole apartment, and goes back to its station to charge. I can even check the map of where it cleaned on my phone. The boys named it Dubu, which means tofu, and they talk to it like a pet.", '크기는 큰 피자만 하고 둥글납작하고 진회색이에요. 매일 아침 10시, 다들 나가고 나면 혼자 작동해서 집 전체를 청소하고 물걸레질까지 한 다음 충전대로 돌아가요. 어디를 청소했는지 휴대폰으로 지도까지 볼 수 있어요. 아이들이 두부라는 이름을 붙여줬는데, 반려동물한테 하듯 말을 걸어요.'],
+      ['Conclusion', "The only problem is Lego. Dubu has swallowed a few pieces, so now the boys have to pick up their toys before school, or Dubu eats them. Honestly, it's the best cleaning rule we've ever had.", '유일한 문제는 레고예요. 두부가 조각을 몇 개 삼킨 적이 있어서, 이제 아이들은 학교 가기 전에 장난감을 치워야 해요. 안 그러면 두부가 먹어버리니까요. 솔직히 우리 집 최고의 청소 규칙이에요.']
+    ],
+    v: [['rely on', '~에 의존하다'], ['robot vacuum cleaner', '로봇청소기'], ['dryer', '건조기'], ['dishwasher', '식기세척기'], ['purchase', '구매(품)'], ['on its own', '스스로, 혼자'], ['vacuum', '진공청소기로 청소하다'], ['mop', '걸레질하다'], ['name', '이름을 붙이다'], ['swallow', '삼키다'], ['pick up', '치우다, 줍다']]
   }]
 },
 {
@@ -2718,6 +2927,17 @@ window.TOPICS = [
       ['Conclusion', "I like the new style much better. I don't study for exams anymore, so for me, the library has become a free café with unlimited books.", '저는 새로운 방식이 훨씬 좋아요. 이제 시험공부는 안 하니까, 저한테 도서관은 책이 무제한인 무료 카페가 됐어요.']
     ],
     v: [['hang out', '시간을 보내다, 놀다'], ['line up', '줄을 서다'], ['hear a pen drop', '펜 떨어지는 소리까지 들리다'], ['librarian', '사서'], ['card catalog', '도서 목록 카드'], ['hassle', '번거로운 일'], ['comfy', '편안한, 푹신한'], ['check out a book', '책을 대출하다'], ['reserved', '예약된'], ['tourist spot', '관광 명소']]
+  }, {
+    t: '루틴', q: 'What do you usually do when you go to the library? How often do you go, and who do you go with?',
+    qk: '도서관에 가면 보통 무엇을 하나요? 얼마나 자주, 누구와 가나요?',
+    tip: '루틴 유형. 언제(격주 토요일 오후, 아들들과) → 1층 어린이실(아이들 책 고르기, 1인 5권) → 나는 2층 열람실(신문·잡지·논픽션) → 반납과 다음 목록. 도서관 묘사 답변(4층 건물, 1층 어린이실)과 맞춰요.',
+    p: [
+      ['MP', "I go to the public library near my apartment every other Saturday, and it's become a little ritual with my two boys.", '저는 격주 토요일마다 집 근처 공공도서관에 가는데, 두 아들과의 작은 의식이 됐어요.'],
+      ['Body', "We usually go after lunch. First, we return the books from two weeks ago at the machine by the entrance. Then the boys head straight to the children's area on the first floor. Each of us can borrow five books, so they spend a long time choosing. My younger son always goes for comic books about science, and my older son is into mystery novels these days.", '보통 점심 먹고 가요. 먼저 입구 옆 기계에 2주 전에 빌린 책을 반납해요. 그러면 아이들은 1층 어린이실로 곧장 가요. 한 사람당 다섯 권까지 빌릴 수 있어서 고르는 데 한참 걸려요. 작은아들은 늘 과학 만화책을 고르고, 큰아들은 요즘 추리소설에 빠져 있어요.'],
+      ['Body', "While they're choosing, I go up to the reading room on the second floor. I read magazines I'd never pay for, like ones about architecture or cooking, and I look for my next nonfiction book. It's the only hour of my week when nobody needs anything from me.", '아이들이 고르는 동안 저는 2층 열람실로 올라가요. 건축이나 요리 잡지처럼 돈 주고는 안 살 잡지를 읽고, 다음에 읽을 논픽션 책을 찾아요. 일주일 중 아무도 저한테 뭘 바라지 않는 유일한 한 시간이에요.'],
+      ['Conclusion', "After that, we check out our fifteen books with our cards and walk home with heavy bags. On the way, we stop for ice cream. The boys say that's the real reason they come.", '그다음에 카드로 열다섯 권을 대출해서 무거운 가방을 들고 걸어서 집에 와요. 오는 길에 아이스크림을 먹으러 들러요. 아이들은 그게 진짜 오는 이유래요.']
+    ],
+    v: [['every other Saturday', '격주 토요일'], ['ritual', '의식, 늘 하는 일'], ['return', '반납하다'], ['head straight to', '~로 곧장 가다'], ['borrow', '빌리다'], ['go for', '~을 고르다'], ['be into', '~에 빠져 있다'], ['reading room', '열람실'], ['architecture', '건축'], ['check out', '(책을) 대출하다']]
   }]
 },
 {
@@ -2756,6 +2976,17 @@ window.TOPICS = [
       ['Conclusion', "Surprisingly, our fishing hook became a running joke all over the company, and now people report suspicious emails to us way more than before. My boss still says it was the best security training we've ever done, and it was free.", '놀랍게도 그 낚싯바늘이 회사 전체의 유행어가 돼서, 이제는 사람들이 수상한 메일을 예전보다 훨씬 많이 신고해요. 상사는 아직도 그게 우리가 한 최고의 보안 교육이었고 공짜였다고 말해요.']
     ],
     v: [['trick', '속이다'], ['year-end bonus', '연말 성과급'], ['go silent', '조용해지다'], ['at once', '한꺼번에'], ['reset a password', '비밀번호를 초기화하다'], ['one by one', '하나하나'], ['company-wide', '전사적인'], ['take the bait', '미끼를 물다'], ['running joke', '두고두고 하는 농담'], ['suspicious', '수상한']]
+  }, {
+    t: '이슈', q: 'What are some challenges that the industry you work in is facing? Why are these challenges important?',
+    qk: '당신이 일하는 업계가 직면한 과제는 무엇인가요? 왜 중요한가요?',
+    tip: '이슈 유형. 업계 소개(의료기기 보안) → 과제 1(오래된 기기, 업데이트 어려움) → 과제 2(보안 인력 부족) → 왜 중요한지(환자 안전과 직결) → 해결 노력. 산업 비교 답변(인터넷 연결 이전·이후)과 이어져요.',
+    p: [
+      ['MP', "I work in cybersecurity for a medical device company, and I'd say our industry is facing two big challenges right now.", '저는 의료기기 회사에서 사이버보안을 맡고 있는데, 우리 업계는 지금 두 가지 큰 과제에 직면해 있다고 생각해요.'],
+      ['Body', "The first is old equipment. Hospitals use machines for ten years or more, but software gets old much faster than that. Many machines run on systems that aren't supported anymore, and you can't just update them like a phone. A hospital can't shut down an ultrasound machine in the middle of the day.", '첫째는 오래된 장비예요. 병원은 기계를 10년 넘게 쓰는데, 소프트웨어는 그보다 훨씬 빨리 낡아요. 많은 기기가 더는 지원되지 않는 시스템으로 돌아가는데, 휴대폰처럼 그냥 업데이트할 수가 없어요. 병원이 한낮에 초음파 기기를 끌 수는 없으니까요.'],
+      ['Body', "The second is people. There just aren't enough security experts, especially ones who understand both hospitals and technology. My team has had an open position for almost a year. Meanwhile, hackers are getting more organized every year.", '둘째는 사람이에요. 보안 전문가가 그냥 부족해요. 특히 병원과 기술을 둘 다 아는 사람은 더요. 우리 팀도 거의 1년째 자리가 비어 있어요. 그 사이 해커들은 해마다 더 조직적으로 변하고 있고요.'],
+      ['Conclusion', "This matters because in our field, a security problem isn't just about data. It's about patient safety. So we're designing security into new machines from the start, and I spend more time training younger engineers. It's a slow fix, but it's the right one.", '이게 중요한 건 우리 분야에선 보안 문제가 단순히 데이터 문제가 아니기 때문이에요. 환자 안전 문제예요. 그래서 새 기기는 처음부터 보안을 넣어서 설계하고, 저는 젊은 엔지니어들을 가르치는 데 시간을 더 쓰고 있어요. 느린 해결책이지만 옳은 방법이에요.']
+    ],
+    v: [['face', '직면하다'], ['challenge', '과제, 어려움'], ['equipment', '장비'], ['run on', '~으로 작동하다'], ['support', '지원하다'], ['shut down', '끄다, 중단하다'], ['open position', '공석'], ['organized', '조직적인'], ['patient safety', '환자 안전'], ['from the start', '처음부터'], ['fix', '해결책']]
   }]
 },
 {
@@ -2794,6 +3025,17 @@ window.TOPICS = [
       ['Conclusion', "It sounds tough, and it was. But I spent so much time with my classmates that they felt like family, and some of them are still my closest friends.", '힘들게 들리죠, 실제로 힘들었어요. 그래도 반 친구들이랑 워낙 오래 함께 있어서 가족 같았고, 그중 몇 명은 지금도 제일 친한 친구예요.']
     ],
     v: [['looking back', '돌이켜 보면'], ['repeat itself', '반복되다'], ['exhausting', '진이 빠지는'], ['half asleep', '반쯤 잠든'], ['period', '교시'], ['put one\'s head down', '엎드리다'], ['the second ~', '~하자마자'], ['be supposed to', '~하기로 되어 있다'], ['pass notes', '쪽지를 주고받다'], ['the moment I hit the bed', '침대에 눕자마자']]
+  }, {
+    t: '비교', q: 'How is education in your country today different from when you were a student? Compare the past and the present.',
+    qk: '오늘날 당신 나라의 교육은 학생 시절과 비교해 어떻게 다른가요? 과거와 현재를 비교해 주세요.',
+    tip: '비교 유형. Past(한 반 50명, 칠판·분필, 체벌, 야자) → Present(20명대, 태블릿·전자칠판, 토론·프로젝트, 학원은 여전) → 의견. 아들들 학교를 근거로 쓰면 구체적이에요.',
+    p: [
+      ['MP', "When I compare my school days with my sons' school life, it feels like two different worlds, although one thing hasn't changed at all.", '제 학창 시절과 아들들의 학교생활을 비교하면 다른 세상 같아요. 한 가지는 전혀 변하지 않았지만요.'],
+      ['Body', "When I was in school, there were about fifty students in one class. The teacher wrote on a blackboard with chalk, and we just copied everything into our notebooks. Teachers were really strict, and some even hit students with a stick. In high school, we stayed at school studying until ten at night.", '제가 학교 다닐 땐 한 반에 50명쯤 있었어요. 선생님은 칠판에 분필로 쓰고, 우리는 그걸 공책에 그대로 받아 적었어요. 선생님들은 정말 엄했고, 몽둥이로 때리는 분들도 있었어요. 고등학교 땐 밤 10시까지 학교에 남아 공부했어요.'],
+      ['Body', "My sons' classes have about twenty-five kids. They use tablets and a big digital board, and a lot of the learning is through group projects and discussions. My older son recently made a presentation about recycling with three classmates, and they even made a short video. Teachers are much friendlier, and hitting students is completely banned, of course.", '아들들 반은 25명 정도예요. 태블릿이랑 큰 전자칠판을 쓰고, 많은 수업이 모둠 프로젝트와 토론으로 이뤄져요. 큰아들은 최근에 친구 셋이랑 재활용에 대한 발표를 했는데, 짧은 영상까지 만들었어요. 선생님들은 훨씬 친근하고, 체벌은 당연히 완전히 금지됐어요.'],
+      ['Conclusion', "What hasn't changed is the pressure. Kids still go to hagwons, private academies, after school, sometimes until late at night. My boys only go to two, but even that feels like a lot. I hope that part changes by the time they're in high school.", '변하지 않은 건 압박감이에요. 아이들은 여전히 방과 후에 학원에 가고, 가끔은 밤늦게까지 있어요. 우리 아이들은 두 군데만 다니는데도 많다고 느껴져요. 아이들이 고등학생이 될 때쯤엔 그 부분이 바뀌었으면 좋겠어요.']
+    ],
+    v: [['school days', '학창 시절'], ['blackboard', '칠판'], ['chalk', '분필'], ['copy', '베끼다, 옮겨 적다'], ['strict', '엄격한'], ['group project', '모둠 프로젝트'], ['discussion', '토론'], ['make a presentation', '발표하다'], ['be banned', '금지되다'], ['pressure', '압박'], ['private academy', '학원'], ['by the time', '~할 때쯤']]
   }]
 },
 {
@@ -2832,6 +3074,17 @@ window.TOPICS = [
       ['Conclusion', "It's a simple routine, but it helps me separate work from my personal life, and that keeps me sane.", '단순한 루틴이지만 일과 개인 생활을 분리하는 데 도움이 되고, 그게 제 정신 건강을 지켜줘요.']
     ],
     v: [['get good at', '~을 잘하게 되다'], ['change into', '~으로 갈아입다'], ['chicken breast', '닭가슴살'], ['reward', '보상'], ['go for a walk', '산책하러 가다'], ['out loud', '소리 내어'], ['get sleepy', '졸리다'], ['grab a beer', '맥주 한잔하다'], ['separate A from B', 'A와 B를 분리하다'], ['keep someone sane', '정신 건강을 지켜주다']]
+  }, {
+    t: '묘사', q: 'What do you like to do most in your free time? Describe the activity and tell me why you enjoy it.',
+    qk: '자유시간에 가장 좋아하는 활동은 무엇인가요? 그 활동을 묘사하고 왜 즐기는지 말해주세요.',
+    tip: '묘사 유형. 활동 소개(토요일 아침 아들들 축구 경기 보기·코치 보조) → 장면 묘사(학교 운동장, 부모 응원석) → 내 역할과 에피소드 → 좋아하는 이유. 자유시간 루틴(평일 저녁)과 겹치지 않게 주말로 잡았어요.',
+    p: [
+      ['MP', "My favorite thing to do in my free time these days isn't really for me. It's watching my sons play soccer on Saturday mornings.", '요즘 자유시간에 제일 좋아하는 건 사실 저를 위한 게 아니에요. 토요일 아침에 아들들 축구 경기를 보는 거예요.'],
+      ['Body', "They both play on a kids' soccer team in our neighborhood. The games are at an elementary school field, a dusty dirt field with old goals and a little stand on one side. Around nine, parents show up with coffee and folding chairs, and it gets surprisingly loud. Some dads take it way too seriously and yell at the referee, who is basically a college student.", '둘 다 동네 유소년 축구팀에서 뛰어요. 경기는 초등학교 운동장에서 하는데, 낡은 골대에 한쪽엔 작은 관중석이 있는 흙먼지 날리는 운동장이에요. 9시쯤 되면 부모들이 커피랑 접이식 의자를 들고 나타나는데 생각보다 엄청 시끄러워져요. 어떤 아빠들은 너무 진지해서 사실상 대학생인 심판한테 소리를 질러요.'],
+      ['Body', "A few months ago, the coach asked if I could help, so now I set up the cones and hand out water. My younger son is a goalkeeper, and he's fearless. My older son plays defense and never stops talking to his teammates. Watching them, I see sides of them that I never see at home.", '몇 달 전에 코치님이 도와줄 수 있냐고 물어서, 이제는 콘을 놓고 물을 나눠줘요. 작은아들은 골키퍼인데 겁이 없어요. 큰아들은 수비를 보는데 팀원들한테 쉬지 않고 말을 걸어요. 아이들을 보면 집에선 못 보는 모습들이 보여요.'],
+      ['Conclusion', "It's only two hours a week, but it's the part of the weekend I look forward to the most. They're growing up fast, and I don't want to miss it.", '일주일에 두 시간뿐이지만 주말 중 제일 기다려지는 시간이에요. 아이들이 빨리 크니까 그걸 놓치고 싶지 않아요.']
+    ],
+    v: [['dusty', '먼지투성이의'], ['stand', '관중석, 스탠드'], ['folding chair', '접이식 의자'], ['take ~ seriously', '~을 진지하게 여기다'], ['yell at', '~에게 소리 지르다'], ['referee', '심판'], ['hand out', '나눠주다'], ['fearless', '겁 없는'], ['play defense', '수비를 보다'], ['teammate', '팀원'], ['grow up', '자라다']]
   }]
 },
 {
@@ -2870,6 +3123,17 @@ window.TOPICS = [
       ['Conclusion', "But my dad walked around the car once, touched the bumper, and said, 'This paint is newer than the rest.' I had to confess everything. He laughed and said next time, just tell him, because the lying cost me more than the scratch.", '그런데 아빠가 차를 한 바퀴 돌더니 범퍼를 만져보고는 "여기 페인트가 다른 데보다 새거네"라고 하셨어요. 전부 털어놔야 했죠. 아빠는 웃으시면서 다음엔 그냥 말하라고, 거짓말이 긁힌 것보다 더 비쌌다고 하셨어요.']
     ],
     v: [['scratch', '긁다, 긁힌 자국'], ['spoiler', '스포(결말 미리 말하기)'], ['underground parking lot', '지하 주차장'], ['pillar', '기둥'], ['back into a spot', '후진 주차하다'], ['scraping sound', '긁히는 소리'], ['repair shop', '정비소'], ['a full tank of gas', '기름을 가득 채운 상태'], ['walk around', '~의 주변을 돌다'], ['confess', '털어놓다, 자백하다']]
+  }, {
+    t: '루틴', q: 'When you need to drive, what do you usually do? Tell me about your routine before, during, and after driving.',
+    qk: '운전해야 할 때 보통 무엇을 하나요? 운전 전, 운전 중, 운전 후의 루틴을 말해주세요.',
+    tip: '루틴 유형. 차가 없어서 아빠 차를 빌리는 설정 → 전(미리 전화, 사진으로 차 상태 기록) → 중(내비, 아이들 간식·음악 규칙) → 후(기름 가득, 세차). 긁힌 차를 숨기려다 들킨 과거경험 이후 생긴 습관이 포인트예요.',
+    p: [
+      ['MP', "I don't own a car, so whenever I need to drive, I borrow my dad's, and I have a very careful routine for it.", '저는 차가 없어서 운전해야 할 때마다 아빠 차를 빌리는데, 그걸 위한 아주 꼼꼼한 루틴이 있어요.'],
+      ['Body', "First, I call my dad at least a few days ahead, because he likes to plan. When I pick up the car, I walk around it and take pictures of every side. That's a habit I started after I scratched it last year. This way, there's proof of any marks that were already there.", '먼저 아빠가 계획 세우는 걸 좋아하셔서 최소 며칠 전엔 전화를 드려요. 차를 가지러 가면 한 바퀴 돌면서 사방을 사진으로 찍어요. 작년에 차를 긁은 뒤로 생긴 습관이에요. 이렇게 하면 원래 있던 흠집의 증거가 남거든요.'],
+      ['Body', "While I'm driving, I always use a navigation app, even for places I know, because Seoul traffic changes so fast. The boys sit in the back with snacks, and we have a music rule. Each person gets to choose one song, in turns. It stops most of the fighting.", '운전 중엔 아는 길이라도 항상 내비 앱을 써요. 서울은 교통 상황이 워낙 빨리 바뀌니까요. 아이들은 간식을 들고 뒤에 앉고, 우리는 음악 규칙이 있어요. 한 사람씩 돌아가며 한 곡씩 고르는 거예요. 그러면 싸움이 거의 사라져요.'],
+      ['Conclusion', "Before I return the car, I fill up the tank and take it through a car wash. My dad says the car comes back cleaner than when it left, so he never says no. I think it's the best deal in my life.", '차를 돌려드리기 전엔 기름을 가득 채우고 세차장에 들러요. 아빠는 차가 나갈 때보다 더 깨끗하게 돌아온다며 절대 거절을 안 하세요. 제 인생 최고의 거래인 것 같아요.']
+    ],
+    v: [['own', '소유하다'], ['ahead', '미리'], ['pick up', '가지러 가다, 찾아오다'], ['scratch', '긁다'], ['proof', '증거'], ['mark', '흠집, 자국'], ['navigation app', '내비게이션 앱'], ['in turns', '차례로'], ['fill up the tank', '기름을 가득 채우다'], ['car wash', '세차장'], ['say no', '거절하다'], ['deal', '거래']]
   }]
 },
 {
@@ -2908,6 +3172,17 @@ window.TOPICS = [
       ['Conclusion', "She thanked me about ten times. Now, whenever I see a kid alone in the park, I always stop and check. It really made me feel like part of the neighborhood.", '그분이 열 번쯤 고맙다고 하셨어요. 지금은 공원에서 혼자 있는 아이를 보면 항상 멈춰서 확인해요. 그 일로 정말 동네의 일원이 된 느낌을 받았어요.']
     ],
     v: [['riverside park', '강변 공원'], ['be packed with', '~로 꽉 차다'], ['barely breathe', '숨도 제대로 못 쉬다'], ['walk past', '지나쳐 가다'], ['kneel down', '무릎을 꿇다'], ['mat', '돗자리'], ['popsicle', '막대 아이스크림'], ['calm ~ down', '~을 진정시키다'], ['pale', '창백한'], ['part of the neighborhood', '동네의 일원']]
+  }, {
+    t: '루틴', q: 'What do you usually do in your neighborhood on weekends? Tell me about the places you go and what you do there.',
+    qk: '주말에 동네에서 보통 무엇을 하나요? 가는 곳과 하는 일을 말해주세요.',
+    tip: '루틴 유형. 토요일 아침(축구·빵집) → 오후(도서관·한강공원) → 일요일(시장, 단골 가게 사람들). 동네 장소를 시간순으로 엮으면 동네 묘사 답변까지 함께 복습돼요.',
+    p: [
+      ['MP', "On weekends, I barely leave my neighborhood, because almost everything my family needs is within walking distance.", '주말엔 동네를 거의 벗어나지 않아요. 우리 가족에게 필요한 게 거의 다 걸어갈 수 있는 거리에 있거든요.'],
+      ['Body', "Saturday starts at the bakery on the corner. It opens at seven, and if you go early, the salt bread is still warm. I buy a bag for breakfast while the boys get ready for soccer. After their game, we usually have lunch at a small noodle place, where the owner already knows our order.", '토요일은 모퉁이 빵집에서 시작해요. 7시에 문을 여는데, 일찍 가면 소금빵이 아직 따뜻해요. 아이들이 축구 갈 준비를 하는 동안 아침거리로 한 봉지 사요. 경기가 끝나면 보통 작은 국숫집에서 점심을 먹는데, 사장님이 이미 우리 주문을 알고 계세요.'],
+      ['Body', "In the afternoon, we either go to the library or walk down to the Han River park, depending on the weather. On Sunday mornings, Seoyun and I go to the traditional market near the station for vegetables and side dishes. The lady at the side dish stall always gives the boys an extra piece of fried fish cake.", '오후엔 날씨에 따라 도서관에 가거나 한강공원까지 걸어 내려가요. 일요일 아침엔 서윤이랑 역 근처 전통시장에 채소랑 반찬을 사러 가요. 반찬 가게 아주머니는 늘 아이들한테 어묵튀김을 하나씩 더 주세요.'],
+      ['Conclusion', "It's not exciting, but I love that people in my neighborhood know my name and my kids. After three years, it really feels like home.", '흥미진진하진 않지만, 동네 사람들이 제 이름과 아이들을 알아봐 주는 게 정말 좋아요. 3년이 지나니 진짜 우리 동네 같아요.']
+    ],
+    v: [['within walking distance', '걸어갈 수 있는 거리에'], ['on the corner', '모퉁이에'], ['salt bread', '소금빵'], ['get ready for', '~할 준비를 하다'], ['owner', '사장, 주인'], ['either A or B', 'A 아니면 B'], ['depending on', '~에 따라'], ['traditional market', '전통시장'], ['side dish', '반찬'], ['stall', '가판, 노점'], ['feel like home', '내 집처럼 편하다']]
   }]
 },
 {
@@ -2946,6 +3221,17 @@ window.TOPICS = [
       ['Conclusion', "So I love how convenient it is, but I try not to order things I don't really need right away. A one-day wait won't kill me.", '그래서 편리함은 정말 좋지만, 당장 필요하지 않은 건 주문하지 않으려고 해요. 하루 기다린다고 큰일 나지 않으니까요.']
     ],
     v: [['package', '택배, 소포'], ['sign for', '서명하고 받다'], ['slip', '(부재) 쪽지'], ['pick up', '찾아오다'], ['groceries', '식료품'], ['dawn delivery', '새벽배송'], ['track', '추적하다'], ['in real time', '실시간으로'], ['drop off', '내려놓다, 배달하다'], ["won't kill me", '큰일 나지 않는다']]
+  }, {
+    t: '묘사', q: 'Describe the post office near your home. Where is it, what does it look like, and what can you do there?',
+    qk: '집 근처 우체국을 묘사해 주세요. 어디에 있고, 어떻게 생겼고, 거기서 무엇을 할 수 있나요?',
+    tip: '묘사 유형. 위치(역 근처 상가 1층) → 내부(번호표, 창구, 포장 테이블, 무료 상자·테이프) → 할 수 있는 일(택배·국제우편·은행 업무) → 내가 가는 때(명절 선물, 출장지 동료에게 보낼 물건). 루틴 답변의 보내기 과정과 이어져요.',
+    p: [
+      ['MP', "The post office I go to is about a ten-minute walk from my apartment, on the first floor of a building right next to the subway station.", '제가 가는 우체국은 집에서 걸어서 10분쯤 거리, 지하철역 바로 옆 건물 1층에 있어요.'],
+      ['Body', "It's small but very organized. When you walk in, there's a ticket machine, and you choose between mail and banking, because Korean post offices also work like a bank. There are four or five counters along the back wall. On the right side, there's a long table where you can pack your things, with free tape, scissors, and pens. You can also buy boxes in different sizes for just a few hundred won.", '작지만 아주 정돈돼 있어요. 들어가면 번호표 기계가 있는데 우편이랑 금융 중에 골라요. 한국 우체국은 은행 역할도 하거든요. 안쪽 벽을 따라 창구가 네다섯 개 있어요. 오른쪽엔 물건을 포장할 수 있는 긴 테이블이 있고, 테이프, 가위, 펜이 무료로 있어요. 여러 크기의 상자도 몇백 원이면 살 수 있어요.'],
+      ['Body', "Besides sending packages, you can send letters overseas, pay bills, and even buy local specialty foods, like apples or rice, during holidays. The staff are always busy, but they're patient, especially with older people.", '택배 보내기 말고도 해외로 편지를 보내고, 공과금을 내고, 명절엔 사과나 쌀 같은 지역 특산물까지 살 수 있어요. 직원분들은 늘 바쁘지만 특히 어르신들한테 참을성 있게 대해요.'],
+      ['Conclusion', "I mostly go there before Chuseok to send gifts to my wife's relatives, and the line goes out the door. So my tip is simple: go early on a weekday morning.", '저는 주로 추석 전에 처가 친척들께 선물을 보내러 가는데, 줄이 문밖까지 서요. 그래서 제 팁은 간단해요. 평일 아침 일찍 가세요.']
+    ],
+    v: [['organized', '정돈된'], ['ticket machine', '번호표 기계'], ['choose between', '~ 중에 고르다'], ['counter', '창구'], ['pack', '포장하다'], ['besides', '~ 말고도'], ['overseas', '해외로'], ['specialty food', '특산물'], ['patient', '참을성 있는'], ['relative', '친척'], ['go out the door', '문밖까지 늘어서다']]
   }]
 },
 {

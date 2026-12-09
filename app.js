@@ -16,7 +16,7 @@ const TOPICS = window.TOPICS, TIPS = window.TIPS;
 const ALL = [];
 TOPICS.forEach(t => t.items.forEach((it, i) => { it.id = t.id + '-' + i; it.topic = t; it.n = i; ALL.push(it); }));
 // 화면·모의고사에선 실제 시험 순서(묘사 → 루틴 → 비교 → 과거경험)로 보여줌. ID(it.n)는 저장 기록 때문에 그대로 둠
-const TYPE_ORDER = ['묘사', '루틴', '비교', '과거경험'];
+const TYPE_ORDER = ['묘사', '루틴', '비교', '과거경험', '이슈'];
 TOPICS.forEach(t => {
   const k = it => (t.group === '서베이' || t.group === '돌발') && TYPE_ORDER.includes(it.t) ? TYPE_ORDER.indexOf(it.t) : 0;
   t.view = t.items.slice().sort((a, b) => k(a) - k(b) || a.n - b.n);
