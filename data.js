@@ -225,7 +225,7 @@ window.TOPICS = [
     p: [
       ['MP', "I listen to pretty much everything depending on my mood, but I'm mostly into R&B and indie music.", '기분에 따라 거의 다 듣지만, 주로 R&B와 인디 음악을 좋아해요.'],
       ['Body', "R&B is smooth and emotional, so when I listen to it, all my stress just melts away. Indie music is the opposite. It has this raw, honest feel that you don't usually find in mainstream pop.", 'R&B는 부드럽고 감성적이라 들으면 스트레스가 싹 녹아요. 인디는 그 반대예요. 주류 팝에선 잘 느낄 수 없는 날것의, 솔직한 느낌이 있어요.'],
-      ['Body', "My all-time favorite singer is IU. She writes a lot of her own lyrics, and they're so relatable. She sings about growing up, loneliness, and love in a really honest way. My sister actually thinks her songs are too sad, but to me, that's exactly what makes them comforting.", '제 인생 가수는 아이유예요. 가사를 직접 많이 쓰는데 정말 공감돼요. 성장, 외로움, 사랑에 대해 정말 솔직하게 노래하거든요. 사실 언니(누나)는 노래가 너무 슬프다고 하는데, 저한테는 바로 그 점이 위로가 돼요.'],
+      ['Body', "My all-time favorite singer is IU. She writes a lot of her own lyrics, and they're so relatable. She sings about growing up, loneliness, and love in a really honest way. My wife actually thinks her songs are too sad, but to me, that's exactly what makes them comforting.", '제 인생 가수는 아이유예요. 가사를 직접 많이 쓰는데 정말 공감돼요. 성장, 외로움, 사랑에 대해 정말 솔직하게 노래하거든요. 사실 아내는 노래가 너무 슬프다고 하는데, 저한테는 바로 그 점이 위로가 돼요.'],
       ['Conclusion', "I've been a fan since high school, so her music is kind of the soundtrack of my life.", '고등학교 때부터 팬이라서 그녀의 음악은 제 인생의 사운드트랙 같아요.']
     ],
     v: [['depending on my mood', '기분에 따라'], ['melt away', '(스트레스 등이) 녹아 없어지다'], ['raw', '날것의, 꾸밈없는'], ['mainstream', '주류의'], ['all-time favorite', '인생 최애'], ['relatable', '공감되는'], ['comforting', '위로가 되는'], ['soundtrack of my life', '내 인생의 배경음악']]
@@ -243,23 +243,23 @@ window.TOPICS = [
   }, {
     t: '과거경험', q: 'How did you first get interested in music? Was there a person or event that got you interested? Tell me in detail.',
     qk: '처음 어떻게 음악에 관심을 갖게 되었나요? 계기가 된 사람이나 사건이 있었나요? 자세히 말해주세요.',
-    tip: 'First experience 유형. MP 첫 문장 = 토픽(계기 인물) + 언제. 타인(언니)의 감정과 나의 감정을 함께 넣었어요.',
+    tip: 'First experience 유형. MP 첫 문장 = 토픽(계기 인물) + 언제. 타인(사촌 형)의 감정과 나의 감정을 함께 넣었어요.',
     p: [
-      ['MP', "When I was in middle school, my older sister got me into music. She was the one.", '중학생 때 언니(누나)가 저를 음악에 빠지게 했어요. 그 사람이 계기였죠.'],
-      ['Body', "Back then, we shared a room, and she used to play CDs all the time. At first, it honestly drove me crazy because I just wanted to sleep. But after a while, I caught myself humming along to her songs. That's how I discovered a lot of artists I still love today.", '그때 방을 같이 썼는데 언니가 맨날 CD를 틀었어요. 처음엔 자고 싶어서 솔직히 미칠 것 같았어요. 그런데 얼마 지나니까 제가 그 노래들을 흥얼거리고 있더라고요. 그렇게 지금도 좋아하는 아티스트들을 많이 알게 됐어요.'],
-      ['Body', "Then for my fifteenth birthday, she gave me her old MP3 player full of her favorite songs. She said, 'Now you can stop stealing my music.' I was so touched. I carried that thing everywhere.", '그러다 열다섯 살 생일에 언니가 자기 최애곡으로 꽉 찬 오래된 MP3를 줬어요. "이제 내 음악 훔쳐 듣지 마"라고 하면서요. 정말 감동받았어요. 그걸 어디든 들고 다녔죠.'],
-      ['Conclusion', "So I really owe my love of music to her. Whenever I hear those old songs, it takes me right back to that little room.", '그래서 제가 음악을 사랑하게 된 건 정말 언니 덕분이에요. 그 옛날 노래들을 들으면 그 작은 방으로 바로 돌아가는 기분이에요.']
+      ['MP', "When I was in middle school, my older cousin, Taeho, got me into music. He lived with us for a few years while he went to college in Seoul.", '중학생 때 사촌 형 태호가 저를 음악에 빠지게 했어요. 서울에서 대학 다니는 몇 년 동안 우리 집에서 같이 살았거든요.'],
+      ['Body', "Back then, we shared a room, and he used to play CDs all the time. At first, it honestly drove me crazy because I just wanted to sleep. But after a while, I caught myself humming along to his songs. That's how I discovered a lot of artists I still love today.", '그때 방을 같이 썼는데 형이 맨날 CD를 틀었어요. 처음엔 자고 싶어서 솔직히 미칠 것 같았어요. 그런데 얼마 지나니까 제가 그 노래들을 흥얼거리고 있더라고요. 그렇게 지금도 좋아하는 아티스트들을 많이 알게 됐어요.'],
+      ['Body', "Then for my fifteenth birthday, he gave me his old MP3 player full of his favorite songs. He said, 'Now you can stop stealing my music.' I was so touched. I carried that thing everywhere.", '그러다 열다섯 살 생일에 형이 자기 최애곡으로 꽉 찬 오래된 MP3를 줬어요. "이제 내 음악 훔쳐 듣지 마"라고 하면서요. 정말 감동받았어요. 그걸 어디든 들고 다녔죠.'],
+      ['Conclusion', "So I really owe my love of music to him. Whenever I hear those old songs, it takes me right back to that little room.", '그래서 제가 음악을 사랑하게 된 건 정말 형 덕분이에요. 그 옛날 노래들을 들으면 그 작은 방으로 바로 돌아가는 기분이에요.']
     ],
     v: [['get ~ into', '~를 ...에 빠지게 하다'], ['used to', '~하곤 했다'], ['drive me crazy', '미치게 하다'], ['catch myself ~ing', '나도 모르게 ~하고 있다'], ['hum along', '따라 흥얼거리다'], ['touched', '감동받은'], ['owe A to B', 'A는 B 덕분이다'], ['take me right back to', '~로 바로 돌아가게 하다']]
   }, {
     t: '비교', q: 'How has the way people listen to music changed compared to the past?',
     qk: '사람들이 음악을 듣는 방식은 과거와 비교해 어떻게 변했나요?',
-    tip: '비교 유형. 누나의 CD·MP3(기존 설정과 연결) → 스트리밍·알고리즘 추천 → 잃어버린 것(앨범을 통째로 듣던 경험)으로 의견 마무리.',
+    tip: '비교 유형. 사촌 형의 CD·MP3(기존 설정과 연결) → 스트리밍·알고리즘 추천 → 잃어버린 것(앨범을 통째로 듣던 경험)으로 의견 마무리.',
     p: [
       ['MP', "The way I listen to music has changed completely. I went from carefully choosing a few songs to having almost every song in the world in my pocket.", '제가 음악을 듣는 방식은 완전히 바뀌었어요. 몇 곡을 신중하게 고르던 데서, 세상 거의 모든 노래를 주머니에 넣고 다니게 됐어요.'],
-      ['Past', "When I was in middle school, my sister had a stack of CDs, and buying a new album was a big deal. You'd listen to the whole thing from start to finish and read every word in the booklet. Then MP3 players came out, but you still had to download songs one by one and put them on the player with a cable. My player only held about a hundred songs, so I had to choose very carefully.", '중학생 때 누나한테 CD가 한 무더기 있었는데, 새 앨범을 사는 건 큰일이었어요. 앨범을 처음부터 끝까지 다 듣고 속지의 글자를 하나하나 읽었죠. 그다음 MP3 플레이어가 나왔지만, 여전히 노래를 한 곡씩 다운받아서 케이블로 옮겨야 했어요. 제 플레이어는 100곡 정도밖에 안 들어가서 아주 신중하게 골라야 했어요.'],
+      ['Past', "When I was in middle school, my cousin had a stack of CDs, and buying a new album was a big deal. You'd listen to the whole thing from start to finish and read every word in the booklet. Then MP3 players came out, but you still had to download songs one by one and put them on the player with a cable. My player only held about a hundred songs, so I had to choose very carefully.", '중학생 때 사촌 형한테 CD가 한 무더기 있었는데, 새 앨범을 사는 건 큰일이었어요. 앨범을 처음부터 끝까지 다 듣고 속지의 글자를 하나하나 읽었죠. 그다음 MP3 플레이어가 나왔지만, 여전히 노래를 한 곡씩 다운받아서 케이블로 옮겨야 했어요. 제 플레이어는 100곡 정도밖에 안 들어가서 아주 신중하게 골라야 했어요.'],
       ['Present', "Now I pay a monthly fee for a streaming app, and I can listen to millions of songs anywhere. The app even makes playlists for me based on what I like, and honestly, it's scary how well it knows my taste. But because there's so much, I rarely listen to a full album anymore. I skip songs after ten seconds if they don't grab me right away.", '지금은 스트리밍 앱에 월정액을 내고 어디서든 수백만 곡을 들어요. 앱이 제 취향에 맞춰 플레이리스트까지 만들어주는데, 솔직히 제 취향을 너무 잘 알아서 무서워요. 그런데 너무 많다 보니 이젠 앨범을 통째로 듣는 일이 거의 없어요. 바로 꽂히지 않으면 10초 만에 넘겨요.'],
-      ['Conclusion', "So it's way more convenient now, but I kind of miss the excitement of unwrapping a new CD with my sister.", '그래서 지금이 훨씬 편하지만, 누나랑 새 CD 포장을 뜯던 그 설렘이 좀 그리워요.']
+      ['Conclusion', "So it's way more convenient now, but I kind of miss the excitement of unwrapping a new CD with my cousin.", '그래서 지금이 훨씬 편하지만, 사촌 형이랑 새 CD 포장을 뜯던 그 설렘이 좀 그리워요.']
     ],
     v: [['go from A to B', 'A에서 B로 바뀌다'], ['a stack of', '한 무더기의'], ['a big deal', '큰일, 중요한 일'], ['from start to finish', '처음부터 끝까지'], ['one by one', '하나씩'], ['monthly fee', '월정액'], ['based on', '~을 바탕으로'], ['taste', '취향'], ['grab someone', '~의 마음을 사로잡다'], ['unwrap', '포장을 뜯다']]
   }]
@@ -371,7 +371,7 @@ window.TOPICS = [
     tip: '한국과의 대조(쓰레기통은 없는데 깨끗하다)가 AL다운 관찰. 가족의 반응을 섞어 디테일을 살리세요.',
     p: [
       ['MP', "One country that really left an impression on me is Japan, especially Kyoto. I went there with my family about a year ago.", '정말 인상 깊었던 나라는 일본, 특히 교토예요. 1년 전쯤 가족이랑 갔어요.'],
-      ['Body', "Kyoto used to be the capital of Japan, so it's full of old temples, shrines, and wooden houses. Walking down the old streets felt like traveling back in time. The most famous spot is Fushimi Inari Shrine, with thousands of bright orange gates lined up along a mountain path. We went at 7 a.m. to beat the crowds, and my brother complained the whole way, but even he admitted it was worth it.", '교토는 예전에 일본의 수도였어서 오래된 절, 신사, 목조 주택이 가득해요. 옛 거리를 걷는 게 시간 여행 같았어요. 가장 유명한 곳은 후시미 이나리 신사인데, 산길을 따라 주황색 문 수천 개가 줄지어 있어요. 사람들 피하려고 아침 7시에 갔는데, 남동생이 내내 투덜댔지만 결국 그럴 만했다고 인정했어요.'],
+      ['Body', "Kyoto used to be the capital of Japan, so it's full of old temples, shrines, and wooden houses. Walking down the old streets felt like traveling back in time. The most famous spot is Fushimi Inari Shrine, with thousands of bright orange gates lined up along a mountain path. We went at 7 a.m. to beat the crowds, and my older son complained the whole way, but even he admitted it was worth it.", '교토는 예전에 일본의 수도였어서 오래된 절, 신사, 목조 주택이 가득해요. 옛 거리를 걷는 게 시간 여행 같았어요. 가장 유명한 곳은 후시미 이나리 신사인데, 산길을 따라 주황색 문 수천 개가 줄지어 있어요. 사람들 피하려고 아침 7시에 갔는데, 큰아들이 내내 투덜댔지만 결국 그럴 만했다고 인정했어요.'],
       ['Body', "What surprised me the most was how clean everything was. There were barely any trash cans, but somehow there was no trash on the streets either. In Korea, it's kind of the opposite. And people were super quiet on the subway.", '가장 놀라웠던 건 모든 게 정말 깨끗했다는 거예요. 쓰레기통이 거의 없는데 이상하게 길에 쓰레기도 없었어요. 한국은 좀 반대잖아요. 그리고 지하철에서 사람들이 정말 조용했어요.'],
       ['Conclusion', "Overall, Kyoto had such a calm, peaceful vibe. I'd love to go back in the fall when the leaves change color.", '전체적으로 교토는 정말 차분하고 평화로운 분위기였어요. 단풍 드는 가을에 꼭 다시 가고 싶어요.']
     ],
@@ -551,9 +551,9 @@ window.TOPICS = [
     tip: '비교 유형. Past(현장 줄서기 예매, 사진 금지, 종이 티켓) → Present(광클 티켓팅, 암표, 폰 촬영, 온라인 생중계) → 의견.',
     p: [
       ['MP', "Concerts themselves are still about the music, but almost everything around them has changed, especially getting tickets.", '콘서트 자체는 여전히 음악이 중심이지만, 그 주변의 거의 모든 게 바뀌었어요. 특히 티켓 구하는 거요.'],
-      ['Past', "My sister told me that when she was in high school, she camped out in front of a ticket office overnight to get tickets for her favorite boy band. You paid in cash and got a paper ticket that she still keeps in a box. During the show, nobody filmed anything. You just watched and remembered.", '누나 말로는 고등학생 때 좋아하는 보이밴드 표를 사려고 매표소 앞에서 밤새 줄을 섰대요. 현금으로 내고 종이 티켓을 받았는데, 누나는 아직도 그걸 상자에 보관하고 있어요. 공연 중엔 아무도 촬영을 안 했대요. 그냥 보고 기억했대요.'],
+      ['Past', "My wife told me that when she was in high school, she camped out in front of a ticket office overnight to get tickets for her favorite boy band. You paid in cash and got a paper ticket that she still keeps in a box. During the show, nobody filmed anything. You just watched and remembered.", '아내 말로는 고등학생 때 좋아하는 보이밴드 표를 사려고 매표소 앞에서 밤새 줄을 섰대요. 현금으로 내고 종이 티켓을 받았는데, 아내는 아직도 그걸 상자에 보관하고 있어요. 공연 중엔 아무도 촬영을 안 했대요. 그냥 보고 기억했대요.'],
       ['Present', "Now, it's all online, and it's a war. Tickets go on sale at 8 p.m., and popular shows sell out in under a minute. People even go to PC bangs because the internet is faster there. Then resellers sell the tickets for five times the price, which drives me crazy. During the show, half the crowd is filming on their phones. On the bright side, if you can't get a ticket, many concerts are now streamed live online.", '지금은 다 온라인이고 전쟁이에요. 저녁 8시에 예매가 열리면 인기 공연은 1분도 안 돼 매진돼요. 인터넷이 빠르다고 PC방까지 가는 사람도 있어요. 그다음엔 되팔이들이 다섯 배 가격에 파는데, 정말 화가 나요. 공연 중엔 관객 절반이 폰으로 촬영해요. 좋은 점은 표를 못 구해도 이제 많은 콘서트가 온라인으로 생중계된다는 거예요.'],
-      ['Conclusion', "So concerts are easier to access but much harder to get into. I sometimes wish I could go back to my sister's days, even if I had to wait all night.", '그래서 콘서트는 접하기는 쉬워졌는데 들어가기는 훨씬 어려워졌어요. 밤새 기다려야 하더라도 누나 시절로 돌아가고 싶을 때가 있어요.']
+      ['Conclusion', "So concerts are easier to access but much harder to get into. I sometimes wish I could go back to my wife's high school days, even if I had to wait all night.", '그래서 콘서트는 접하기는 쉬워졌는데 들어가기는 훨씬 어려워졌어요. 밤새 기다려야 하더라도 아내가 고등학생이던 시절로 돌아가고 싶을 때가 있어요.']
     ],
     v: [['camp out', '밤새 줄을 서다, 노숙하다'], ['ticket office', '매표소'], ['film', '촬영하다'], ['go on sale', '판매가 시작되다'], ['sell out', '매진되다'], ['reseller', '되팔이, 암표상'], ['drive me crazy', '나를 미치게 하다'], ['crowd', '관객, 군중'], ['on the bright side', '좋은 점은'], ['stream live', '생중계하다']]
   }]
@@ -579,7 +579,7 @@ window.TOPICS = [
     p: [
       ['MP', "The biggest change is that we don't watch TV on the TV's schedule anymore. We watch whatever we want, whenever we want.", '가장 큰 변화는 이제 방송 시간표에 맞춰 TV를 보지 않는다는 거예요. 원하는 걸, 원할 때 봐요.'],
       ['Past', "When I was a kid, my whole family would gather in the living room at 8 p.m. to watch the evening drama. If you missed an episode, that was it. You had to hear what happened from your friends at school the next day. And we always fought over the remote, especially my dad, who always wanted to watch baseball.", '어렸을 땐 온 가족이 저녁 8시에 거실에 모여 일일 드라마를 봤어요. 한 회를 놓치면 그걸로 끝이었어요. 다음 날 학교에서 친구들한테 무슨 일이 있었는지 들어야 했죠. 그리고 늘 리모컨 쟁탈전이 있었어요. 특히 야구만 보려는 아빠랑요.'],
-      ['Present', "Now, everyone in my family watches different shows on their own phones or tablets. My parents watch YouTube, my brother watches anime, and I binge-watch reality shows on Netflix. Shows also drop all their episodes at once, so people finish a whole season in one weekend. And Korean shows like Squid Game are watched all over the world now.", '지금은 가족 모두가 각자 휴대폰이나 태블릿으로 다른 프로그램을 봐요. 부모님은 유튜브, 남동생은 애니메이션, 저는 넷플릭스로 리얼리티 쇼를 몰아봐요. 프로그램도 전 회차를 한 번에 공개해서 주말 하루에 한 시즌을 다 봐요. 그리고 오징어 게임 같은 한국 프로그램을 이제 전 세계가 봐요.'],
+      ['Present', "Now, everyone in my family watches different shows on their own phones or tablets. My parents watch YouTube, my boys watch anime on their tablets, and my wife and I binge-watch reality shows on Netflix. Shows also drop all their episodes at once, so people finish a whole season in one weekend. And Korean shows like Squid Game are watched all over the world now.", '지금은 가족 모두가 각자 휴대폰이나 태블릿으로 다른 프로그램을 봐요. 부모님은 유튜브, 아들들은 태블릿으로 애니메이션, 저랑 아내는 넷플릭스로 리얼리티 쇼를 몰아봐요. 프로그램도 전 회차를 한 번에 공개해서 주말 하루에 한 시즌을 다 봐요. 그리고 오징어 게임 같은 한국 프로그램을 이제 전 세계가 봐요.'],
       ['Conclusion', "It's way more convenient, but sometimes I miss the days when the whole family watched the same show and talked about it together.", '훨씬 편리해졌지만, 가끔은 온 가족이 같은 프로그램을 보며 함께 이야기하던 시절이 그리워요.']
     ],
     v: [['gather', '모이다'], ['episode', '(방송) 회차'], ['that was it', '그걸로 끝이었다'], ['fight over the remote', '리모컨 쟁탈전을 하다'], ['binge-watch', '몰아보다'], ['drop', '(작품을) 공개하다'], ['at once', '한꺼번에'], ['all over the world', '전 세계에서']]
@@ -1729,12 +1729,12 @@ window.TOPICS = [
   }, {
     t: '과거경험', q: 'Tell me about a time when you had trouble using your phone. What was the problem, and how did you deal with it?',
     qk: '휴대폰을 사용하다가 문제가 생겼던 때에 대해 말해주세요. 무엇이 문제였고 어떻게 대처했나요?',
-    tip: '기술/휴대폰 돌발의 Problem 유형. 사실 + 감정 + 타인의 감정(동생이 미안해함) 3종 세트를 모두 넣은 예시예요.',
+    tip: '기술/휴대폰 돌발의 Problem 유형. 사실 + 감정 + 타인의 감정(아들이 미안해함) 3종 세트를 모두 넣은 예시예요.',
     p: [
       ['MP', "My phone suddenly stopped turning on about a year ago, and it happened right before an important meeting.", '1년 전쯤 휴대폰이 갑자기 안 켜졌는데, 하필 중요한 회의 직전이었어요.'],
-      ['Body', "The night before, my little brother had borrowed it to play a game, and he accidentally knocked it into his cup of water. He didn't tell me because he thought it would be fine. The next morning, the screen was completely black. I was so annoyed, because all my presentation notes and my bank app were on it.", '전날 밤에 남동생이 게임하려고 빌려 갔는데 실수로 물컵에 빠뜨렸어요. 괜찮을 줄 알고 말을 안 했대요. 다음 날 아침 화면이 완전히 까맸어요. 발표 자료랑 은행 앱이 다 거기 있어서 정말 짜증 났어요.'],
+      ['Body', "The night before, my older son had borrowed it to play a game, and he accidentally knocked it into his cup of water. He didn't tell me because he thought it would be fine. The next morning, the screen was completely black. I was so annoyed, because all my presentation notes and my bank app were on it.", '전날 밤에 큰아들이 게임하려고 빌려 갔는데 실수로 물컵에 빠뜨렸어요. 괜찮을 줄 알고 말을 안 했대요. 다음 날 아침 화면이 완전히 까맸어요. 발표 자료랑 은행 앱이 다 거기 있어서 정말 짜증 났어요.'],
       ['Body', "Luckily, I had backed up my notes to the cloud, so I borrowed a coworker's laptop and got through the meeting. Right after, I took the phone to a service center. The repair guy said the motherboard was fried and that it would cost almost as much as a new phone.", '다행히 자료는 클라우드에 백업해 둬서 동료 노트북을 빌려 회의를 넘겼어요. 끝나자마자 서비스센터에 가져갔어요. 수리 기사님이 메인보드가 나갔다며 새 폰 가격만큼 든다고 했어요.'],
-      ['Conclusion', "So I ended up buying a new one. My brother felt so bad that he paid for my phone case. Now I back up everything, and he's banned from my phone.", '결국 새로 샀어요. 동생이 너무 미안해서 폰 케이스를 사줬어요. 이제 저는 모든 걸 백업하고, 동생은 제 폰 출입 금지예요.']
+      ['Conclusion', "So I ended up buying a new one. My son felt so bad that he bought me a phone case with his allowance. Now I back up everything, and he's banned from my phone.", '결국 새로 샀어요. 아들이 너무 미안해서 용돈으로 폰 케이스를 사줬어요. 이제 저는 모든 걸 백업하고, 아들은 제 폰 출입 금지예요.']
     ],
     v: [['stop turning on', '안 켜지다'], ['accidentally', '실수로'], ['knock ~ into', '~을 쳐서 ...에 빠뜨리다'], ['annoyed', '짜증 난'], ['back up', '백업하다'], ['get through', '(힘든 일을) 넘기다'], ['fried', '(전자기기가) 타버린, 망가진'], ['feel bad', '미안해하다'], ['be banned from', '~이 금지되다']]
   }, {
@@ -1874,7 +1874,7 @@ window.TOPICS = [
     p: [
       ['MP', "The two biggest holidays in Korea are Seollal, which is Lunar New Year, and Chuseok, which is kind of like Thanksgiving.", '한국의 가장 큰 두 명절은 음력 설인 설날과, 추수감사절 비슷한 추석이에요.'],
       ['Body', "During both holidays, people travel to their hometowns to visit family. Since everyone leaves Seoul at the same time, the highways are a nightmare. A drive that normally takes three hours can take eight or nine. Families get together, hold ancestral rites, and eat traditional food. On Seollal, we eat tteokguk, a rice cake soup, and on Chuseok, we make songpyeon.", '두 명절 모두 사람들이 가족을 보러 고향에 가요. 모두가 동시에 서울을 빠져나가니까 고속도로가 악몽이에요. 평소 세 시간 걸리는 길이 여덟아홉 시간 걸리기도 해요. 가족들이 모여서 차례를 지내고 전통 음식을 먹어요. 설날엔 떡국을 먹고, 추석엔 송편을 빚어요.'],
-      ['Body', "On Seollal, kids bow deeply to their elders and get money in return. That was my favorite part as a kid. These days, though, it's the opposite. I'm the one handing out money to my boys and my nephews, and my wallet hates it.", '설날엔 아이들이 어른들께 세배를 하고 그 대가로 세뱃돈을 받아요. 어릴 땐 그게 제일 좋았어요. 그런데 요즘은 반대예요. 제가 아들들이랑 조카들한테 돈을 나눠주는 입장이라 지갑이 싫어해요.'],
+      ['Body', "On Seollal, kids bow deeply to their elders and get money in return. That was my favorite part as a kid. These days, though, it's the opposite. I'm the one handing out money to my boys and my cousins' kids, and my wallet hates it.", '설날엔 아이들이 어른들께 세배를 하고 그 대가로 세뱃돈을 받아요. 어릴 땐 그게 제일 좋았어요. 그런데 요즘은 반대예요. 제가 아들들이랑 사촌들 아이들한테 돈을 나눠주는 입장이라 지갑이 싫어해요.'],
       ['Conclusion', "Also, a lot of young people now just travel abroad during the long holidays instead. But for me, holidays are still mostly about family.", '또 요즘 젊은 사람들은 긴 연휴에 그냥 해외여행을 가기도 해요. 그래도 저한테 명절은 여전히 가족이 중심이에요.']
     ],
     v: [['Lunar New Year', '음력 설'], ['hometown', '고향'], ['a nightmare', '악몽'], ['get together', '모이다'], ['ancestral rites', '차례, 제사'], ['bow', '절하다'], ['elders', '어른들'], ['in return', '그 대가로'], ['hand out', '나눠주다'], ['mostly about', '주로 ~이 중심인']]
@@ -2098,11 +2098,11 @@ window.TOPICS = [
   items: [{
     t: '루틴', q: 'Tell me about how you use the internet. What websites or apps do you visit most often, and why?',
     qk: '인터넷을 어떻게 사용하는지 말해주세요. 가장 자주 방문하는 사이트나 앱은 무엇이고, 왜 그런가요?',
-    tip: '앱 3개를 아침 → 회사 → 밤 시간 순서로 배치. 한국 서비스(네이버, 카톡)는 짧게 영어로 풀어주세요. 알고리즘의 단점 + 언니의 조언(타인)으로 대조.',
+    tip: '앱 3개를 아침 → 회사 → 밤 시간 순서로 배치. 한국 서비스(네이버, 카톡)는 짧게 영어로 풀어주세요. 알고리즘의 단점 + 아내의 조언(타인)으로 대조.',
     p: [
       ['MP', "Honestly, I'm online pretty much all day, but the three things I use the most are YouTube, Naver, and KakaoTalk.", '솔직히 저는 거의 하루 종일 온라인 상태지만, 가장 많이 쓰는 건 유튜브, 네이버, 카카오톡 세 가지예요.'],
       ['Body', "In the morning, I check the news on Naver while I have breakfast. Naver is like Korea's Google, but it does way more. You can search, read the news, check the weather, and even book restaurants. At work, I'm on KakaoTalk constantly, because that's how my team communicates, even more than email.", '아침엔 밥 먹으면서 네이버로 뉴스를 확인해요. 네이버는 한국의 구글 같은 건데, 훨씬 많은 걸 해요. 검색, 뉴스, 날씨 확인, 식당 예약까지 돼요. 회사에선 카카오톡을 계속 써요. 저희 팀은 이메일보다 카톡으로 더 많이 소통하거든요.'],
-      ['Body', "And at night, YouTube is my go-to. I watch everything from cooking videos to English lessons. The scary part is the algorithm. It knows exactly what I like, so one 'quick video' turns into two hours. My sister set a screen-time limit on her phone because of that, and she keeps telling me to do the same.", '그리고 밤엔 유튜브가 단골이에요. 요리 영상부터 영어 강의까지 다 봐요. 무서운 건 알고리즘이에요. 제가 뭘 좋아하는지 정확히 알아서 "잠깐 한 편"이 두 시간이 돼요. 누나는 그래서 휴대폰에 사용 시간 제한을 걸었고, 저한테도 똑같이 하라고 계속 말해요.'],
+      ['Body', "And at night, YouTube is my go-to. I watch everything from cooking videos to English lessons. The scary part is the algorithm. It knows exactly what I like, so one 'quick video' turns into two hours. My wife set a screen-time limit on her phone because of that, and she keeps telling me to do the same.", '그리고 밤엔 유튜브가 단골이에요. 요리 영상부터 영어 강의까지 다 봐요. 무서운 건 알고리즘이에요. 제가 뭘 좋아하는지 정확히 알아서 "잠깐 한 편"이 두 시간이 돼요. 아내는 그래서 휴대폰에 사용 시간 제한을 걸었고, 저한테도 똑같이 하라고 계속 말해요.'],
       ['Conclusion', "So the internet makes my life way more convenient, but I'm trying to be more mindful of how much time I spend on it.", '그래서 인터넷 덕분에 생활이 훨씬 편해졌지만, 거기에 쓰는 시간에 더 신경 쓰려고 노력 중이에요.']
     ],
     v: [['be online', '온라인 상태이다'], ['way more', '훨씬 더 많이'], ['constantly', '끊임없이'], ['go-to', '단골, 늘 찾는 것'], ['everything from A to B', 'A부터 B까지 모든 것'], ['algorithm', '알고리즘'], ['turn into', '~이 되다'], ['screen-time limit', '사용 시간 제한'], ['mindful of', '~에 신경 쓰는, 의식하는']]
@@ -2778,10 +2778,10 @@ window.TOPICS = [
   }, {
     t: '이슈', q: 'What are some issues related to education in your country, such as private education? Why are these issues important?',
     qk: '사교육 같은 당신 나라의 교육 관련 문제는 무엇인가요? 왜 중요한가요?',
-    tip: '문제(사교육 과열) → 구체적 사례(누나의 학원비·조카 일정) → 사회적 파급(가계 부담·출산율·격차) → 대책 → 의견. 원인-결과 연결이 15번의 핵심.',
+    tip: '문제(사교육 과열) → 구체적 사례(우리 집 학원비·작은아들 일정) → 사회적 파급(가계 부담·출산율·격차) → 대책 → 의견. 원인-결과 연결이 15번의 핵심.',
     p: [
       ['MP', "One of the biggest education issues in Korea is private education. Almost every student goes to private academies after school, and it's become a huge burden for families.", '한국의 가장 큰 교육 문제 중 하나는 사교육이에요. 거의 모든 학생이 방과 후 학원에 다니고, 그게 가정에 엄청난 부담이 됐어요.'],
-      ['Body', "My sister is a good example. Her son is only nine, but he goes to English, math, and coding academies, and she spends more on those classes than on their monthly groceries. When I asked why, she said, 'If everyone else is doing it, I can't be the only one who doesn't.' That's the real problem. It's not about learning anymore; it's about not falling behind.", '누나가 좋은 예예요. 아들이 겨우 아홉 살인데 영어, 수학, 코딩 학원에 다니고, 누나는 그 학원비에 한 달 식비보다 더 많이 써요. 왜 그러냐고 물었더니 "다들 하는데 나만 안 시킬 순 없잖아"라고 하더라고요. 그게 진짜 문제예요. 이젠 배움이 아니라 뒤처지지 않는 게 목적이 된 거죠.'],
+      ['Body', "My own family is a good example. Our younger son is only nine, but he goes to English, math, and coding academies, and we spend more on those classes than on our monthly groceries. When I told my wife we should cut back, she said, 'If everyone else is doing it, we can't be the only ones who don't.' That's the real problem. It's not about learning anymore; it's about not falling behind.", '우리 집이 좋은 예예요. 작은아들이 겨우 아홉 살인데 영어, 수학, 코딩 학원에 다니고, 그 학원비가 한 달 식비보다 더 들어요. 아내한테 좀 줄이자고 했더니 "다들 하는데 우리만 안 시킬 순 없잖아"라고 하더라고요. 그게 진짜 문제예요. 이젠 배움이 아니라 뒤처지지 않는 게 목적이 된 거죠.'],
       ['Body', "This matters because it affects so many things. Kids lose their childhood and get stressed from a really young age. Parents feel so much financial pressure that some young couples say it's one of the reasons they don't want to have kids. And families who can't afford expensive academies feel like their children are already behind, so the gap between rich and poor keeps growing.", '이게 중요한 이유는 너무 많은 것에 영향을 주기 때문이에요. 아이들은 어린 시절을 잃고 아주 어릴 때부터 스트레스를 받아요. 부모들은 경제적 압박이 너무 커서, 일부 젊은 부부들은 그게 아이를 낳고 싶지 않은 이유 중 하나라고 말해요. 그리고 비싼 학원을 보낼 수 없는 가정은 아이가 벌써 뒤처졌다고 느껴서 빈부 격차가 계속 커져요.'],
       ['Conclusion', "The government has tried things like free after-school programs and online lectures, but competition for top universities is still the root cause. I think until that changes, private education won't really go away.", '정부는 무료 방과후 프로그램이나 온라인 강의 같은 걸 시도해 왔지만, 근본 원인은 여전히 명문대 입시 경쟁이에요. 그게 바뀌기 전까지 사교육은 사라지지 않을 거라고 생각해요.']
     ],
@@ -2816,8 +2816,8 @@ window.TIPS = {
     ['6-6을 고르는 이유', '6-6에서는 묘사·습관 같은 중급 질문보다 과거경험·비교 같은 고급 질문이 더 많이 나와요. 고급 질문에 잘 답할 기회가 많을수록 AL 가능성이 올라가요.'],
     ['MP(첫 문장)가 점수를 좌우', '첫 문장은 포괄적인 말("I like my phone") 대신 구체적인 토픽("I like the camera")으로. 과거경험이면 두 번째 문장에서 바로 "언제"를 말하세요. 첫 30초에 답변의 인상이 결정돼요.'],
     ['과거경험 질문 5가지 유형', '① 첫 경험 ② 최근 경험 ③ 특별한/기억에 남는 경험 ④ 어린 시절 경험 ⑤ 문제 경험(RP13). 주제마다 이 다섯 가지 중 2~3개를 미리 떠올려 두세요.'],
-    ['사실 + 감정 + 다른 사람의 감정', '사실만 말하면 IM, 감정까지 넣으면 IH, 다른 사람의 반응·감정까지 넣으면 AL 수준의 디테일이 돼요. 예: "동생이 너무 미안해서 케이스를 사줬어요."'],
-    ['모든 답변에 대조 보여주기', '묘사든 경험이든 "좋은 점만" 말하지 말고 반대 측면을 한 번 꺾어 주세요. 예: 카메라는 최고인데 폰 자체는 무겁고 별로 / 그 순간엔 동생이 미웠지만 일부러 그런 건 아니라는 걸 앎.'],
+    ['사실 + 감정 + 다른 사람의 감정', '사실만 말하면 IM, 감정까지 넣으면 IH, 다른 사람의 반응·감정까지 넣으면 AL 수준의 디테일이 돼요. 예: "아들이 너무 미안해서 용돈으로 케이스를 사줬어요."'],
+    ['모든 답변에 대조 보여주기', '묘사든 경험이든 "좋은 점만" 말하지 말고 반대 측면을 한 번 꺾어 주세요. 예: 카메라는 최고인데 폰 자체는 무겁고 별로 / 그 순간엔 아들이 미웠지만 일부러 그런 건 아니라는 걸 앎.'],
     ['묘사 질문 = 비교 전략', '묘사도 MP → 과거 → 현재 → 결론 구조로 풀면 과거·현재 시제를 모두 보여줄 수 있어 고급 답변이 돼요.'],
     ['속도와 어휘 운용', 'MP는 쉬운 단어로 천천히, Body에서 원래 속도로 관용구·고급 어휘를 쓰세요. f/p, r/l 발음 구분에 신경 쓰고, 답변 후 잠깐 멈춰 다음 질문을 준비하세요.']
   ],
