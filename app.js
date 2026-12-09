@@ -27,7 +27,8 @@ const GROUPS = ['기본', '서베이', '롤플레이', '돌발', '어드밴스']
 // 카드 표시 순서 — 서베이: 배경 → 여가 → 취미 → 운동 → 여행 / 롤플레이: 쇼핑·예약 → 생활 / 돌발: 환경·기술 → 생활 → 사람 → 장소·소비
 const ORDER = ['home', 'work', 'movie', 'concert', 'tv', 'sportswatch', 'game', 'sns', 'park', 'beach', 'camp', 'cafe',
   'music', 'read', 'cook', 'pet', 'jog', 'bike', 'gym', 'yoga', 'swim', 'hike', 'domestic', 'overseas', 'staycation', 'biztrip',
-  'roleplay', 'rp-shop', 'rp-repair', 'rp-travel', 'rp-hotel', 'rp-car', 'rp-clinic', 'rp-gym', 'rp-friend', 'rp-eva',
+  'roleplay', 'rp-movie', 'rp-shop', 'rp-repair', 'rp-phone', 'rp-travel', 'rp-hotel', 'rp-bank', 'rp-car',
+  'rp-restaurant', 'rp-clinic', 'rp-gym', 'rp-home', 'rp-delivery', 'rp-friend', 'rp-eva',
   'recycle', 'weather', 'tech', 'internet', 'transport', 'car', 'bank', 'delivery', 'hotel', 'holiday', 'furniture', 'chores',
   'neighbor', 'town', 'friends', 'appoint', 'school', 'freetime', 'industry', 'geo', 'shopping', 'fashion', 'salon', 'health',
   'restaurant', 'library'];

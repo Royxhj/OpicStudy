@@ -1725,6 +1725,240 @@ window.TOPICS = [
   }]
 },
 {
+  id: 'rp-home', group: '롤플레이', icon: '🏠', title: '이사·집 구하기 세트',
+  desc: '부동산에 집 문의(11) → 이사 날 문제(12: 일정·보관·비용 대안) → 이사하며 겪은 경험(13). 거주지 서베이를 고르면 자주 나와요.',
+  items: [{
+    t: 'RP11 질문', q: "I'd like to give you a situation and ask you to act it out. You are looking for a new place to live. Call a real estate agent and ask three or four questions about an apartment you are interested in.",
+    qk: '상황극을 해주세요. 새로 살 집을 찾고 있습니다. 부동산에 전화해서 관심 있는 아파트에 대해 3~4가지 질문하세요.',
+    tip: '이사 이유(아이들이 커서 더 넓은 집)를 Opening에 넣으면 질문마다 근거가 생겨요. 크기·방 → 학교 거리 → 소음·주차 → 입주 날짜 순.',
+    p: [
+      ['Opening', "Hi, is this Hanbit Real Estate? I saw your listing online for a four-bedroom apartment near Gangdong Station. My boys are getting bigger, and we need more space, so I have a few questions.", '안녕하세요, 한빛부동산이죠? 강동역 근처 방 네 개짜리 아파트 매물을 온라인에서 봤어요. 아이들이 커서 더 넓은 집이 필요해서 몇 가지 여쭤볼게요.'],
+      ['Q1', "First, how big is it exactly, and how old is the building? Oh, it was built ten years ago? That's not bad. Has the kitchen been remodeled?", '먼저 정확히 몇 평이고 건물은 얼마나 됐나요? 10년 됐어요? 나쁘지 않네요. 주방은 리모델링이 됐나요?'],
+      ['Q2', "Next, how far is it from the elementary school and the middle school? My older son starts middle school in two years, so I don't want him crossing any big roads. Both are within a ten-minute walk? Perfect.", '다음으로 초등학교랑 중학교까지 얼마나 걸리나요? 큰아이가 2년 뒤에 중학교에 가서, 큰길을 건너지 않았으면 해요. 둘 다 걸어서 10분 안이요? 완벽하네요.'],
+      ['Q3', "And this is important to us. Which floor is it on, and do you know anything about noise from upstairs? Also, is there a parking space for each unit? We might finally buy a car.", '그리고 이게 저희한테 중요한데요. 몇 층이고, 윗집 소음에 대해 아시는 게 있나요? 그리고 세대당 주차 공간이 있나요? 드디어 차를 살 수도 있어서요.'],
+      ['Wrap-up', "One last thing. When is the earliest we could move in? Our lease ends at the end of March. Great. Could I come and see it this Saturday morning with my wife? Thank you!", '마지막으로, 가장 빨리 입주할 수 있는 게 언제예요? 저희 계약이 3월 말에 끝나거든요. 좋아요. 이번 토요일 오전에 아내랑 보러 가도 될까요? 감사합니다!']
+    ],
+    v: [['real estate', '부동산 (중개소)'], ['listing', '매물 (목록)'], ['remodel', '리모델링하다'], ['within a ten-minute walk', '걸어서 10분 이내'], ['upstairs', '위층(의)'], ['parking space', '주차 공간'], ['unit', '(아파트) 세대'], ['move in', '입주하다'], ['lease', '임대 계약'], ['come and see', '보러 오다']]
+  }, {
+    t: 'RP12 해결', q: "I'm sorry, but there is a problem you need to resolve. On the day before you move, the real estate agent calls and says the current tenants cannot move out for three more days. Call the agent back, explain your situation, and offer two or three alternatives.",
+    qk: '해결해야 할 문제가 있습니다. 이사 전날, 부동산에서 지금 세입자가 사흘 더 나갈 수 없다고 연락했습니다. 다시 전화해서 상황을 설명하고 2~3가지 대안을 제시하세요.',
+    tip: '내 사정(이삿짐 트럭·기존 집 계약 종료)을 먼저 설명 → 대안1(일부만 먼저 들이기 → NO) → 대안2(이삿짐 보관 + 비용 부담 요청 → YES) → 부모님 댁 신세로 마무리.',
+    p: [
+      ['Opening', "Hi, it's Hwanjun Kim again. I'm sorry, but three days is a really big problem for us. The moving truck is coming tomorrow at eight, and the new tenants move into our old place in the afternoon. So we literally have nowhere to go.", '안녕하세요, 김환준입니다. 죄송하지만 사흘은 저희한테 정말 큰 문제예요. 내일 8시에 이삿짐 트럭이 오고, 오후엔 새 세입자가 저희 예전 집에 들어와요. 그러니까 말 그대로 갈 곳이 없어요.'],
+      ['Suggestion 1', "Could the current tenants at least let us move some boxes into one empty room tomorrow? Oh, they don't want strangers' things in the house? I understand, but that's really not ideal.", '지금 세입자분들이 내일 적어도 빈방 하나에 상자 몇 개라도 넣게 해주실 수 있을까요? 아, 집에 남의 짐이 있는 걸 원치 않으신다고요? 이해는 하지만 정말 곤란하네요.'],
+      ['Suggestion 2', "Then how about this? The moving company has a storage service. They can keep our things in their warehouse for three days and bring them over on Saturday. But since this delay isn't our fault, could the tenants or the landlord cover the storage fee? About three hundred thousand won? Okay, the landlord agreed? Thank you.", '그럼 이건 어떨까요? 이삿짐센터에 보관 서비스가 있어요. 사흘 동안 창고에 짐을 맡겼다가 토요일에 옮겨줄 수 있대요. 그런데 이 지연은 저희 잘못이 아니니까, 세입자분이나 집주인분이 보관료를 내주실 수 있을까요? 30만 원쯤이요. 집주인분이 동의하셨어요? 감사합니다.'],
+      ['Wrap-up', "Great. My family can stay at my parents' place until then. Could you send me a text confirming the new date, just so we're all on the same page? Thanks for sorting this out.", '좋아요. 그때까지 가족은 부모님 댁에 있으면 돼요. 혹시 모르니 바뀐 날짜를 확인하는 문자를 보내주시겠어요? 해결해 주셔서 감사합니다.']
+    ],
+    v: [['tenant', '세입자'], ['nowhere to go', '갈 곳이 없는'], ['literally', '말 그대로'], ['at least', '적어도'], ['not ideal', '곤란한, 이상적이지 않은'], ['storage', '보관'], ['warehouse', '창고'], ['fault', '잘못, 책임'], ['landlord', '집주인'], ['cover', '(비용을) 부담하다'], ['be on the same page', '같은 내용을 알고 있다'], ['sort ~ out', '~을 해결하다']]
+  }, {
+    t: 'RP13 경험', q: 'That is the end of the situation. Have you ever had a problem when you moved? Tell me what happened and how you dealt with it.',
+    qk: '상황극이 끝났습니다. 이사할 때 문제가 생긴 적이 있나요? 무슨 일이 있었고 어떻게 대처했나요?',
+    tip: '배경(3년 전 지금 집으로 이사, 장마철) → 문제(비에 매트리스가 젖음) → 대처(이웃 할머니의 선풍기, 거실에서 다 같이 잠) → 의외의 좋은 결과. 이웃 돌발 답변의 옆집 할머니와 이어져요.',
+    p: [
+      ['MP', "Yes. When we moved into our current apartment three years ago, it rained so hard on moving day that our mattresses got soaked.", '네. 3년 전에 지금 아파트로 이사할 때, 이사 날 비가 너무 많이 와서 매트리스가 흠뻑 젖었어요.'],
+      ['Body', "We'd booked the movers two months in advance, and of course it turned out to be the first day of the rainy season. The movers covered everything in plastic, but the elevator was being used by another family, so our mattresses had to wait outside for almost an hour. By the time they came up, they were heavy with water.", '이삿짐센터를 두 달 전에 예약했는데, 하필 그날이 장마 첫날이었어요. 기사님들이 전부 비닐로 싸주셨지만, 엘리베이터를 다른 집이 쓰고 있어서 매트리스가 거의 한 시간 동안 밖에서 기다려야 했어요. 올라왔을 땐 물을 먹어서 묵직했어요.'],
+      ['Body', "There was no way we could sleep on them that night. Then the elderly lady next door saw us and brought over two electric fans. So we pointed the fans at the mattresses, laid out blankets on the living room floor, and all four of us slept there like we were camping. The boys thought it was the best night ever.", '그날 밤 그 위에서 잘 방법이 없었어요. 그런데 옆집 할머니가 저희를 보시고 선풍기 두 대를 가져다주셨어요. 그래서 매트리스에 선풍기를 틀어 놓고, 거실 바닥에 이불을 깔고 넷이서 캠핑하듯 잤어요. 아이들은 최고의 밤이라고 생각했어요.'],
+      ['Conclusion', "The mattresses dried in three days, but the best part was meeting our neighbor that way. Since then, she's been like a grandmother to the boys. Now I always check the weather before booking movers, though.", '매트리스는 사흘 만에 말랐지만, 제일 좋았던 건 그렇게 이웃을 알게 된 거예요. 그 뒤로 할머니는 아이들한테 친할머니 같은 분이 됐어요. 그래도 이제는 이삿짐센터 예약 전에 꼭 날씨를 확인해요.']
+    ],
+    v: [['moving day', '이사 날'], ['soaked', '흠뻑 젖은'], ['movers', '이삿짐센터 직원들'], ['in advance', '미리'], ['turn out to be', '알고 보니 ~이다'], ['rainy season', '장마'], ['there was no way', '~할 방법이 없었다'], ['bring over', '가져다주다'], ['point A at B', 'A를 B 쪽으로 향하게 하다'], ['lay out', '펼치다, 깔다'], ['dry', '마르다']]
+  }]
+},
+{
+  id: 'rp-restaurant', group: '롤플레이', icon: '🍽️', title: '레스토랑 예약 세트',
+  desc: '식당에 예약 문의(11) → 음식에 문제(12: 알레르기 재료, 정중한 항의와 대안) → 식당·배달 음식 관련 경험(13). 외식 돌발과 표현을 함께 써요.',
+  items: [{
+    t: 'RP11 질문', q: "I'd like to give you a situation and ask you to act it out. You want to have a special dinner at a restaurant. Call the restaurant and ask three or four questions to make a reservation.",
+    qk: '상황극을 해주세요. 식당에서 특별한 저녁을 먹으려고 합니다. 식당에 전화해서 예약을 위해 3~4가지 질문하세요.',
+    tip: '목적(아내 생일 서프라이즈)을 먼저 말해요. 룸·자리 → 아이 메뉴·알레르기 → 케이크·주차. 알레르기 질문이 12번 문제의 복선이 돼요.',
+    p: [
+      ['Opening', "Hi, is this Trattoria Olive? I'd like to make a reservation for this Friday at seven, for two adults and two kids. It's my wife's birthday, and I want to surprise her, so I have a few questions.", '안녕하세요, 트라토리아 올리브죠? 이번 금요일 7시에 어른 둘, 아이 둘로 예약하고 싶어요. 아내 생일이라 깜짝 파티를 하고 싶어서 몇 가지 여쭤볼게요.'],
+      ['Q1', "First, do you have a private room or a quiet table by the window? My boys can get a little loud, so a private room would be better for everyone. You have one small room left? Great, I'll take it.", '먼저 룸이나 창가 쪽 조용한 자리가 있나요? 아이들이 좀 시끄러울 수 있어서 룸이 모두에게 나을 것 같아요. 작은 룸이 하나 남았어요? 좋아요, 그걸로 할게요.'],
+      ['Q2', "Next, do you have a kids' menu? And this is important. My younger son is allergic to nuts. Can the kitchen make sure there are no nuts in his food? Okay, I'll remind the server too.", '다음으로 어린이 메뉴가 있나요? 그리고 이게 중요한데요. 작은아들이 견과류 알레르기가 있어요. 주방에서 아이 음식에 견과류가 안 들어가게 확실히 해주실 수 있을까요? 네, 서버분께도 다시 말씀드릴게요.'],
+      ['Q3', "Also, can I bring my own birthday cake, or is there a fee for that? Oh, you can prepare one with a candle for free? That's so nice. And is there parking nearby?", '그리고 생일 케이크를 가져가도 되나요, 아니면 비용이 있나요? 아, 초 꽂은 케이크를 무료로 준비해 주신다고요? 정말 친절하시네요. 근처에 주차할 곳도 있나요?'],
+      ['Wrap-up', "Perfect. Please put it under Hwanjun Kim. And if my wife calls for any reason, please don't mention the cake! Thank you so much.", '완벽해요. 김환준 이름으로 해주세요. 그리고 혹시 아내가 전화하더라도 케이크 얘기는 절대 하지 말아 주세요! 정말 감사합니다.']
+    ],
+    v: [['make a reservation', '예약하다'], ['private room', '룸, 별실'], ['by the window', '창가에'], ["kids' menu", '어린이 메뉴'], ['be allergic to', '~에 알레르기가 있다'], ['remind', '다시 알려주다, 상기시키다'], ['fee', '요금'], ['for free', '무료로'], ['nearby', '근처에'], ['mention', '언급하다']]
+  }, {
+    t: 'RP12 해결', q: "I'm sorry, but there is a problem you need to resolve. At the restaurant, you notice that your son's pasta has nuts in it, even though you told them about his allergy. Explain the problem to the staff and offer two or three alternatives.",
+    qk: '해결해야 할 문제가 있습니다. 식당에서 알레르기가 있다고 말했는데도 아들의 파스타에 견과류가 들어 있는 걸 발견했습니다. 직원에게 문제를 설명하고 2~3가지 대안을 제시하세요.',
+    tip: '대면 + 안전 문제라 단호하지만 정중하게. 사실(예약 때 말함) → 대안1(새로 조리 → 시간 걸림, 아이가 배고픔) → 대안2(견과류 없는 다른 메뉴 바로 + 그릇·도구 따로) → 생일 분위기 지키며 마무리.',
+    p: [
+      ['Opening', "Excuse me, I'm sorry to bother you, but there's a serious problem. I told you about my son's nut allergy when I booked, and I reminded the server too. But there are pine nuts in his pasta. Luckily, I noticed before he took a bite.", '실례합니다, 번거롭게 해서 죄송한데 심각한 문제가 있어요. 예약할 때 아들 견과류 알레르기를 말씀드렸고 서버분께도 다시 말했어요. 그런데 아이 파스타에 잣이 들어 있어요. 다행히 먹기 전에 발견했어요.'],
+      ['Suggestion 1', "Could the kitchen make a new one, completely from scratch, with a clean pan? Oh, it'll take about twenty minutes? Hmm, he's already starving, and everyone else is eating. That's a bit too long.", '주방에서 깨끗한 팬으로 처음부터 완전히 새로 만들어 주실 수 있을까요? 아, 20분쯤 걸린다고요? 음, 아이가 이미 배가 너무 고프고 다른 사람들은 다 먹고 있어서요. 좀 너무 길어요.'],
+      ['Suggestion 2', "Then how about this? Is there anything that's ready quickly and definitely nut-free? The margherita pizza? Great. Could the chef double-check every ingredient and use a separate cutting board? That would make me feel a lot better.", '그럼 이건 어떨까요? 빨리 나오고 확실히 견과류가 없는 메뉴가 있을까요? 마르게리타 피자요? 좋아요. 셰프님이 재료를 하나하나 다시 확인하고 도마도 따로 써주실 수 있을까요? 그러면 훨씬 안심이 될 것 같아요.'],
+      ['Wrap-up', "Thank you for apologizing and taking it seriously. I know mistakes happen. Let's just keep the birthday mood going. We're still having that cake, right?", '사과해 주시고 진지하게 받아들여 주셔서 감사해요. 실수는 생길 수 있죠. 생일 분위기는 계속 이어가요. 케이크는 그대로 나오는 거죠?']
+    ],
+    v: [['bother', '귀찮게 하다'], ['pine nut', '잣'], ['take a bite', '한 입 먹다'], ['from scratch', '처음부터'], ['starving', '몹시 배고픈'], ['nut-free', '견과류가 없는'], ['double-check', '다시 확인하다'], ['ingredient', '재료'], ['separate', '별도의'], ['cutting board', '도마'], ['take ~ seriously', '~을 진지하게 여기다'], ['mistakes happen', '실수는 생기기 마련이다']]
+  }, {
+    t: 'RP13 경험', q: 'That is the end of the situation. Have you ever had a problem with food you ordered, at a restaurant or through delivery? Tell me what happened and how you handled it.',
+    qk: '상황극이 끝났습니다. 식당이나 배달로 주문한 음식에 문제가 생긴 적이 있나요? 무슨 일이 있었고 어떻게 대처했나요?',
+    tip: '배경(월드컵 경기 날 치킨 배달) → 문제(다른 집 주문, 떡볶이 10인분) → 대처(가게에 전화, 진짜 주인 찾아주기) → 훈훈한 결말. 실수한 사람을 탓하지 않는 태도가 좋아요.',
+    p: [
+      ['MP', "Yes. Last year, during a big soccer match, the delivery we got wasn't ours at all. It was enough food for a whole team.", '네. 작년에 큰 축구 경기가 있던 날, 받은 배달 음식이 전혀 우리 게 아니었어요. 한 팀이 먹을 만큼의 양이었어요.'],
+      ['Body', "We'd ordered one fried chicken for the four of us to eat during the game. But when I opened the door, the delivery guy handed me three huge bags: two chickens, ten servings of tteokbokki, and a lot of soda. Before I could say anything, he ran to the elevator. It was a big game night, so he was clearly in a hurry.", '경기 보면서 넷이 먹으려고 치킨 한 마리를 시켰어요. 그런데 문을 열었더니 배달 기사님이 커다란 봉지 세 개를 건네줬어요. 치킨 두 마리, 떡볶이 10인분, 탄산음료가 잔뜩이었어요. 제가 말하기도 전에 엘리베이터로 뛰어가셨어요. 큰 경기 날이라 확실히 바쁘셨던 거죠.'],
+      ['Body', "I checked the receipt, and it was for unit 1102, the floor below us, with the same last number. So I called the restaurant and explained. While they sent our chicken, my sons and I carried the bags downstairs. The family there had a bunch of friends over, and they were wondering where their food was.", '영수증을 보니 우리 바로 아래층, 끝 번호가 같은 1102호 주문이었어요. 그래서 가게에 전화해서 설명했어요. 가게가 우리 치킨을 보내는 동안 아들들이랑 봉지를 들고 아래층에 내려갔어요. 그 집엔 친구들이 잔뜩 와 있었는데, 음식이 어디 갔나 궁금해하고 있었어요.'],
+      ['Conclusion', "They were so thankful that they gave the boys a whole box of tteokbokki. Our chicken came twenty minutes late, but nobody minded. Sometimes a mistake turns out better than the original plan.", '그분들이 너무 고마워하면서 아이들한테 떡볶이를 한 통 통째로 줬어요. 우리 치킨은 20분 늦게 왔지만 아무도 신경 안 썼어요. 가끔은 실수가 원래 계획보다 나은 결과가 되기도 해요.']
+    ],
+    v: [['soccer match', '축구 경기'], ['hand', '건네주다'], ['serving', '1인분'], ['before I could', '내가 ~하기도 전에'], ['clearly', '분명히'], ['in a hurry', '서두르는'], ['receipt', '영수증'], ['have ~ over', '~을 집에 초대하다'], ['thankful', '고마워하는'], ['mind', '신경 쓰다, 꺼리다'], ['turn out better', '더 좋게 되다']]
+  }]
+},
+{
+  id: 'rp-phone', group: '롤플레이', icon: '📱', title: '휴대폰 개통 세트',
+  desc: '대리점에서 휴대폰·요금제 문의(11) → 요금이 잘못 청구됨(12: 환불·요금제 변경 대안) → 요금·청구 문제 경험(13). 기술·휴대폰 돌발과 연결돼요.',
+  items: [{
+    t: 'RP11 질문', q: "I'd like to give you a situation and ask you to act it out. You want to buy a new phone. Go to a phone store and ask the salesperson three or four questions about the phone and the plans.",
+    qk: '상황극을 해주세요. 새 휴대폰을 사려고 합니다. 휴대폰 매장에 가서 직원에게 휴대폰과 요금제에 대해 3~4가지 질문하세요.',
+    tip: '누구를 위한 폰인지(큰아들의 첫 폰)를 밝히면 질문이 자연스러워요. 내구성·케이스 → 자녀 보호 기능 → 요금제·데이터 제한 → 위치 공유. 보안 담당 아빠다운 질문이 개성이에요.',
+    p: [
+      ['Opening', "Hi there. I'm looking for a phone for my son. He's eleven, and it's going to be his first phone, so he's very excited, and I'm a little nervous. Can I ask you a few questions?", '안녕하세요. 아들 휴대폰을 보러 왔어요. 열한 살인데 첫 휴대폰이라 아이는 엄청 신났고 저는 좀 긴장돼요. 몇 가지 여쭤봐도 될까요?'],
+      ['Q1', "First, which model is the most durable? To be honest, he drops everything. Does this one come with a case and a screen protector? It does? Great, that's a must.", '먼저 어떤 모델이 제일 튼튼한가요? 솔직히 아이가 뭐든 떨어뜨려요. 이건 케이스랑 보호 필름이 같이 오나요? 같이 온다고요? 좋아요, 그건 필수거든요.'],
+      ['Q2', "Next, what kind of parental controls does it have? I'd like to limit his screen time and block certain apps. Can I manage all of that from my own phone? Okay, that's exactly what I need.", '다음으로 자녀 보호 기능은 어떤 게 있나요? 사용 시간을 제한하고 특정 앱을 막고 싶어요. 그걸 전부 제 휴대폰으로 관리할 수 있나요? 네, 딱 제가 원하던 거예요.'],
+      ['Q3', "And what plans do you have for kids? I want a cheap one with a data limit, so he can't watch videos all day. Fifteen thousand won a month? That sounds reasonable. Does it include location sharing?", '그리고 아이들용 요금제는 뭐가 있나요? 하루 종일 영상을 못 보게 데이터 제한이 있는 싼 요금제를 원해요. 한 달에 만 오천 원이요? 적당하네요. 위치 공유도 포함되나요?'],
+      ['Wrap-up', "Perfect. One last thing. Please don't add any extra services I didn't ask for. Just the basic plan. Okay, let's go with that one. He's going to be thrilled.", '완벽해요. 마지막으로, 제가 요청하지 않은 부가서비스는 넣지 말아 주세요. 기본 요금제만요. 좋아요, 그걸로 할게요. 아이가 엄청 좋아하겠네요.']
+    ],
+    v: [['durable', '튼튼한, 내구성 있는'], ['come with', '~이 딸려 오다'], ['screen protector', '화면 보호 필름'], ['a must', '필수'], ['parental controls', '자녀 보호 기능'], ['limit', '제한하다'], ['screen time', '화면 사용 시간'], ['data limit', '데이터 제한'], ['reasonable', '적당한, 합리적인'], ['location sharing', '위치 공유'], ['go with', '~으로 정하다'], ['thrilled', '매우 기쁜']]
+  }, {
+    t: 'RP12 해결', q: "I'm sorry, but there is a problem you need to resolve. When you get the first bill, you see that you were charged for extra services that you did not sign up for. Call the store, explain the situation, and offer two or three alternatives.",
+    qk: '해결해야 할 문제가 있습니다. 첫 청구서를 받았는데 가입하지 않은 부가서비스 요금이 청구됐습니다. 매장에 전화해서 상황을 설명하고 2~3가지 대안을 제시하세요.',
+    tip: '전화 상황. 근거(매장에서 부가서비스 넣지 말라고 분명히 말함) → 대안1(즉시 해지 + 전액 환불 → 이번 달은 어렵다) → 대안2(다음 달 요금에서 차감 + 서면 확인 → YES).',
+    p: [
+      ['Opening', "Hi, this is Hwanjun Kim. I bought a phone for my son at your store last month, and I just got the first bill. There are two extra services on it, a video streaming service and phone insurance, and we never signed up for either of them. In fact, I specifically asked for no extra services.", '안녕하세요, 김환준입니다. 지난달 매장에서 아들 휴대폰을 샀는데 방금 첫 청구서를 받았어요. 영상 스트리밍 서비스랑 휴대폰 보험, 부가서비스가 두 개 들어 있는데 저희는 둘 다 가입한 적이 없어요. 오히려 부가서비스는 넣지 말아 달라고 분명히 말씀드렸고요.'],
+      ['Suggestion 1', "So first, could you cancel both services right away and refund the full amount? It's about twelve thousand won. Oh, you can cancel them, but this month's bill has already been processed? Hmm, I see.", '그래서 우선 두 서비스를 바로 해지하고 전액 환불해 주실 수 있을까요? 만 이천 원 정도예요. 아, 해지는 되는데 이번 달 청구는 이미 처리됐다고요? 음, 알겠습니다.'],
+      ['Suggestion 2', "Then how about taking the amount off next month's bill instead? That works for me, as long as it actually happens. Could you also send me a text confirming that both services are canceled and that the credit will be applied?", '그럼 대신 다음 달 요금에서 그 금액을 빼주시는 건 어때요? 실제로 처리만 된다면 저는 괜찮아요. 두 서비스가 해지됐고 금액이 차감될 거라는 확인 문자도 보내주실 수 있을까요?'],
+      ['Wrap-up', "Thank you for fixing it so quickly. I'll check next month's bill, just to be sure. And maybe remind your staff about it, because I'm guessing I'm not the only one.", '빨리 처리해 주셔서 감사해요. 확실히 하려고 다음 달 청구서를 확인해 볼게요. 그리고 아마 저만 그런 게 아닐 것 같으니 직원분들께도 한번 말씀해 주세요.']
+    ],
+    v: [['bill', '청구서'], ['extra service', '부가서비스'], ['sign up for', '~에 가입하다'], ['specifically', '분명히, 특별히'], ['cancel', '해지하다, 취소하다'], ['refund', '환불하다'], ['the full amount', '전액'], ['process', '처리하다'], ['take A off B', 'B에서 A를 빼다'], ['as long as', '~하기만 하면'], ['credit', '차감액, 크레디트'], ['apply', '적용하다']]
+  }, {
+    t: 'RP13 경험', q: 'That is the end of the situation. Have you ever had a problem with a bill or been charged more than you expected? Tell me what happened and how you handled it.',
+    qk: '상황극이 끝났습니다. 청구서 문제가 있었거나 예상보다 많은 요금이 나온 적이 있나요? 무슨 일이 있었고 어떻게 대처했나요?',
+    tip: '배경(신입 시절 첫 해외 출장) → 문제(데이터 로밍 요금 폭탄, 100만 원) → 대처(통신사에 사정 설명, 회사 규정 확인) → 교훈(지금은 출장 루틴의 첫 단계). 출장 서베이와 이어져요.',
+    p: [
+      ['MP', "Yes. On my very first business trip, about fifteen years ago, I came home to a phone bill of almost one million won.", '네. 15년 전쯤 첫 해외 출장에서 돌아왔더니 휴대폰 요금이 거의 100만 원 나와 있었어요.'],
+      ['Body', "I was a junior employee, and I went to a trade show in Las Vegas with my team. I didn't know anything about roaming. I used my phone just like I did in Korea. I checked maps, watched videos at the hotel, and sent photos to my family every day. Nobody had told me that data abroad was incredibly expensive back then.", '신입 때 팀이랑 라스베이거스 박람회에 갔어요. 로밍에 대해 아무것도 몰랐어요. 한국에서처럼 휴대폰을 썼죠. 지도 보고, 호텔에서 영상 보고, 매일 가족한테 사진을 보냈어요. 그땐 해외 데이터가 엄청 비싸다는 걸 아무도 말해주지 않았어요.'],
+      ['Body', "When the bill came, I honestly thought it was a mistake. My heart dropped when I realized it wasn't. So I called the phone company and explained that I was a first-time traveler and hadn't been warned. The agent was kind. She applied a daily roaming cap after the fact and reduced the bill to about two hundred thousand won.", '청구서가 왔을 때 솔직히 잘못 나온 줄 알았어요. 아니라는 걸 깨닫고 심장이 쿵 내려앉았죠. 그래서 통신사에 전화해서 처음 해외에 나간 거고 아무 안내도 못 받았다고 설명했어요. 상담원분이 친절하셨어요. 나중에라도 일일 로밍 요금 상한을 적용해서 20만 원 정도로 줄여주셨어요.'],
+      ['Conclusion', "It was still painful for a new employee, but I learned my lesson. Now, setting up roaming is the very first step of my business trip routine, and I explain it to every new person on my team.", '신입한텐 그래도 아픈 돈이었지만 교훈을 얻었어요. 지금은 로밍 설정이 제 출장 루틴의 첫 단계고, 팀에 새로 온 사람마다 꼭 설명해 줘요.']
+    ],
+    v: [['phone bill', '휴대폰 요금 청구서'], ['junior employee', '신입·하급 직원'], ['trade show', '박람회, 전시회'], ['roaming', '로밍'], ['abroad', '해외에서'], ['my heart dropped', '심장이 쿵 내려앉았다'], ['warn', '경고하다, 미리 알리다'], ['cap', '상한'], ['after the fact', '사후에, 일이 끝난 뒤에'], ['reduce', '줄이다'], ["learn one's lesson", '교훈을 얻다']]
+  }]
+},
+{
+  id: 'rp-bank', group: '롤플레이', icon: '🏦', title: '은행·환전 세트',
+  desc: '은행에 환전·여행 카드 문의(11) → 여행 중 카드 분실(12: 정지·재발급·송금 대안) → 물건을 잃어버린 경험(13). 은행 돌발, 해외여행 서베이와 연결돼요.',
+  items: [{
+    t: 'RP11 질문', q: "I'd like to give you a situation and ask you to act it out. You are going on a trip abroad and need to exchange money. Go to a bank and ask three or four questions about exchanging money and using your card overseas.",
+    qk: '상황극을 해주세요. 해외여행을 가서 환전이 필요합니다. 은행에 가서 환전과 해외 카드 사용에 대해 3~4가지 질문하세요.',
+    tip: '여행 정보(다음 달 가족 일본 여행)부터. 환율·수수료 → 현금은 얼마나 → 해외 결제 카드 → 분실 시 대처. 마지막 질문이 12번 문제의 복선이에요.',
+    p: [
+      ['Opening', "Hello. My family is going to Osaka next month for five days, and I'd like to exchange some money. I also have a few questions about using my card in Japan.", '안녕하세요. 다음 달에 가족이 5일 동안 오사카에 가는데 환전을 좀 하고 싶어요. 일본에서 카드 쓰는 것도 몇 가지 여쭤볼게요.'],
+      ['Q1', "First, what's today's exchange rate for yen, and is there a fee? Oh, I can get a discount on the fee if I exchange through your app first and pick it up here? That's good to know.", '먼저 오늘 엔화 환율이 얼마고 수수료가 있나요? 아, 앱으로 먼저 환전 신청하고 여기서 찾으면 수수료 할인이 된다고요? 좋은 정보네요.'],
+      ['Q2', "Next, how much cash do people usually take to Japan these days? I've heard a lot of small shops still only take cash. About fifty thousand yen for a family of four? Okay, that sounds about right.", '다음으로 요즘 일본엔 현금을 보통 얼마나 가져가나요? 작은 가게들은 아직 현금만 받는 데가 많다고 들었어요. 4인 가족이면 5만 엔 정도요? 네, 그 정도면 적당하겠네요.'],
+      ['Q3', "And what about cards? Do you have a travel card with no foreign transaction fees? And if I lose my card while I'm there, what should I do? Is there a 24-hour number I can call?", '그리고 카드는요? 해외 결제 수수료가 없는 여행 카드가 있나요? 그리고 거기서 카드를 잃어버리면 어떻게 해야 하나요? 24시간 전화할 수 있는 번호가 있나요?'],
+      ['Wrap-up', "Great. Then I'll sign up for the travel card today and exchange fifty thousand yen through the app. Could you write the emergency number on this card for me? Thank you so much.", '좋아요. 그럼 오늘 여행 카드를 신청하고 앱으로 5만 엔을 환전할게요. 긴급 번호를 이 카드에 좀 적어주시겠어요? 정말 감사합니다.']
+    ],
+    v: [['exchange money', '환전하다'], ['exchange rate', '환율'], ['fee', '수수료'], ['pick ~ up', '~을 찾아가다'], ['good to know', '알아두면 좋은'], ['take cash', '현금을 받다'], ['about right', '대략 맞는, 적당한'], ['foreign transaction fee', '해외 결제 수수료'], ['24-hour', '24시간 운영하는'], ['sign up for', '~을 신청하다'], ['emergency number', '긴급 연락처']]
+  }, {
+    t: 'RP12 해결', q: "I'm sorry, but there is a problem you need to resolve. While you are on your trip, you realize that your wallet with your bank card is missing. Call the bank, explain the situation, and offer two or three alternatives.",
+    qk: '해결해야 할 문제가 있습니다. 여행 중에 은행 카드가 든 지갑이 없어진 걸 알았습니다. 은행에 전화해서 상황을 설명하고 2~3가지 대안을 제시하세요.',
+    tip: '긴급 전화. 상황(어제 저녁 이후 지갑 없음) → 즉시 정지 요청 → 대안1(현지로 새 카드 배송 → 일주일 걸림 NO) → 대안2(아내 카드 한도 상향 + 내 계좌에서 이체 → YES). 침착한 톤이 점수를 올려요.',
+    p: [
+      ['Opening', "Hello, I'm calling from Osaka. I think my wallet was stolen, or maybe I lost it on the subway. My bank card was in it, so first, could you block the card right away? My name is Hwanjun Kim. Okay, it's blocked? Thank you. Has anyone used it since yesterday evening? No? What a relief.", '여보세요, 오사카에서 전화드려요. 지갑을 도둑맞았거나 지하철에서 잃어버린 것 같아요. 은행 카드가 그 안에 있어서, 먼저 카드를 바로 정지해 주시겠어요? 김환준입니다. 정지됐어요? 감사합니다. 어제 저녁 이후로 누가 쓴 내역이 있나요? 없어요? 정말 다행이네요.'],
+      ['Suggestion 1', "Now, we still have three days left here, and most of our cash was in that wallet. Could you send a new card to my hotel in Japan? Oh, it would take about a week? That's no good. We'll be back home by then.", '이제 여기서 사흘이 더 남았는데 현금 대부분이 그 지갑에 있었어요. 일본에 있는 호텔로 새 카드를 보내주실 수 있나요? 아, 일주일 정도 걸린다고요? 그건 안 되겠네요. 그때면 이미 집에 와 있을 거예요.'],
+      ['Suggestion 2', "Then how about this? My wife has a card from your bank too, and it's with her. Could you raise her card's overseas spending limit for this week? And could I transfer money from my account to hers through the app, even though my card is blocked? I can? Perfect, that solves everything.", '그럼 이건 어떨까요? 아내도 이 은행 카드가 있고 지금 아내가 갖고 있어요. 이번 주만 아내 카드의 해외 사용 한도를 올려주실 수 있을까요? 그리고 제 카드는 정지됐지만 앱으로 제 계좌에서 아내 계좌로 이체할 수 있나요? 된다고요? 완벽해요, 다 해결됐네요.'],
+      ['Wrap-up', "Thank you for being so calm and helpful. Please send the new card to my home address in Seoul. I'll pick it up when we're back. And I'll file a police report here, just in case.", '침착하게 도와주셔서 감사해요. 새 카드는 서울 집 주소로 보내주세요. 돌아가서 받을게요. 그리고 혹시 모르니 여기서 경찰에 분실 신고도 할게요.']
+    ],
+    v: [['block', '정지하다, 막다'], ['what a relief', '정말 다행이다'], ['have ~ left', '~이 남아 있다'], ["that's no good", '그건 안 되겠다'], ['by then', '그때쯤이면'], ['raise', '올리다'], ['spending limit', '사용 한도'], ['transfer', '이체하다'], ['account', '계좌'], ['solve', '해결하다'], ['file a police report', '경찰에 신고하다'], ['just in case', '혹시 모르니까']]
+  }, {
+    t: 'RP13 경험', q: 'That is the end of the situation. Have you ever lost something important? Tell me what happened and how you got it back, or what you did.',
+    qk: '상황극이 끝났습니다. 중요한 물건을 잃어버린 적이 있나요? 무슨 일이 있었고, 어떻게 되찾았는지 또는 어떻게 했는지 말해주세요.',
+    tip: '배경(회식 후 택시) → 문제(지갑 분실, 신분증·카드·아들 사진) → 대처(카드 정지, 영수증의 택시 번호) → 반전(기사님이 집 앞까지). 아들들 사진이라는 감정 포인트를 넣어요.',
+    p: [
+      ['MP', "Yes. About two years ago, I left my wallet in a taxi after a late company dinner, and I got it back in a way I never expected.", '네. 2년 전쯤 늦은 회식 후에 택시에 지갑을 두고 내렸는데, 전혀 예상 못 한 방식으로 되찾았어요.'],
+      ['Body', "I was tired and paid with my phone, so I didn't notice anything until the next morning. My ID, all my cards, and a small photo of my boys when they were babies were in it. The cards I could replace, but that photo was the only copy I had in my wallet, and it really upset me.", '피곤해서 휴대폰으로 결제했기 때문에 다음 날 아침까지 아무것도 몰랐어요. 신분증, 카드 전부, 그리고 아들들 아기 때 작은 사진이 들어 있었어요. 카드는 재발급하면 되지만, 그 사진은 지갑에 넣어 다니던 유일한 거라 정말 속상했어요.'],
+      ['Body', "First, I blocked all my cards through the apps. Then I checked my payment history and found the taxi company's number on the digital receipt. I called them, and an hour later, the driver called me back. He'd found the wallet under the seat. He said he lived near my neighborhood and offered to drop it off after his shift.", '먼저 앱으로 카드를 다 정지했어요. 그다음 결제 내역을 확인해서 전자 영수증에서 택시 회사 번호를 찾았어요. 전화했더니 한 시간 뒤에 기사님이 다시 전화를 주셨어요. 좌석 밑에서 지갑을 찾으셨대요. 저희 동네 근처에 사신다며 근무 끝나고 가져다주겠다고 하셨어요.'],
+      ['Conclusion', "That evening, he brought it right to my door, with everything still in it. I tried to give him money, but he refused, so my sons gave him a thank-you card they drew. I still think about that driver whenever I take a taxi.", '그날 저녁 기사님이 모든 게 그대로 든 지갑을 집 앞까지 가져다주셨어요. 사례하려 했지만 거절하셔서 아들들이 직접 그린 감사 카드를 드렸어요. 지금도 택시를 탈 때마다 그 기사님 생각이 나요.']
+    ],
+    v: [['company dinner', '회식'], ['get ~ back', '~을 되찾다'], ['notice', '알아차리다'], ['ID', '신분증'], ['replace', '재발급하다, 교체하다'], ['upset', '속상하게 하다'], ['payment history', '결제 내역'], ['call ~ back', '~에게 다시 전화하다'], ['drop ~ off', '~을 갖다 주다'], ['shift', '근무 시간'], ['refuse', '거절하다']]
+  }]
+},
+{
+  id: 'rp-delivery', group: '롤플레이', icon: '📦', title: '택배 보내기 세트',
+  desc: '우체국에 해외 택배 문의(11) → 받은 사람이 파손됐다고 연락(12: 보상·재발송 대안) → 배송 관련 경험(13). 택배·우체국 돌발과 소재를 공유해요.',
+  items: [{
+    t: 'RP11 질문', q: "I'd like to give you a situation and ask you to act it out. You want to send a package to someone in another country. Call the post office and ask three or four questions about sending it.",
+    qk: '상황극을 해주세요. 다른 나라에 있는 사람에게 소포를 보내려고 합니다. 우체국에 전화해서 발송에 대해 3~4가지 질문하세요.',
+    tip: '누구에게 무엇을(캐나다 처이모께 명절 선물) 먼저. 음식 발송 가능 여부 → 배송 기간·요금 → 추적·보험. 보험 질문이 12번 파손 문제의 복선이에요.',
+    p: [
+      ['Opening', "Hello, I'd like to send a package to Canada. My wife's aunt lives in Toronto, and we want to send her a Chuseok gift. Could I ask a few questions first?", '안녕하세요, 캐나다로 소포를 보내려고 해요. 아내 이모님이 토론토에 사시는데 추석 선물을 보내드리려고요. 먼저 몇 가지 여쭤봐도 될까요?'],
+      ['Q1', "First, can I send Korean food? It's some dried seaweed, a jar of homemade red pepper paste, and some ginseng tea. Oh, the paste needs to be sealed and in its original container? Okay, I'll make sure it is.", '먼저 한국 음식을 보낼 수 있나요? 김이랑 집에서 담근 고추장 한 병, 인삼차예요. 아, 고추장은 밀봉해서 원래 용기에 담아야 한다고요? 네, 꼭 그렇게 할게요.'],
+      ['Q2', "Next, how long does it take, and how much does it cost? It's about five kilograms. Express mail takes about a week and costs around a hundred thousand won? That's a bit pricey, but it's worth it to get there before the holiday.", '다음으로 얼마나 걸리고 얼마인가요? 5kg 정도예요. EMS로 일주일쯤 걸리고 10만 원 정도라고요? 좀 비싸지만 명절 전에 도착하려면 그만한 가치가 있죠.'],
+      ['Q3', "And can I track the package online? Also, since there's a glass jar inside, do you offer insurance in case something breaks? It's only a few thousand won extra? Then I'll definitely add it.", '그리고 온라인으로 배송 조회가 되나요? 또 안에 유리병이 있어서 그런데, 뭔가 깨질 경우를 위한 보험이 있나요? 몇천 원만 더 내면 된다고요? 그럼 꼭 추가할게요.'],
+      ['Wrap-up', "Great, thank you. I'll bring it in tomorrow morning. Do you have boxes there, or should I bring my own? You sell them there? Perfect. See you tomorrow.", '좋아요, 감사합니다. 내일 아침에 가져갈게요. 거기 상자가 있나요, 아니면 제가 가져가야 하나요? 우체국에서 판다고요? 완벽해요. 내일 뵐게요.']
+    ],
+    v: [['package', '소포, 택배'], ['dried seaweed', '김'], ['jar', '병, 단지'], ['homemade', '집에서 만든'], ['sealed', '밀봉된'], ['container', '용기'], ['express mail', '특급 우편, EMS'], ['pricey', '비싼'], ['worth it', '그만한 가치가 있는'], ['track', '추적하다, 조회하다'], ['insurance', '보험']]
+  }, {
+    t: 'RP12 해결', q: "I'm sorry, but there is a problem you need to resolve. A week later, the person who received your package calls and says that the box was damaged and something inside was broken. Call the post office, explain the problem, and offer two or three alternatives.",
+    qk: '해결해야 할 문제가 있습니다. 일주일 뒤, 소포를 받은 분이 상자가 찌그러지고 안에 든 게 깨졌다고 연락했습니다. 우체국에 전화해서 문제를 설명하고 2~3가지 대안을 제시하세요.',
+    tip: '증거(이모님이 보낸 사진, 보험 가입 영수증) → 대안1(같은 물건 재발송 무료 → 규정상 불가) → 대안2(보험 보상 청구 + 절차 안내 → YES). 이미 보험을 든 게 협상 카드예요.',
+    p: [
+      ['Opening', "Hello, I sent a package to Toronto last week, and the receiver just called me. The box arrived crushed on one side, and the jar of red pepper paste inside was broken. It got all over the other gifts too. She sent me photos, so I can show you.", '안녕하세요, 지난주에 토론토로 소포를 보냈는데 받는 분이 방금 전화하셨어요. 상자 한쪽이 찌그러진 채로 도착했고 안에 든 고추장 병이 깨졌대요. 다른 선물에도 다 묻었고요. 사진을 보내주셔서 보여드릴 수 있어요.'],
+      ['Suggestion 1', "I packed it really carefully with bubble wrap, and your staff checked it. So could you resend the same items for free? Oh, you can't resend items that we bought ourselves? Hmm, I see.", '뽁뽁이로 정말 꼼꼼하게 포장했고 직원분도 확인하셨어요. 그러니 같은 물건을 무료로 다시 보내주실 수 있을까요? 아, 저희가 직접 산 물건은 재발송이 안 된다고요? 음, 알겠습니다.'],
+      ['Suggestion 2', "Then what about the insurance? I paid for it when I sent the package. I have the receipt right here. Could I file a claim for the broken items and the shipping cost? You'll need the photos and the receipt? No problem. I'll email them today.", '그럼 보험은요? 소포 보낼 때 보험료를 냈어요. 영수증이 여기 있어요. 깨진 물건이랑 배송비에 대해 보상 청구를 할 수 있을까요? 사진이랑 영수증이 필요하다고요? 문제없어요. 오늘 이메일로 보낼게요.'],
+      ['Wrap-up', "Thank you. How long does the claim usually take? About two weeks? That's fine. In the meantime, I'll send her a new jar, and this time I'm wrapping it like a bomb.", '감사합니다. 보상 처리는 보통 얼마나 걸리나요? 2주 정도요? 괜찮아요. 그동안 새 고추장을 다시 보내드릴 건데, 이번엔 폭탄 싸듯이 포장할 거예요.']
+    ],
+    v: [['receiver', '받는 사람'], ['crushed', '찌그러진'], ['get all over', '~에 온통 묻다'], ['pack', '포장하다'], ['bubble wrap', '뽁뽁이, 에어캡'], ['resend', '다시 보내다'], ['file a claim', '보상을 청구하다'], ['shipping cost', '배송비'], ['in the meantime', '그동안'], ['wrap', '싸다, 포장하다']]
+  }, {
+    t: 'RP13 경험', q: 'That is the end of the situation. Have you ever had a problem with something you sent or received? Tell me what happened and how it was resolved.',
+    qk: '상황극이 끝났습니다. 보내거나 받은 물건에 문제가 생긴 적이 있나요? 무슨 일이 있었고 어떻게 해결됐나요?',
+    tip: '배경(큰아들 생일 선물 레고) → 문제(태풍으로 배송 지연, 생일날 빈손) → 대처(직접 그린 쿠폰으로 임시 선물) → 결말(이틀 뒤 도착, 쿠폰이 더 인기). 아빠다운 재치가 포인트예요.',
+    p: [
+      ['MP', "Yes. Last year, my older son's birthday present got stuck because of a typhoon, and I had to come up with a plan B the night before his birthday.", '네. 작년에 큰아들 생일 선물이 태풍 때문에 묶여서, 생일 전날 밤에 플랜 B를 짜야 했어요.'],
+      ['Body', "He'd been asking for a big Lego space station for months, so I ordered it online ten days early, to be safe. But a typhoon hit the south coast, and the delivery center was closed for days. The tracking page just said, Delayed, for a week. The night before his birthday, I realized it wasn't going to make it.", '아이가 몇 달 동안 큰 레고 우주정거장을 사달라고 해서, 안전하게 열흘 일찍 온라인으로 주문했어요. 그런데 남해안에 태풍이 와서 물류센터가 며칠 동안 문을 닫았어요. 배송 조회 페이지엔 일주일 내내 지연이라고만 떠 있었어요. 생일 전날 밤에 못 오겠구나 깨달았죠.'],
+      ['Body', "So I took a piece of paper and made a coupon. I drew a rocket on it and wrote, This coupon can be exchanged for one space station, coming soon. I also added, Bonus: Dad builds it with you. In the morning, I gave it to him with a cake and explained what happened.", '그래서 종이를 한 장 꺼내 쿠폰을 만들었어요. 로켓을 그리고 이 쿠폰은 우주정거장 하나와 교환할 수 있음, 곧 도착이라고 썼어요. 보너스: 아빠가 같이 조립해 줌도 덧붙였고요. 아침에 케이크랑 같이 주면서 어떻게 된 건지 설명했어요.'],
+      ['Conclusion', "The Lego arrived two days later, and we built it together all weekend. Funny thing is, he kept the coupon. It's still pinned on the wall above his desk.", '레고는 이틀 뒤에 왔고, 주말 내내 같이 조립했어요. 웃긴 건 아이가 그 쿠폰을 버리지 않았다는 거예요. 아직도 책상 위 벽에 꽂혀 있어요.']
+    ],
+    v: [['get stuck', '묶이다, 꼼짝 못 하다'], ['typhoon', '태풍'], ['come up with', '생각해 내다'], ['plan B', '대안, 차선책'], ['to be safe', '안전하게, 만약을 위해'], ['delivery center', '물류센터'], ['delayed', '지연된'], ['make it', '제시간에 도착하다'], ['be exchanged for', '~와 교환되다'], ['coming soon', '곧 도착'], ['pin', '(핀으로) 꽂다']]
+  }]
+},
+{
+  id: 'rp-movie', group: '롤플레이', icon: '🎬', title: '영화 예매 세트',
+  desc: '극장에 표 문의(11) → 날짜를 잘못 예매(12: 교환·다른 상영관·환불 대안) → 예약 실수 경험(13). 영화 서베이를 골랐다면 꼭 준비하세요.',
+  items: [{
+    t: 'RP11 질문', q: "I'd like to give you a situation and ask you to act it out. You want to see a movie with your family this weekend. Call the movie theater and ask three or four questions about the movie and tickets.",
+    qk: '상황극을 해주세요. 이번 주말에 가족과 영화를 보려고 합니다. 극장에 전화해서 영화와 표에 대해 3~4가지 질문하세요.',
+    tip: '누구와 무엇을(가족, 애니메이션 신작) 먼저. 상영 시간 → 연석 → 어린이 요금·할인 → 특별관(4DX)과 간식. 아이 나이(9살)를 넣으면 관람 등급 질문이 자연스러워요.',
+    p: [
+      ['Opening', "Hi, I'd like to ask about the new animated movie, the one about the dragon. I'm planning to take my wife and my two boys this Saturday, and I have a few questions.", '안녕하세요, 용이 나오는 새 애니메이션에 대해 여쭤보려고요. 이번 토요일에 아내랑 두 아들을 데려가려고 하는데 몇 가지 궁금한 게 있어요.'],
+      ['Q1', "First, what times is it showing on Saturday afternoon? Two fifteen and four forty? Two fifteen would be perfect, because my younger son gets sleepy later in the day.", '먼저 토요일 오후엔 몇 시에 상영하나요? 2시 15분이랑 4시 40분이요? 2시 15분이 딱 좋겠네요. 작은아이가 늦은 오후엔 졸려 하거든요.'],
+      ['Q2', "Are there still four seats together, somewhere in the middle? My boys always fight if they can't sit next to each other. Row G? Great. And do you have a discount for kids? Both of them are under thirteen.", '중간쯤에 네 자리 붙어 있는 게 아직 있나요? 아이들은 나란히 못 앉으면 꼭 싸워요. G열이요? 좋아요. 그리고 어린이 할인이 있나요? 둘 다 열세 살 미만이에요.'],
+      ['Q3', "One more thing. Is it also showing in 4DX, with the moving seats? My older son would love that. But is it too intense for a nine-year-old? Okay, I'll check the age rating. And is there a family combo with popcorn and drinks?", '하나 더요. 의자가 움직이는 4DX로도 상영하나요? 큰아이가 정말 좋아할 거예요. 그런데 아홉 살한테 너무 자극적이진 않을까요? 네, 관람 등급을 확인해 볼게요. 그리고 팝콘이랑 음료가 있는 가족 세트가 있나요?'],
+      ['Wrap-up', "Perfect, thank you. I'll book the two fifteen show in the regular theater online now, with the family combo. See you on Saturday!", '완벽해요, 감사합니다. 지금 온라인으로 일반관 2시 15분 상영에 가족 세트까지 예매할게요. 토요일에 봬요!']
+    ],
+    v: [['animated movie', '애니메이션 영화'], ['show', '상영하다; 상영'], ['get sleepy', '졸리다'], ['seats together', '붙어 있는 좌석'], ['next to each other', '나란히'], ['row', '(좌석의) 열'], ['discount', '할인'], ['under thirteen', '열세 살 미만'], ['intense', '강렬한, 자극적인'], ['age rating', '관람 등급'], ['combo', '세트 메뉴']]
+  }, {
+    t: 'RP12 해결', q: "I'm sorry, but there is a problem you need to resolve. When you arrive at the theater with your family, you find out that you booked the tickets for the wrong day, and the show is sold out. Explain the situation to the staff and offer two or three alternatives.",
+    qk: '해결해야 할 문제가 있습니다. 가족과 극장에 도착했는데 표를 다른 날짜로 잘못 예매했고 상영은 매진입니다. 직원에게 상황을 설명하고 2~3가지 대안을 제시하세요.',
+    tip: '내 실수라 인정하고 부탁하는 톤. 상황(일요일로 잘못 예매) → 대안1(오늘 같은 회차 → 매진) → 대안2(4시 40분 4DX로 교환 + 차액 지불 → YES) → 대안3(안 되면 내일 표 유지). 아이들 실망이라는 감정 근거를 넣어요.',
+    p: [
+      ['Opening', "Hi, excuse me. I'm a little embarrassed, but I think I made a mistake. I booked four tickets for the two fifteen show, but I just noticed that they're for tomorrow, Sunday, not today. My boys have been excited about this movie all week.", '저, 실례합니다. 좀 창피한데 제가 실수한 것 같아요. 2시 15분 상영으로 네 장을 예매했는데, 지금 보니 오늘이 아니라 내일 일요일 표네요. 아이들이 일주일 내내 이 영화만 기다렸거든요.'],
+      ['Suggestion 1', "Is there any way you could switch them to today's two fifteen show? Even if the seats aren't together? Oh, it's completely sold out? No seats at all? Okay, I understand.", '혹시 오늘 2시 15분 상영으로 바꿔주실 방법이 있을까요? 자리가 떨어져 있어도 괜찮아요. 아, 완전히 매진이라고요? 한 자리도 없어요? 네, 알겠습니다.'],
+      ['Suggestion 2', "Then what about the four forty show in 4DX? Are there four seats left? There are, but in the second row? That's fine. Could you exchange my tickets for those? I'm happy to pay the difference. My older son actually wanted 4DX anyway.", '그럼 4시 40분 4DX는요? 네 자리 남았나요? 있는데 두 번째 줄이라고요? 괜찮아요. 제 표를 그걸로 교환해 주실 수 있을까요? 차액은 기꺼이 낼게요. 사실 큰아이는 어차피 4DX를 보고 싶어 했어요.'],
+      ['Wrap-up', "Thank you so much. You just saved our Saturday. We'll go get some lunch and come back at four thirty. Boys, good news!", '정말 감사합니다. 덕분에 토요일을 살렸어요. 점심 먹고 4시 반에 다시 올게요. 얘들아, 좋은 소식이야!']
+    ],
+    v: [['embarrassed', '창피한'], ['make a mistake', '실수하다'], ['is there any way', '혹시 ~할 방법이 있을까요'], ['switch A to B', 'A를 B로 바꾸다'], ['sold out', '매진된'], ['seats left', '남은 좌석'], ['exchange A for B', 'A를 B로 교환하다'], ['pay the difference', '차액을 내다'], ['anyway', '어차피'], ['save', '살리다, 구하다']]
+  }, {
+    t: 'RP13 경험', q: 'That is the end of the situation. Have you ever made a mistake when booking or reserving something? Tell me what happened and how you dealt with it.',
+    qk: '상황극이 끝났습니다. 무언가를 예약하다가 실수한 적이 있나요? 무슨 일이 있었고 어떻게 대처했나요?',
+    tip: '배경(캠핑장 예약) → 실수(다음 달 같은 주말로 예약) → 위기(도착하니 다른 가족 텐트) → 해결(관리인 할아버지의 빈 자리, 개울가) → 교훈(예약 확인 두 번). 캠핑 서베이와 이어져요.',
+    p: [
+      ['MP', "Yes. Last summer, I booked a campsite for the wrong month, and I only found out when we got there and another family was already in our spot.", '네. 작년 여름에 캠핑장을 엉뚱한 달로 예약했는데, 도착해서 다른 가족이 이미 우리 자리에 있는 걸 보고서야 알았어요.'],
+      ['Body', "It was a popular campsite in Gapyeong, and bookings open exactly one month ahead at ten a.m. I was so focused on clicking fast that I picked the same weekend, but in the next month. Two hours of driving later, the boys jumped out of the car, and there was a huge tent on site number seven.", '가평의 인기 캠핑장이었는데, 예약이 딱 한 달 전 오전 10시에 열려요. 빨리 누르는 데만 집중하다가 같은 주말이긴 한데 다음 달을 골랐어요. 두 시간을 운전해서 도착했더니 아이들이 차에서 뛰어내렸는데, 7번 자리엔 커다란 텐트가 쳐져 있었어요.'],
+      ['Body', "I checked my phone, and my heart dropped. I walked to the office, ready to apologize and drive home. But the owner, an old man, just laughed and said this happens every summer. He said there was one small site by the stream that he didn't usually rent out, because it had no electricity. We took it right away.", '휴대폰을 확인하고 심장이 쿵 내려앉았어요. 사과하고 그냥 집에 갈 생각으로 관리실에 갔어요. 그런데 주인 할아버지가 웃으시면서 여름마다 이런 일이 있다고 하셨어요. 전기가 안 들어와서 평소엔 안 빌려주는 개울가 작은 자리가 하나 있다고 하셨죠. 바로 그 자리로 했어요.'],
+      ['Conclusion', "It turned out to be the best spot there. The boys played in the stream all day. Now I check every booking twice, but honestly, that mistake gave us one of our best camping trips.", '알고 보니 거기서 제일 좋은 자리였어요. 아이들은 하루 종일 개울에서 놀았어요. 이제는 예약을 두 번씩 확인하지만, 솔직히 그 실수 덕분에 최고의 캠핑 중 하나를 했어요.']
+    ],
+    v: [['campsite', '캠핑장'], ['find out', '알게 되다'], ['spot', '자리'], ['ahead', '미리, 앞서'], ['be focused on', '~에 집중하다'], ['site', '(캠핑장) 사이트, 자리'], ['my heart dropped', '심장이 쿵 내려앉았다'], ['rent out', '빌려주다, 임대하다'], ['stream', '개울'], ['right away', '바로'], ['turn out to be', '알고 보니 ~이다']]
+  }]
+},
+{
   id: 'rp-eva', group: '롤플레이', icon: '🙋', title: 'Eva에게 질문하기',
   desc: '"저도 ~해요. 저에게 질문해 보세요" 유형. 11번 또는 콤보 중간에 나와요. 질문 사이사이 내 의견을 한 줄씩 넣으면 일방적인 나열이 되지 않아요.',
   items: [{
@@ -1763,6 +1997,30 @@ window.TOPICS = [
       ['Wrap-up', "Lastly, is there any place you'd recommend for my next trip? I'm thinking somewhere in Europe, but I'm open to anything. Thanks so much!", '마지막으로 제 다음 여행지로 추천해 주실 곳 있어요? 유럽 쪽을 생각 중인데, 어디든 열려 있어요. 정말 감사해요!']
     ],
     v: [["the best place you've ever been", '가본 곳 중 최고의 장소'], ['scenery', '풍경'], ['travel solo', '혼자 여행하다'], ['once in a while', '가끔'], ['plan every detail', '하나하나 다 계획하다'], ['go with the flow', '흘러가는 대로 하다'], ['a huge planner', '엄청난 계획형'], ["I'm open to anything", '뭐든 열려 있어요']]
+  }, {
+    t: 'RP11 질문', q: 'I have a pet dog at home. Ask me three or four questions about my dog.',
+    qk: '저는 집에서 강아지를 키워요. 제 강아지에 대해 3~4가지 질문해 보세요.',
+    tip: '내 경험(부모님 댁 뭉치)을 한 줄 섞으면 공감형 질문이 돼요. 생김새·나이 → 성격·버릇 → 산책·돌봄 루틴 → 사진 요청으로 마무리.',
+    p: [
+      ['Opening', "Oh, you have a dog? I love dogs! My parents have a little Pomeranian named Mungchi, so I'm really curious about yours.", '아, 강아지 키우세요? 저 강아지 정말 좋아해요! 부모님 댁에 뭉치라는 작은 포메라니안이 있어서 당신 강아지가 정말 궁금해요.'],
+      ['Q1', "First of all, what kind of dog is it, and how old is it? Is it a big dog or a small one? And what's its name? I always like hearing the story behind a pet's name.", '우선 어떤 종이고 몇 살이에요? 큰 개예요, 작은 개예요? 이름은 뭐예요? 반려동물 이름에 얽힌 이야기를 듣는 걸 좋아하거든요.'],
+      ['Q2', "What's its personality like? Is it calm, or full of energy? Mungchi barks at every delivery person, so I'm wondering if your dog has any funny habits too.", '성격은 어때요? 차분한 편이에요, 에너지가 넘쳐요? 뭉치는 택배 기사님만 보면 짖어서, 당신 강아지도 웃긴 버릇이 있는지 궁금해요.'],
+      ['Q3', "And who takes care of it day to day? How often do you walk it, and where do you usually go? Do you have a favorite park nearby?", '그리고 평소에 누가 돌봐요? 산책은 얼마나 자주, 보통 어디로 가요? 근처에 좋아하는 공원이 있어요?'],
+      ['Wrap-up', "Last question. Do you have a picture of your dog? I'd love to see it. And next time, I'll show you a picture of Mungchi too.", '마지막 질문이요. 강아지 사진 있어요? 꼭 보고 싶어요. 다음엔 저도 뭉치 사진 보여드릴게요.']
+    ],
+    v: [['curious about', '~이 궁금한'], ['first of all', '우선'], ['the story behind', '~에 얽힌 이야기'], ['personality', '성격'], ['full of energy', '에너지가 넘치는'], ['bark at', '~을 보고 짖다'], ['habit', '버릇, 습관'], ['day to day', '평소에, 매일매일'], ["I'd love to", '꼭 ~하고 싶다']]
+  }, {
+    t: 'RP11 질문', q: 'I enjoy cooking at home. Ask me three or four questions about my cooking.',
+    qk: '저는 집에서 요리하는 걸 즐겨요. 제 요리에 대해 3~4가지 질문해 보세요.',
+    tip: '나도 요리한다(김치볶음밥)는 공통점으로 시작. 잘하는 요리 → 배운 계기 → 요리 루틴(장보기·누구와) → 실패담 요청. 실패담을 묻는 질문이 대화를 재밌게 만들어요.',
+    p: [
+      ['Opening', "Oh, you like cooking too? That's great. I cook for my family on weekends, but I only have a few dishes I'm really good at, so I'd love to hear about yours.", '아, 당신도 요리 좋아하세요? 좋네요. 저도 주말엔 가족을 위해 요리하는데, 정말 잘하는 요리는 몇 개 안 돼서 당신 요리 얘기가 듣고 싶어요.'],
+      ['Q1', "First, what's your specialty? What's the one dish your friends or family always ask you to make? Mine is kimchi fried rice, which is pretty basic, so I'm curious what yours is.", '먼저 특기 요리가 뭐예요? 친구나 가족이 늘 만들어 달라고 하는 요리가 있어요? 제 건 김치볶음밥인데 꽤 기본적인 거라 당신 건 뭔지 궁금해요.'],
+      ['Q2', "How did you learn to cook? Did someone teach you, like your mom, or did you learn from videos and cookbooks?", '요리는 어떻게 배웠어요? 엄마 같은 누군가가 가르쳐 줬어요, 아니면 영상이나 요리책으로 배웠어요?'],
+      ['Q3', "And how often do you cook? Do you plan your meals for the week and go grocery shopping, or do you just make something with whatever's in the fridge?", '그리고 얼마나 자주 요리해요? 일주일 식단을 짜서 장을 보는 편이에요, 아니면 냉장고에 있는 걸로 그냥 만드는 편이에요?'],
+      ['Wrap-up', "Okay, last one, and this is my favorite question. What's the biggest cooking disaster you've ever had? I once set off the smoke alarm making galbi for my parents, so I promise I won't laugh.", '좋아요, 마지막이자 제가 제일 좋아하는 질문이에요. 지금까지 가장 크게 망한 요리는 뭐예요? 저는 부모님께 갈비 해드리다가 화재 경보기를 울린 적이 있어서, 절대 안 웃겠다고 약속할게요.']
+    ],
+    v: [['specialty', '특기 요리'], ['basic', '기본적인'], ['cookbook', '요리책'], ["plan one's meals", '식단을 짜다'], ['go grocery shopping', '장 보러 가다'], ['whatever', '~하는 무엇이든'], ['disaster', '재앙, 대실패'], ['set off', '(경보를) 울리게 하다'], ['smoke alarm', '화재 경보기'], ['I promise', '약속해요']]
   }]
 },
 {
