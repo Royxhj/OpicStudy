@@ -644,6 +644,222 @@ window.TOPICS = [
   }]
 },
 {
+  id: 'hike', group: '서베이', icon: '⛰️', title: '등산·하이킹',
+  desc: '서베이: 운동 – 하이킹/트레킹. 자주 가는 산 묘사와 기억에 남는 산행이 단골. 공원·지형 돌발 답변과 묘사를 공유할 수 있어요.',
+  items: [{
+    t: '묘사', q: 'You indicated that you enjoy hiking. Describe a mountain or trail you like to go to. Where is it, and what is it like?',
+    qk: '하이킹을 즐긴다고 하셨는데, 자주 가는 산이나 등산로를 묘사해 주세요. 어디에 있고 어떤 곳인가요?',
+    tip: '산 이름 + 위치로 MP를 구체적으로. 처음 갔을 때(헉헉댄 과거) → 지금(단골)의 대조, 정상 풍경 묘사로 어휘를 보여주세요.',
+    p: [
+      ['MP', "The mountain I go to the most is Bukhansan, which is right on the northern edge of Seoul. What I love about it is that you can be in the middle of the city and on a rocky peak within an hour.", '제가 제일 자주 가는 산은 서울 북쪽 끝에 있는 북한산이에요. 제일 좋은 점은 도심 한복판에서 한 시간 안에 바위 봉우리 위에 설 수 있다는 거예요.'],
+      ['Past', "The first time I went, though, I totally underestimated it. I wore sneakers and brought just one bottle of water. The last part near the top is basically a steep rock face with metal railings, and I was out of breath the whole way. An older man passed me in sandals and said, 'Young people these days!' I was so embarrassed.", '그런데 처음 갔을 땐 완전히 얕봤어요. 운동화 신고 물 한 병만 챙겼거든요. 정상 근처 마지막 구간은 거의 쇠 난간이 달린 가파른 바위 면이라 내내 숨이 찼어요. 샌들 신은 아저씨가 저를 앞질러 가면서 "요즘 젊은 사람들이란!" 하시는데 정말 창피했어요.'],
+      ['Present', "These days, I go about twice a month with proper hiking boots. The trail starts in a quiet valley with a stream, then it gets rockier as you climb. And when you finally reach Baegundae, the highest peak, you can see the whole city spread out below you, with the Han River winding through it.", '요즘은 제대로 된 등산화를 신고 한 달에 두 번쯤 가요. 등산로는 개울이 흐르는 조용한 계곡에서 시작해서 올라갈수록 바위가 많아져요. 그리고 마침내 제일 높은 봉우리인 백운대에 오르면 도시 전체가 발아래 펼쳐지고, 그 사이로 한강이 굽이굽이 흐르는 게 보여요.'],
+      ['Conclusion', "The only downside is that it gets really crowded on weekends, so I try to start early. But that view makes every step worth it.", '유일한 단점은 주말에 정말 붐빈다는 거라 일찍 출발하려고 해요. 그래도 그 풍경을 보면 한 걸음 한 걸음이 다 보상받는 느낌이에요.']
+    ],
+    v: [['on the edge of', '~의 가장자리에'], ['underestimate', '과소평가하다, 얕보다'], ['steep', '가파른'], ['rock face', '바위 면(암벽)'], ['out of breath', '숨이 찬'], ['pass', '앞지르다'], ['proper', '제대로 된'], ['spread out below', '발아래 펼쳐진'], ['wind through', '굽이굽이 흐르다'], ['worth it', '그럴 만한 가치가 있는']]
+  }, {
+    t: '과거경험', q: 'Tell me about a memorable hiking experience you had. Where did you go, who were you with, and what happened?',
+    qk: '기억에 남는 하이킹 경험을 말해주세요. 어디에, 누구와 갔고, 무슨 일이 있었나요?',
+    tip: '특별한 경험 유형. 실망(안개) → 반전(10초간 갠 하늘) → 낯선 사람들의 환호(타인의 감정)로 감정 곡선을 그리면 AL 디테일이 돼요.',
+    p: [
+      ['MP', "The most memorable hike I've ever done was climbing Hallasan on Jeju Island with my friend Minji. This was about two years ago, in October.", '제가 해본 산행 중 가장 기억에 남는 건 친구 민지랑 제주도 한라산에 오른 거예요. 2년 전쯤 10월이었어요.'],
+      ['Body', "Hallasan is the highest mountain in South Korea, so we booked a time slot online weeks in advance and started at five in the morning, in total darkness with headlamps. It took us about five hours to get to the top. But when we finally made it, the whole summit was covered in thick fog. We couldn't even see the crater lake, which was the whole reason we came. Minji literally sat down on the ground and said, 'I want my legs back.'", '한라산은 남한에서 제일 높은 산이라서 몇 주 전에 온라인으로 탐방 시간을 예약하고, 새벽 다섯 시에 헤드랜턴을 켜고 깜깜한 데서 출발했어요. 정상까지 다섯 시간쯤 걸렸어요. 그런데 마침내 도착했더니 정상 전체가 짙은 안개로 덮여 있었어요. 그걸 보려고 온 백록담이 아예 안 보였죠. 민지는 그냥 땅바닥에 주저앉아서 "내 다리 돌려줘"라고 했어요.'],
+      ['Body', "We waited for about twenty minutes, eating our cold gimbap. And then, out of nowhere, the wind blew the fog away for maybe ten seconds, and there it was, the crater lake, shining below us. Everyone at the top started cheering and clapping like we'd just won a game. Total strangers were high-fiving each other.", '식은 김밥을 먹으면서 20분쯤 기다렸어요. 그러다 갑자기 바람이 안개를 한 10초 정도 걷어냈는데, 거기 백록담이 아래에서 반짝이고 있었어요. 정상에 있던 사람들이 다 경기에서 이긴 것처럼 환호하고 박수를 쳤어요. 생판 모르는 사람들끼리 하이파이브를 했다니까요.'],
+      ['Conclusion', "We were exhausted for days after that, but those ten seconds were totally worth it. It's still the first thing Minji brings up whenever we talk about trips.", '그 후 며칠 동안 완전히 녹초였지만 그 10초는 그럴 만한 가치가 있었어요. 지금도 여행 얘기만 나오면 민지가 제일 먼저 꺼내는 이야기예요.']
+    ],
+    v: [['book a time slot', '시간대를 예약하다'], ['in advance', '미리'], ['in total darkness', '칠흑 같은 어둠 속에서'], ['summit', '정상'], ['be covered in', '~로 뒤덮이다'], ['crater lake', '화구호(분화구 호수)'], ['out of nowhere', '난데없이, 갑자기'], ['there it was', '바로 거기 있었다'], ['total strangers', '생판 모르는 사람들'], ['bring up', '(이야기를) 꺼내다']]
+  }]
+},
+{
+  id: 'camp', group: '서베이', icon: '🏕️', title: '캠핑',
+  desc: '서베이: 여가 활동 – 캠핑하기. 캠핑 루틴(준비·활동)과 캠핑 문화의 변화가 자주 나와요. 캠핑 계획이 무산된 경험은 롤플레이 13번 답변과 공유 가능.',
+  items: [{
+    t: '루틴', q: 'What do you usually do when you go camping? Tell me about everything you do, from preparing to coming back.',
+    qk: '캠핑 가면 보통 무엇을 하나요? 준비부터 돌아올 때까지 하는 일을 모두 말해주세요.',
+    tip: '루틴은 시간 순서(전날 → 도착 → 저녁 → 다음 날)로. 텐트 치다 친구와 투닥거리는 장면이 대조와 생동감을 줘요.',
+    p: [
+      ['MP', "I usually go car camping with two college friends, about once a month from spring to fall. We have a pretty set routine by now.", '저는 대학 친구 둘이랑 봄부터 가을까지 한 달에 한 번쯤 오토캠핑을 가요. 이제는 꽤 정해진 루틴이 있어요.'],
+      ['Body', "The night before, we split up the shopping. One person gets the meat, one gets drinks and snacks, and I'm in charge of the gear, since most of it is mine. We leave early in the morning to beat the traffic and usually get to the campsite around noon.", '전날 밤엔 장보기를 나눠서 해요. 한 명은 고기, 한 명은 음료랑 간식을 사고, 장비는 거의 제 거라서 제가 담당해요. 차 막히는 걸 피하려고 아침 일찍 출발해서 보통 정오쯤 캠핑장에 도착해요.'],
+      ['Body', "Then comes the hardest part: setting up the tent. Honestly, we argue about it every single time. One friend never reads the instructions and just starts sticking poles everywhere. But once it's up, we fire up the grill and have pork belly and ramen. After dinner, we sit around the campfire and just stare at the flames for hours. In Korea we call it 'fire-zoning out.' No phones, just talking.", '그다음이 제일 힘든 부분인 텐트 치기예요. 솔직히 매번 그걸로 다퉈요. 한 친구는 설명서를 절대 안 읽고 그냥 폴대부터 아무 데나 꽂거든요. 그래도 일단 텐트가 서면 그릴에 불을 붙이고 삼겹살이랑 라면을 먹어요. 저녁 먹고 나서는 모닥불 주위에 앉아서 몇 시간이고 불꽃만 바라봐요. 한국에선 "불멍"이라고 하죠. 휴대폰 없이 그냥 이야기만 해요.'],
+      ['Conclusion', "The next morning we have coffee, clean up, and head back before lunch. It's only one night, but it really recharges me for the whole month.", '다음 날 아침엔 커피를 마시고, 정리하고, 점심 전에 돌아와요. 딱 하룻밤이지만 한 달 치 에너지가 충전돼요.']
+    ],
+    v: [['car camping', '오토캠핑'], ['a set routine', '정해진 루틴'], ['split up', '나누다'], ['be in charge of', '~을 담당하다'], ['beat the traffic', '교통 체증을 피하다'], ['set up a tent', '텐트를 치다'], ['every single time', '매번 빠짐없이'], ['fire up the grill', '그릴에 불을 붙이다'], ['stare at', '~을 빤히 보다'], ['recharge', '재충전하다']]
+  }, {
+    t: '비교', q: 'How has camping changed in your country over the years? Compare camping in the past with camping today.',
+    qk: '당신 나라의 캠핑은 몇 년 사이 어떻게 변했나요? 과거와 지금의 캠핑을 비교해 주세요.',
+    tip: '과거(싸고 투박한 대학 MT) vs 현재(글램핑·장비 경쟁). 친구가 장비에 돈을 쏟아붓는 사례(타인)와 내 의견으로 마무리.',
+    p: [
+      ['MP', "Camping in Korea has changed a lot. It used to be the cheapest way to travel, but now it's become kind of a fancy hobby.", '한국의 캠핑은 많이 변했어요. 예전엔 가장 저렴한 여행 방법이었는데, 지금은 좀 고급 취미가 됐어요.'],
+      ['Past', "Back when I was in college, camping meant cheap tents, a portable gas stove, and sleeping on the hard ground. We'd go to a valley for a club trip, cook ramen in a dented pot, and wake up with a sore back. Nobody cared about how it looked. It was just about being together outside.", '제가 대학생일 때 캠핑이라고 하면 싸구려 텐트, 휴대용 가스버너, 딱딱한 땅바닥에서 자는 거였어요. 동아리 MT로 계곡에 가서 찌그러진 냄비에 라면을 끓이고, 허리가 쑤신 채로 일어났죠. 아무도 보기 좋은 건 신경 안 썼어요. 그냥 밖에서 같이 있는 게 전부였어요.'],
+      ['Present', "These days, it's a whole different story. There's glamping, where the tent already has a real bed and even a heater. And a lot of people treat camping gear like fashion. My friend spent almost three thousand dollars on a tent, chairs, and lanterns, and he posts photos of his setup on Instagram more than he actually camps. Campsites also get booked up the minute reservations open.", '요즘은 완전히 딴판이에요. 텐트 안에 진짜 침대랑 난방기까지 있는 글램핑이 있죠. 그리고 캠핑 장비를 패션처럼 여기는 사람도 많아요. 제 친구는 텐트, 의자, 랜턴에 300만 원 가까이 썼는데, 실제로 캠핑하는 것보다 자기 세팅 사진을 인스타에 올리는 일이 더 많아요. 캠핑장도 예약이 열리자마자 꽉 차요.'],
+      ['Conclusion', "It's definitely more comfortable now, which I like. But sometimes I miss the old days, when camping was more about the people than the gear.", '지금이 확실히 더 편해서 좋긴 해요. 그래도 가끔은 장비보다 사람이 중심이었던 예전 캠핑이 그리워요.']
+    ],
+    v: [['used to', '예전엔 ~했다'], ['portable', '휴대용의'], ['dented', '찌그러진'], ['sore back', '쑤시는 허리'], ["it's a whole different story", '완전히 딴판이다'], ['glamping', '글램핑'], ['treat A like B', 'A를 B처럼 여기다'], ['setup', '세팅, 장비 배치'], ['get booked up', '예약이 꽉 차다'], ['the minute ~', '~하자마자']]
+  }]
+},
+{
+  id: 'read', group: '서베이', icon: '📖', title: '독서',
+  desc: '서베이: 취미 – 독서. 좋아하는 책·작가 묘사와 인상 깊은 책 경험. 종이책 vs 전자책 대조를 넣기 좋아요.',
+  items: [{
+    t: '묘사', q: 'You indicated that you like reading. What kinds of books do you like to read? Who is your favorite writer, and why?',
+    qk: '독서를 좋아한다고 하셨는데, 어떤 종류의 책을 좋아하나요? 좋아하는 작가는 누구고, 왜 좋아하나요?',
+    tip: '취향 묘사도 과거(어릴 때 판타지) → 현재(논픽션) 변화로. 종이책과 전자책을 대조하면 비교 콤보 질문에도 그대로 쓸 수 있어요.',
+    p: [
+      ['MP', "These days, I mostly read nonfiction, especially books about history and how people think. My favorite writer is Yuval Noah Harari, who wrote Sapiens.", '요즘은 주로 논픽션, 특히 역사나 사람들의 사고방식에 관한 책을 읽어요. 제일 좋아하는 작가는 『사피엔스』를 쓴 유발 하라리예요.'],
+      ['Past', "But as a kid, I was all about fantasy novels. I read the Harry Potter series so many times that the covers fell off. My mom used to find me reading under the blanket with a flashlight way past my bedtime.", '그런데 어릴 땐 판타지 소설에 푹 빠져 있었어요. 해리 포터 시리즈를 하도 많이 읽어서 표지가 떨어져 나갈 정도였죠. 엄마는 잘 시간이 한참 지났는데 이불 속에서 손전등 켜고 책 읽는 저를 자주 발견하셨어요.'],
+      ['Present', "Now I like books that change the way I see the world. What I love about Harari is that he takes huge ideas, like money or religion, and explains them so simply that it all just clicks. I usually read on an e-reader during my commute, because it's light and I can carry hundreds of books. But for books I really love, I still buy the paper version and underline things.", '지금은 세상을 보는 방식을 바꿔주는 책이 좋아요. 하라리의 좋은 점은 돈이나 종교 같은 거대한 개념을 아주 쉽게 설명해서 머릿속에 탁 들어오게 한다는 거예요. 보통은 출퇴근길에 전자책 리더기로 읽어요. 가볍고 수백 권을 들고 다닐 수 있거든요. 그래도 정말 좋아하는 책은 여전히 종이책을 사서 밑줄을 쳐요.'],
+      ['Conclusion', "So my taste has changed a lot, but the feeling of getting lost in a book is still the same.", '취향은 많이 바뀌었지만 책에 푹 빠져드는 느낌은 여전히 똑같아요.']
+    ],
+    v: [['nonfiction', '논픽션, 사실 기반 책'], ['be all about', '~에 푹 빠져 있다'], ['fall off', '떨어져 나가다'], ['way past my bedtime', '잘 시간이 한참 지나서'], ['the way I see the world', '내가 세상을 보는 방식'], ['it all just clicks', '단번에 이해되다'], ['e-reader', '전자책 리더기'], ['commute', '출퇴근(길)'], ['underline', '밑줄 치다'], ['get lost in', '~에 푹 빠지다']]
+  }, {
+    t: '과거경험', q: 'Tell me about a book that left a strong impression on you. When did you read it, and how did it affect you?',
+    qk: '강한 인상을 남긴 책에 대해 말해주세요. 언제 읽었고 어떤 영향을 받았나요?',
+    tip: '책 내용 요약보다 "그때 내 상황(번아웃) → 책 → 생긴 변화(조깅 습관)"로 경험 중심. 동료가 책을 안 돌려준 유머로 마무리.',
+    p: [
+      ['MP', "A book that really changed my life was Atomic Habits by James Clear. I read it about three years ago, when I was going through a rough patch at work.", '제 삶을 정말 바꾼 책은 제임스 클리어의 『아주 작은 습관의 힘』이에요. 3년쯤 전, 회사에서 힘든 시기를 보내고 있을 때 읽었어요.'],
+      ['Body', "Back then, I was completely burned out. I worked late every night, ate junk food, and spent my weekends lying on the couch. I kept making big plans, like 'I'll work out every day starting Monday,' and then giving up after two days. I felt like a failure.", '그때 저는 완전히 번아웃 상태였어요. 매일 밤늦게까지 일하고, 정크푸드를 먹고, 주말엔 소파에 누워만 있었죠. "월요일부터 매일 운동할 거야" 같은 거창한 계획을 세웠다가 이틀 만에 포기하길 반복했어요. 제가 실패자처럼 느껴졌어요.'],
+      ['Body', "The main idea of the book is that you should make habits so small that you can't fail. So instead of running five kilometers, I just put on my running shoes every evening. That's it. Sounds silly, right? But once I had them on, I usually went out anyway. A few months later, I was jogging four times a week. My coworkers even noticed I looked less tired.", '이 책의 핵심은 실패할 수 없을 만큼 습관을 작게 만들라는 거예요. 그래서 5km 달리기 대신 매일 저녁 운동화만 신었어요. 그게 다예요. 바보 같죠? 그런데 일단 신고 나면 결국 나가게 되더라고요. 몇 달 뒤엔 일주일에 네 번 조깅을 하고 있었어요. 동료들도 제가 덜 피곤해 보인다고 알아챌 정도였어요.'],
+      ['Conclusion', "I loved it so much that I lent it to a coworker. That was two years ago, and I still haven't gotten it back. I guess it's changing his life now.", '너무 좋아서 동료한테 빌려줬어요. 그게 2년 전인데 아직도 못 돌려받았어요. 지금은 그 친구 인생을 바꾸고 있나 봐요.']
+    ],
+    v: [['go through a rough patch', '힘든 시기를 겪다'], ['burned out', '번아웃된, 완전히 지친'], ['give up', '포기하다'], ['feel like a failure', '실패자처럼 느끼다'], ['the main idea', '핵심 내용'], ["that's it", '그게 다예요'], ['sounds silly, right?', '바보 같죠?'], ['anyway', '어쨌든, 결국'], ['notice', '알아차리다'], ['lend / get it back', '빌려주다 / 돌려받다']]
+  }]
+},
+{
+  id: 'sns', group: '서베이', icon: '📲', title: 'SNS',
+  desc: '서베이: 여가 활동 – SNS에 글 올리기. 쓰는 SNS와 사용 습관, SNS에서 생긴 일. 15번 소셜미디어 이슈 답변과 연결돼요.',
+  items: [{
+    t: '루틴', q: 'You indicated that you use social media. Which social media do you use, and how do you usually use it?',
+    qk: 'SNS를 사용한다고 하셨는데, 어떤 SNS를 쓰고 보통 어떻게 사용하나요?',
+    tip: '앱별 용도를 대조(인스타=사생활, 링크드인=업무)하고, 스크린타임을 보고 놀란 순간(감정)으로 루틴 답변에 고급 디테일을 더하세요.',
+    p: [
+      ['MP', "I use three social media apps, and each one has a totally different purpose: Instagram for my personal life, YouTube for fun, and LinkedIn for work.", '저는 SNS 앱을 세 개 쓰는데 용도가 완전히 달라요. 인스타그램은 사생활용, 유튜브는 재미용, 링크드인은 업무용이에요.'],
+      ['Body', "Instagram is the first thing I check in the morning, honestly before I even get out of bed. I don't post that often, maybe once or twice a month, usually photos from trips or a nice meal. But I scroll through my friends' stories every day just to see what they're up to.", '인스타그램은 아침에 제일 먼저 확인해요. 솔직히 침대에서 나오기도 전에요. 글은 자주 안 올리고 한 달에 한두 번, 주로 여행 사진이나 맛있는 음식 사진을 올려요. 그래도 친구들이 뭐 하고 지내는지 보려고 스토리는 매일 넘겨봐요.'],
+      ['Body', "On my commute, I watch YouTube Shorts, which is kind of dangerous, because thirty seconds turns into thirty minutes. LinkedIn is different. Since I work in marketing, I post about industry trends there once a week. It's more like building my professional image. Last month, my phone told me my average screen time was over five hours a day. My jaw dropped.", '출퇴근길엔 유튜브 쇼츠를 보는데 좀 위험해요. 30초가 30분이 되거든요. 링크드인은 달라요. 마케팅 일을 하니까 일주일에 한 번 업계 트렌드에 관한 글을 올려요. 직업적인 이미지를 쌓는 느낌이에요. 지난달엔 폰이 제 하루 평균 스크린타임이 다섯 시간이 넘는다고 알려줬는데, 입이 떡 벌어졌어요.'],
+      ['Conclusion', "So now I've set a one-hour limit on Shorts. I break it sometimes, but at least I'm trying.", '그래서 지금은 쇼츠에 하루 한 시간 제한을 걸어뒀어요. 가끔 어기지만 적어도 노력은 하고 있어요.']
+    ],
+    v: [['purpose', '목적, 용도'], ['get out of bed', '침대에서 나오다'], ['scroll through', '쭉 넘겨보다'], ["what they're up to", '그들이 뭐 하고 지내는지'], ['turn into', '~로 바뀌다'], ['industry trends', '업계 동향'], ['professional image', '직업적 이미지'], ['screen time', '화면 사용 시간'], ['my jaw dropped', '입이 떡 벌어졌다'], ['set a limit', '제한을 걸다']]
+  }, {
+    t: '과거경험', q: 'Tell me about a memorable experience you had on social media. What happened, and how did you feel?',
+    qk: 'SNS에서 있었던 기억에 남는 경험을 말해주세요. 무슨 일이 있었고 기분이 어땠나요?',
+    tip: '특별한 경험. 마케터인 내 게시물은 안 뜨는데 강아지 영상이 대박 난 아이러니(대조) + 엄마가 동네 스타가 된 반응(타인의 감정).',
+    p: [
+      ['MP', "The most memorable thing that happened to me on social media was when a video of my parents' dog, Bori, went viral. This was last spring.", 'SNS에서 있었던 가장 기억에 남는 일은 부모님 강아지 보리 영상이 대박 난 거예요. 작년 봄이었어요.'],
+      ['Body', "I was visiting my parents, and my mom was trying to give Bori a bath. Bori hates baths, so she lay down flat on the floor and pretended to be dead. Every time my mom picked her up, she went completely limp, like a bag of rice. I was laughing so hard I could barely hold my phone, but I filmed the whole thing and posted it that night.", '부모님 댁에 갔는데 엄마가 보리를 목욕시키려던 참이었어요. 보리는 목욕을 정말 싫어해서 바닥에 납작 엎드려 죽은 척을 했어요. 엄마가 들어 올릴 때마다 쌀 포대처럼 축 늘어졌죠. 너무 웃겨서 폰을 겨우 들고 있었는데, 전부 찍어서 그날 밤 올렸어요.'],
+      ['Body', "The next morning, it had over two hundred thousand views. People from all over the world were commenting, 'Same energy as me on Monday morning.' The funny thing is, I work in marketing, and none of my work posts have ever gotten even close to that. My boss joked that he should hire Bori instead. And my mom became a celebrity at the local park. Strangers kept asking if that was the famous bathtub dog.", '다음 날 아침 조회수가 20만이 넘었어요. 전 세계 사람들이 "월요일 아침의 나랑 똑같은 에너지"라고 댓글을 달았어요. 웃긴 건, 제가 마케팅 일을 하는데 제 업무 게시물은 그 근처에도 못 가봤다는 거예요. 팀장님은 차라리 보리를 채용해야겠다고 농담했어요. 그리고 엄마는 동네 공원의 유명인이 됐어요. 모르는 사람들이 그 유명한 목욕 강아지냐고 계속 물어봤대요.'],
+      ['Conclusion', "It was a funny reminder that you can't really plan what goes viral. Sometimes the most real moments are the ones people connect with.", '뭐가 뜰지는 계획할 수 없다는 걸 웃기게 깨달은 일이었어요. 가끔은 가장 꾸밈없는 순간에 사람들이 공감하더라고요.']
+    ],
+    v: [['go viral', '입소문이 나다, 대박 나다'], ['pretend to be', '~인 척하다'], ['go limp', '축 늘어지다'], ['barely', '겨우, 간신히'], ['film', '촬영하다'], ['views', '조회수'], ['get close to', '~에 가까이 가다'], ['celebrity', '유명인'], ['a reminder that', '~을 깨닫게 해주는 일'], ['connect with', '~에 공감하다']]
+  }]
+},
+{
+  id: 'sportswatch', group: '서베이', icon: '⚾', title: '스포츠 관람',
+  desc: '서베이: 여가 활동 – 스포츠 관람. 좋아하는 스포츠·팀과 경기장 묘사, 기억에 남는 경기. 한국 야구의 응원 문화가 좋은 소재예요.',
+  items: [{
+    t: '묘사', q: 'You indicated that you like watching sports. What sport do you like to watch, and what team do you support? Describe the stadium.',
+    qk: '스포츠 관람을 좋아한다고 하셨는데, 어떤 스포츠를 보고 어떤 팀을 응원하나요? 경기장을 묘사해 주세요.',
+    tip: '팀 + 경기장 이름으로 구체적 MP. 경기 자체보다 "응원 문화"를 묘사하면 외국인 채점자에게 새롭고 어휘도 풍부해져요.',
+    p: [
+      ['MP', "I'm a huge baseball fan, and I've supported the LG Twins since I was a kid. Their home stadium is Jamsil Baseball Stadium in Seoul.", '저는 야구광이고 어릴 때부터 LG 트윈스를 응원했어요. 홈구장은 서울에 있는 잠실야구장이에요.'],
+      ['Past', "To be honest, being an LG fan used to be pretty painful. For most of my life, they didn't win a single championship. My friends always teased me, asking why I kept supporting a team that let me down every year. But then, in 2023, they finally won the Korean Series for the first time in twenty-nine years. I actually teared up.", '솔직히 LG 팬으로 사는 건 꽤 고통스러웠어요. 제 인생 대부분 동안 우승을 한 번도 못 했거든요. 친구들은 매년 실망만 시키는 팀을 왜 계속 응원하냐고 늘 놀렸어요. 그런데 2023년에 드디어 29년 만에 한국시리즈 우승을 했어요. 저 진짜 눈물 났어요.'],
+      ['Present', "The stadium itself is huge. It holds over twenty thousand people, and the field looks so green under the lights at night. But what makes it special is the atmosphere. Every player has his own cheering song, and the whole crowd sings along with cheerleaders dancing on a stage. And of course, everyone eats fried chicken and drinks beer. We call it 'chimaek.'", '경기장 자체도 엄청 커요. 2만 명 넘게 들어가고, 밤에 조명을 받은 그라운드가 정말 초록빛이에요. 그런데 특별한 건 분위기예요. 선수마다 응원가가 있고, 무대에서 치어리더들이 춤추는 동안 관중 전체가 따라 불러요. 그리고 당연히 다들 치킨에 맥주를 먹죠. "치맥"이라고 해요.'],
+      ['Conclusion', "Even when we lose, I come out of the stadium with no voice and a big smile. It's the best stress relief I know.", '져도 목이 다 쉰 채로 활짝 웃으며 경기장을 나와요. 제가 아는 최고의 스트레스 해소법이에요.']
+    ],
+    v: [['support a team', '팀을 응원하다'], ['home stadium', '홈구장'], ['tease', '놀리다'], ['let ~ down', '~를 실망시키다'], ['for the first time in ~ years', '~년 만에 처음으로'], ['tear up', '눈물이 핑 돌다'], ['hold', '(인원을) 수용하다'], ['atmosphere', '분위기'], ['sing along', '따라 부르다'], ['stress relief', '스트레스 해소']]
+  }, {
+    t: '과거경험', q: 'Tell me about a memorable game you watched. When was it, who were you with, and what happened?',
+    qk: '기억에 남는 경기 관람 경험을 말해주세요. 언제, 누구와 봤고, 무슨 일이 있었나요?',
+    tip: '경기 결과가 아니라 "관중석에서 생긴 일(키스캠)"이 포인트. 당황 → 웃음 → 회사에서의 후폭풍까지 타인의 반응을 연결하세요.',
+    p: [
+      ['MP', "The most memorable game I've been to wasn't memorable because of the baseball. It was because I ended up on the kiss cam with my male coworker. This was two summers ago.", '제가 가본 경기 중 가장 기억에 남는 건 야구 때문이 아니었어요. 남자 동료랑 키스캠에 잡혔기 때문이에요. 재작년 여름이었어요.'],
+      ['Body', "Our team went to a game together as a company event. Between innings, the stadium plays this kiss cam thing, where the camera finds a couple and shows them on the big screen, and everyone expects them to kiss. Suddenly, there we were on the screen, me and Sungmin from the design team, holding our beers. Twenty thousand people started screaming and laughing.", '팀 회식으로 다 같이 경기를 보러 갔어요. 이닝 사이에 경기장에서 키스캠이라는 걸 하는데, 카메라가 커플을 찾아서 전광판에 띄우면 다들 키스하길 기대하는 거예요. 그런데 갑자기 맥주를 든 저랑 디자인팀 성민 씨가 화면에 딱 나온 거예요. 2만 명이 소리 지르고 웃기 시작했어요.'],
+      ['Body', "I panicked for a second, but then Sungmin calmly took off his cap and bowed to the crowd like a gentleman, so I did the same. The whole stadium cheered louder than they did for the home run that night. Of course, someone at our company recorded it, and by Monday morning, it was all over our company messenger.", '잠깐 당황했는데, 성민 씨가 침착하게 모자를 벗고 신사처럼 관중에게 인사를 하길래 저도 따라 했어요. 그날 홈런 때보다 경기장 전체가 더 크게 환호했어요. 당연히 회사 누군가가 그걸 찍었고, 월요일 아침엔 사내 메신저에 쫙 퍼져 있었어요.'],
+      ['Conclusion', "I was mortified at first, but it actually made us really close. Now we go to games together all the time, but we always sit far away from the camera.", '처음엔 너무 창피했는데, 그 덕에 오히려 엄청 친해졌어요. 지금은 늘 같이 야구 보러 가는데, 항상 카메라에서 멀리 앉아요.']
+    ],
+    v: [['end up', '결국 ~하게 되다'], ['company event', '회사 행사'], ['between innings', '이닝 사이에'], ['big screen', '전광판'], ['there we were', '어느새 우리가 거기 있었다'], ['panic', '당황하다'], ['bow', '인사하다, 고개 숙이다'], ['be all over', '~에 쫙 퍼지다'], ['mortified', '몹시 창피한'], ['get close', '친해지다']]
+  }]
+},
+{
+  id: 'yoga', group: '서베이', icon: '🧘', title: '요가',
+  desc: '서베이: 운동 – 요가. 요가 루틴과 처음 해본 경험. 헬스·조깅과 묶어 "운동 루틴" 전반에 재활용할 수 있어요.',
+  items: [{
+    t: '루틴', q: 'You indicated that you do yoga. When and where do you usually do yoga? Tell me about your routine.',
+    qk: '요가를 한다고 하셨는데, 보통 언제 어디서 요가를 하나요? 루틴을 말해주세요.',
+    tip: '시작한 계기(허리 통증) → 스튜디오 vs 집 대조 → 수업 순서. 남자 혼자라 어색했던 감정을 한 줄 넣으면 디테일이 살아요.',
+    p: [
+      ['MP', "I do yoga three times a week: twice at a studio near my office and once at home on Sunday mornings.", '저는 일주일에 세 번 요가를 해요. 두 번은 회사 근처 스튜디오에서, 한 번은 일요일 아침에 집에서요.'],
+      ['Body', "I started about a year ago because of my back. Sitting at a desk all day gave me terrible back pain, and my doctor said I needed to stretch more. At first, I felt kind of awkward, because I was the only guy in the class. But nobody cared, and now two of my male coworkers have joined too.", '1년쯤 전에 허리 때문에 시작했어요. 하루 종일 책상에 앉아 있다 보니 허리가 너무 아팠는데, 의사가 스트레칭을 더 해야 한다고 했거든요. 처음엔 수업에 남자가 저 혼자라 좀 어색했어요. 그런데 아무도 신경 안 썼고, 지금은 남자 동료 두 명도 같이 다녀요.'],
+      ['Body', "The studio class is on Tuesday and Thursday at seven in the evening. It starts with breathing exercises, then we move on to stronger poses that really make you sweat, and it ends with ten minutes of lying still in the dark. That last part is my favorite. On Sundays, I roll out my mat in the living room and follow a twenty-minute video on YouTube. It's much more relaxed, but I tend to get distracted by my phone.", '스튜디오 수업은 화요일과 목요일 저녁 7시예요. 호흡 운동으로 시작해서 땀이 쫙 나는 강한 동작으로 넘어가고, 어둠 속에서 10분간 가만히 누워 있는 걸로 끝나요. 그 마지막 부분이 제일 좋아요. 일요일엔 거실에 매트를 펴고 유튜브 20분짜리 영상을 따라 해요. 훨씬 느긋하지만 폰 때문에 자꾸 딴짓을 하게 돼요.'],
+      ['Conclusion', "My back pain is almost gone now, and I sleep a lot better. It's become the part of my week I look forward to the most.", '이제 허리 통증은 거의 사라졌고 잠도 훨씬 잘 자요. 일주일 중에 제일 기다려지는 시간이 됐어요.']
+    ],
+    v: [['back pain', '허리 통증'], ['stretch', '스트레칭하다'], ['awkward', '어색한'], ['join', '함께하다, 가입하다'], ['breathing exercises', '호흡 운동'], ['move on to', '~로 넘어가다'], ['make you sweat', '땀나게 하다'], ['lie still', '가만히 누워 있다'], ['roll out a mat', '매트를 펴다'], ['get distracted', '딴짓하다, 주의가 흐트러지다']]
+  }, {
+    t: '과거경험', q: 'Tell me about the first time you did yoga. What was it like, and how did you feel?',
+    qk: '처음 요가를 했을 때 이야기해 주세요. 어땠고, 기분이 어땠나요?',
+    tip: '첫 경험 유형. 몸이 안 따라준 장면(발끝도 안 닿음) → 나무 자세에서 넘어짐 → 마지막에 코 골며 잠듦. 강사의 반응으로 웃음 포인트를.',
+    p: [
+      ['MP', "My first yoga class was about a year ago, and honestly, it was one of the most embarrassing hours of my life.", '제 첫 요가 수업은 1년쯤 전이었는데, 솔직히 인생에서 가장 창피한 한 시간 중 하나였어요.'],
+      ['Body', "I thought yoga would be easy, just some gentle stretching. I was so wrong. In the very first pose, the instructor told us to bend forward and touch our toes. Everyone around me folded in half like paper, and I could barely reach my knees. Then came the tree pose, where you stand on one leg. I wobbled for about three seconds and fell right onto the lady next to me. I apologized like ten times.", '요가는 그냥 부드러운 스트레칭 정도라 쉬울 줄 알았어요. 완전 착각이었죠. 첫 동작부터 강사님이 앞으로 숙여 발끝을 잡으라고 했어요. 주변 사람들은 다 종이처럼 반으로 접히는데 저는 무릎에 손이 겨우 닿았어요. 그다음엔 한 발로 서는 나무 자세였는데, 3초쯤 휘청거리다가 옆에 계신 분 쪽으로 그대로 넘어졌어요. 열 번은 사과했을 거예요.'],
+      ['Body', "But the worst part was at the end. We lay down in the dark to relax, and I was so exhausted that I fell asleep and started snoring. Loudly. The instructor gently tapped my shoulder and whispered, 'Class is over.' Everyone was already rolling up their mats and trying not to laugh.", '그런데 최악은 마지막이었어요. 어둠 속에 누워 이완하는 시간이었는데, 너무 지쳐서 잠이 들어 코를 골았어요. 그것도 크게요. 강사님이 어깨를 살짝 두드리며 "수업 끝났어요" 하고 속삭이셨어요. 다들 이미 매트를 말면서 웃음을 참고 있었죠.'],
+      ['Conclusion', "I almost quit after that, but the instructor said snoring meant I'd relaxed properly. So I went back, and now I can actually touch my toes.", '그 후로 그만둘 뻔했는데, 강사님이 코를 곤 건 제대로 이완했다는 뜻이라고 해주셨어요. 그래서 다시 갔고, 지금은 진짜로 발끝에 손이 닿아요.']
+    ],
+    v: [['embarrassing', '창피한'], ['I was so wrong', '완전히 착각이었다'], ['bend forward', '앞으로 숙이다'], ['fold in half', '반으로 접히다'], ['barely reach', '겨우 닿다'], ['wobble', '휘청거리다'], ['fall asleep', '잠들다'], ['snore', '코를 골다'], ['try not to laugh', '웃음을 참다'], ['quit', '그만두다']]
+  }]
+},
+{
+  id: 'swim', group: '서베이', icon: '🏊', title: '수영',
+  desc: '서베이: 운동 – 수영. 수영 루틴(구민체육센터·수강 신청)과 수영을 배운 경험. 해변 답변과 연결하기 좋아요.',
+  items: [{
+    t: '루틴', q: 'You indicated that you go swimming. When and where do you usually swim? Tell me about your routine.',
+    qk: '수영을 한다고 하셨는데, 보통 언제 어디서 수영하나요? 루틴을 말해주세요.',
+    tip: '장소(구민체육센터) + 시간(새벽반)으로 구체적 MP. 수강 신청 전쟁 같은 한국적 디테일이 외국인 채점자에게 신선해요.',
+    p: [
+      ['MP', "I swim at a public sports center near my apartment, in the 6:30 a.m. class, three mornings a week.", '저는 집 근처 구민체육센터에서 아침 6시 반 반으로 일주일에 세 번 수영해요.'],
+      ['Body', "Getting into the class is actually the hardest part. Public pools are really cheap, so the classes fill up within minutes on registration day. On the first of every month, I sit in front of my laptop at exactly 9 a.m. and click as fast as I can. It feels like buying concert tickets.", '사실 수업에 들어가는 게 제일 어려워요. 공공 수영장은 정말 저렴해서 등록일에 몇 분 만에 마감되거든요. 매달 1일 아침 9시 정각에 노트북 앞에 앉아 최대한 빨리 클릭해요. 콘서트 티켓팅하는 기분이에요.'],
+      ['Body', "On swimming days, my alarm goes off at 5:50. I grab my bag, which I pack the night before, and walk five minutes to the pool. The class starts with a warm-up of a few easy laps, then the coach makes us practice one stroke, like freestyle or backstroke, and we finish with a set of fast laps. I'm in the intermediate lane, and there's a sixty-year-old lady in front of me who is way faster than I am.", '수영하는 날엔 5시 50분에 알람이 울려요. 전날 밤 싸둔 가방을 들고 5분 걸어서 수영장에 가요. 수업은 쉬운 몇 바퀴로 몸을 풀고 시작해서, 코치님이 자유형이나 배영 같은 영법 하나를 연습시키고, 빠른 바퀴 몇 세트로 끝나요. 저는 중급 레인인데, 제 앞에 저보다 훨씬 빠른 60대 아주머니가 계세요.'],
+      ['Conclusion', "Waking up that early is tough, especially in winter. But after swimming, I feel so fresh that I'm the most energetic person in the office.", '그렇게 일찍 일어나는 게 특히 겨울엔 힘들어요. 그래도 수영하고 나면 너무 상쾌해서 사무실에서 제일 활기찬 사람이 돼요.']
+    ],
+    v: [['public sports center', '공공(구민) 체육센터'], ['fill up', '(자리가) 차다'], ['registration day', '등록일'], ['go off', '(알람이) 울리다'], ['pack', '(가방을) 싸다'], ['warm-up', '준비 운동'], ['lap', '(수영장) 한 바퀴'], ['stroke', '영법'], ['intermediate', '중급의'], ['way faster', '훨씬 빠른']]
+  }, {
+    t: '과거경험', q: 'How did you learn to swim? Tell me about a memorable experience you had while learning to swim.',
+    qk: '수영은 어떻게 배웠나요? 수영을 배우면서 기억에 남는 경험을 말해주세요.',
+    tip: '어른이 돼서 배운 계기(해변 트라우마) → 깊은 레인 공포(감정) → 극복. 할머니 수강생의 격려(타인)가 따뜻한 마무리를 만들어요.',
+    p: [
+      ['MP', "I actually didn't learn to swim until I was twenty-eight, which is pretty late. I signed up after an embarrassing day at the beach.", '사실 저는 스물여덟 살이 돼서야 수영을 배웠어요. 꽤 늦었죠. 해변에서 창피한 일을 겪고 등록했어요.'],
+      ['Body', "My friends and I went to Haeundae, and they all swam out to a buoy while I stayed in water up to my waist, pretending I just wanted to relax. They figured it out pretty quickly, and they teased me the whole trip. So when I got back to Seoul, I signed up for a beginner class the very next week.", '친구들이랑 해운대에 갔는데, 다들 부표까지 헤엄쳐 갈 때 저는 그냥 쉬고 싶은 척하면서 허리 깊이 물에 서 있었어요. 친구들은 금방 눈치챘고 여행 내내 놀렸죠. 그래서 서울에 돌아오자마자 바로 다음 주에 초급반에 등록했어요.'],
+      ['Body', "The first month was all kicking while holding the edge of the pool. But I'll never forget the day the coach moved us to the deep lane. I couldn't touch the bottom, and I completely panicked and grabbed the lane rope. Then an elderly lady in my class, who must have been in her seventies, swam next to me and said, 'Just breathe out slowly. The water will hold you.' I tried it, and it worked. I floated.", '첫 달은 내내 수영장 가장자리를 잡고 발차기만 했어요. 그런데 코치님이 우리를 깊은 레인으로 옮긴 날은 절대 못 잊어요. 바닥에 발이 안 닿으니까 완전히 패닉이 와서 레인 줄을 붙잡았어요. 그때 70대쯤 되어 보이는 같은 반 할머니가 옆으로 헤엄쳐 오셔서 "숨을 천천히 내쉬어요. 물이 받쳐줄 거예요" 하셨어요. 해봤더니 정말 몸이 떴어요.'],
+      ['Conclusion', "A year later, I went back to Haeundae and swam out to that buoy. My friends were speechless. That lady is still in my class, and she still beats me every morning.", '1년 뒤 해운대에 다시 가서 그 부표까지 헤엄쳐 갔어요. 친구들은 할 말을 잃었죠. 그 할머니는 아직 같은 반이신데, 여전히 매일 아침 저를 이기세요.']
+    ],
+    v: [["didn't ~ until", '~가 되어서야 ~했다'], ['sign up for', '~에 등록하다'], ['buoy', '부표'], ['up to my waist', '허리까지'], ['figure it out', '알아채다'], ['the very next week', '바로 다음 주에'], ["I'll never forget the day", '그날을 절대 못 잊는다'], ['panic', '공황 상태가 되다'], ['float', '(물에) 뜨다'], ['speechless', '말문이 막힌']]
+  }]
+},
+{
+  id: 'game', group: '서베이', icon: '🎮', title: '게임하기',
+  desc: '서베이: 여가 활동 – 게임하기(비디오/컴퓨터/모바일). 즐기는 게임 묘사와 게임 문화의 변화(PC방 → 모바일·e스포츠).',
+  items: [{
+    t: '묘사', q: 'You indicated that you play games. What kinds of games do you play? When and with whom do you usually play?',
+    qk: '게임을 한다고 하셨는데, 어떤 게임을 하나요? 보통 언제, 누구와 하나요?',
+    tip: '"게임 = 친구들과의 연결 수단"이라는 관점이 핵심. 과거 PC방 vs 지금 각자 집에서 접속하는 대조로 묘사를 비교로 확장하세요.',
+    p: [
+      ['MP', "I mostly play League of Legends, an online team game, and I play it with my college friends every Friday night.", '저는 주로 온라인 팀 게임인 리그 오브 레전드를 하고, 매주 금요일 밤에 대학 친구들이랑 해요.'],
+      ['Past', "Back in college, we used to go to a PC bang, which is a Korean internet café, almost every day after class. It was loud and smoky, and we'd stay there until two in the morning eating cup noodles. My mom used to say I lived there more than at home.", '대학 때는 수업 끝나고 거의 매일 한국식 인터넷 카페인 PC방에 갔어요. 시끄럽고 담배 연기도 자욱했는데, 컵라면 먹으면서 새벽 두 시까지 있곤 했어요. 엄마는 제가 집보다 거기서 더 산다고 하셨죠.'],
+      ['Present', "Now we all live in different cities, and two of my friends are married with kids. So the game has become our way of hanging out. At ten o'clock every Friday, after the kids are asleep, we log in from home, put on headsets, and play three or four rounds. Honestly, we spend more time chatting about our lives than actually playing well. We lose a lot.", '지금은 다들 다른 도시에 살고, 친구 둘은 결혼해서 애도 있어요. 그래서 게임이 우리가 어울리는 방법이 됐어요. 매주 금요일 밤 10시, 애들이 잠들고 나면 각자 집에서 접속해서 헤드셋을 끼고 서너 판 해요. 솔직히 게임을 잘하는 것보다 사는 얘기를 하는 시간이 더 많아요. 많이 져요.'],
+      ['Conclusion', "So for me, gaming isn't really about winning. It's the one night a week I get to hang out with my oldest friends.", '그래서 저한테 게임은 이기는 게 중요한 게 아니에요. 가장 오래된 친구들과 어울릴 수 있는 일주일에 하루 밤이에요.']
+    ],
+    v: [['online team game', '온라인 팀 게임'], ['used to', '~하곤 했다'], ['smoky', '연기가 자욱한'], ['married with kids', '결혼해서 아이가 있는'], ['hang out', '어울려 놀다'], ['log in', '접속하다'], ['put on headsets', '헤드셋을 쓰다'], ['round', '(게임) 판'], ['chat about', '~에 대해 수다 떨다'], ['get to', '~할 기회가 있다']]
+  }, {
+    t: '비교', q: 'How have games changed compared to when you were young? What are the biggest differences?',
+    qk: '어릴 때와 비교해 게임은 어떻게 변했나요? 가장 큰 차이점은 무엇인가요?',
+    tip: '과거(오락실·한 번 사면 끝) vs 현재(모바일·무료+결제·e스포츠). 조카가 몰래 결제한 사례(타인)로 우려까지 덧붙이면 14번 답변으로도 활용 가능.',
+    p: [
+      ['MP', "Games have changed a lot. When I was young, you had to go somewhere to play, but now games are everywhere, right in your pocket.", '게임은 많이 변했어요. 제가 어릴 땐 어딘가에 가야 게임을 할 수 있었는데, 지금은 게임이 어디에나, 바로 주머니 속에 있죠.'],
+      ['Past', "As a kid, I used to go to the arcade near my school with a handful of coins. Each game cost a hundred won, so I had to be really careful not to die too fast. Later, when I got a console, you paid for a game once, and that was it. You owned it forever.", '어릴 땐 동전 한 움큼을 들고 학교 앞 오락실에 가곤 했어요. 한 판에 100원이라 너무 빨리 죽지 않게 정말 조심해야 했죠. 나중에 게임기가 생겼을 땐 게임을 한 번 사면 그걸로 끝이었어요. 영원히 내 거였죠.'],
+      ['Present', "These days, most games are on smartphones, and a lot of them are free to download. But they make money through in-app purchases, like special characters or items. That can get out of hand. Last year, my ten-year-old nephew spent almost three hundred dollars on a mobile game using his mom's phone. My sister found out when she checked her credit card bill, and she was furious. Also, games have become a spectator sport. People watch esports tournaments in huge stadiums, just like soccer.", '요즘은 게임 대부분이 스마트폰에 있고, 무료로 받을 수 있는 게 많아요. 대신 특별한 캐릭터나 아이템 같은 인앱 결제로 돈을 벌죠. 그게 걷잡을 수 없어질 때가 있어요. 작년에 열 살짜리 조카가 엄마 폰으로 모바일 게임에 30만 원 가까이 썼어요. 누나가 카드 명세서를 보고 알게 됐는데 엄청 화가 났죠. 그리고 게임은 보는 스포츠가 됐어요. 사람들이 축구처럼 거대한 경기장에서 e스포츠 대회를 봐요.'],
+      ['Conclusion', "So games are much more convenient and social now, but I think they're also designed to make you spend more, which worries me a little.", '그래서 게임은 지금 훨씬 편리하고 사회적이지만, 돈을 더 쓰게 만들도록 설계돼 있어서 조금 걱정돼요.']
+    ],
+    v: [['arcade', '오락실'], ['a handful of', '한 움큼의, 몇 개의'], ['console', '게임기'], ['free to download', '무료로 받을 수 있는'], ['in-app purchases', '인앱 결제'], ['get out of hand', '걷잡을 수 없게 되다'], ['credit card bill', '카드 명세서'], ['furious', '몹시 화난'], ['spectator sport', '관람 스포츠'], ['be designed to', '~하도록 설계되다']]
+  }]
+},
+{
   id: 'roleplay', group: '롤플레이', icon: '🎫', title: '콘서트 예매 세트',
   desc: '11번 질문하기 → 12번 문제 해결(대안 제시) → 13번 관련 경험. 실제 통화처럼 상대 반응을 상상하며 "연기"하는 게 핵심.',
   items: [{
@@ -838,6 +1054,201 @@ window.TOPICS = [
       ['Wrap-up', "Lastly, is there any place you'd recommend for my next trip? I'm thinking somewhere in Europe, but I'm open to anything. Thanks so much!", '마지막으로 제 다음 여행지로 추천해 주실 곳 있어요? 유럽 쪽을 생각 중인데, 어디든 열려 있어요. 정말 감사해요!']
     ],
     v: [["the best place you've ever been", '가본 곳 중 최고의 장소'], ['scenery', '풍경'], ['travel solo', '혼자 여행하다'], ["I've always wanted to", '늘 해보고 싶었다'], ['plan every detail', '하나하나 다 계획하다'], ['go with the flow', '흘러가는 대로 하다'], ['a huge planner', '엄청난 계획형'], ["I'm open to anything", '뭐든 열려 있어요']]
+  }]
+},
+{
+  id: 'rp-clinic', group: '롤플레이', icon: '🏥', title: '병원 예약 세트',
+  desc: '병원에 전화해 진료 문의(11) → 예약일에 일이 생겨 일정 변경(12) → 약속·예약을 바꿔야 했던 경험(13). 미용실·치과 예약으로도 그대로 응용돼요.',
+  items: [{
+    t: 'RP11 질문', q: "I'd like to give you a situation and ask you to act it out. You have had a toothache for a few days. Call a dental clinic and ask three or four questions to make an appointment.",
+    qk: '상황극을 해주세요. 며칠째 이가 아픕니다. 치과에 전화해서 예약을 위해 3~4가지 질문하세요.',
+    tip: '증상을 먼저 짧게 설명하고 질문 시작. 진료 시간 → 대기 → 비용·보험 순으로, 대답에 "Oh, great" 같은 반응을 꼭 끼우세요.',
+    p: [
+      ['Opening', "Hi, is this Smile Dental Clinic? Hi. I've had a pretty bad toothache for the past three days, so I'd like to come in and get it checked. I just have a few questions first.", '안녕하세요, 스마일 치과죠? 네. 제가 사흘째 이가 꽤 아파서 진료를 받으러 가고 싶은데요. 먼저 몇 가지만 여쭤볼게요.'],
+      ['Q1', "First, are you open on weekends? I work in an office on weekdays, so it's hard for me to get away. Oh, you're open Saturday mornings until one? Perfect.", '먼저 주말에도 진료하시나요? 평일엔 회사에 있어서 빠져나가기가 어렵거든요. 아, 토요일은 오후 1시까지요? 딱 좋네요.'],
+      ['Q2', "Next, do I need an appointment, or can I just walk in? I'm asking because I really don't want to wait for hours with this pain. Oh, appointments are recommended? Then could you put me down for this Saturday at ten?", '다음으로, 예약이 필요한가요, 아니면 그냥 가도 되나요? 이렇게 아픈데 몇 시간씩 기다리고 싶진 않아서요. 아, 예약하는 게 좋다고요? 그럼 이번 토요일 10시로 잡아주시겠어요?'],
+      ['Q3', "And roughly how much does a check-up cost, including an X-ray? Is it covered by national health insurance? Mostly covered? Oh, that's a relief.", '그리고 엑스레이 포함해서 검진 비용이 대략 얼마인가요? 국민건강보험이 적용되나요? 대부분 적용된다고요? 아, 다행이네요.'],
+      ['Wrap-up', "Okay, so Saturday at ten. Should I bring anything, like my ID card? Got it. Thank you so much. See you on Saturday!", '네, 그럼 토요일 10시요. 신분증 같은 거 챙겨 가야 하나요? 알겠습니다. 정말 감사해요. 토요일에 뵐게요!']
+    ],
+    v: [['toothache', '치통'], ['get it checked', '진찰받다'], ['get away', '(일에서) 빠져나오다'], ['walk in', '예약 없이 가다'], ['put me down for', '~로 (예약) 잡아주다'], ['roughly', '대략'], ['check-up', '검진'], ['be covered by insurance', '보험이 적용되다'], ["that's a relief", '다행이다'], ['got it', '알겠습니다']]
+  }, {
+    t: 'RP12 해결', q: "I'm sorry, but there is a problem you need to resolve. On the morning of your appointment, an urgent meeting came up at work. Call the clinic, explain the situation, and offer two or three alternatives.",
+    qk: '해결해야 할 문제가 있습니다. 예약 당일 아침, 회사에 급한 회의가 잡혔습니다. 병원에 전화해 상황을 설명하고 2~3가지 대안을 제시하세요.',
+    tip: '사과 + 이유를 먼저. 대안1(오늘 오후 → 꽉 참 NO) → 대안2(다음 주 평일 저녁 → YES). 취소 수수료가 있는지 묻는 디테일도 좋아요.',
+    p: [
+      ['Opening', "Hi, this is Jihoon Kim. I have an appointment at ten this morning. I'm really sorry to call so last minute, but my boss just called an urgent meeting with a client, and I have to be there. I don't think I can make it at ten.", '안녕하세요, 김지훈인데요. 오늘 오전 10시에 예약이 돼 있어요. 너무 급하게 연락드려서 정말 죄송한데, 팀장님이 방금 고객사와 급한 회의를 잡아서 꼭 가야 해요. 10시에는 못 갈 것 같아요.'],
+      ['Suggestion 1', "Is there any chance I could come in later today instead, maybe around three or four? The meeting should be over by then. Oh, you close at one on Saturdays. Right, I forgot. Hmm, that's a shame.", '혹시 대신 오늘 오후, 3시나 4시쯤 갈 수 있을까요? 그때쯤이면 회의가 끝날 것 같아서요. 아, 토요일은 1시에 닫으시죠. 맞다, 깜빡했네요. 음, 아쉽네요.'],
+      ['Suggestion 2', "Then how about a weekday evening next week? I could leave work a bit early on Tuesday or Wednesday. Do you have anything after six? Tuesday at six thirty? That works for me. And is there a cancellation fee for today? No? Oh, thank you so much.", '그럼 다음 주 평일 저녁은 어떨까요? 화요일이나 수요일엔 조금 일찍 퇴근할 수 있어요. 6시 이후에 자리가 있나요? 화요일 6시 반이요? 좋아요. 그리고 오늘 취소 수수료가 있나요? 없다고요? 아, 정말 감사합니다.'],
+      ['Wrap-up', "I really appreciate your understanding. I'll take some painkillers until then. See you on Tuesday!", '이해해 주셔서 정말 감사해요. 그때까지 진통제 먹고 버틸게요. 화요일에 뵐게요!']
+    ],
+    v: [['last minute', '촉박하게'], ['call a meeting', '회의를 소집하다'], ['make it', '(시간에) 가다'], ['is there any chance ~?', '혹시 ~할 수 있을까요?'], ['be over', '끝나다'], ["that's a shame", '아쉽네요'], ['That works for me.', '저는 괜찮아요(좋아요).'], ['cancellation fee', '취소 수수료'], ['appreciate your understanding', '이해해 주셔서 감사하다'], ['painkiller', '진통제']]
+  }, {
+    t: 'RP13 경험', q: 'That is the end of the situation. Have you ever had to change or cancel an appointment at the last minute? Tell me what happened and how you dealt with it.',
+    qk: '상황극이 끝났습니다. 약속이나 예약을 막판에 바꾸거나 취소해야 했던 적이 있나요? 무슨 일이 있었고 어떻게 대처했나요?',
+    tip: 'Problem 과거경험. 상대가 기분 상한 장면(타인의 감정) → 내가 만회한 방법 → 교훈. 약속 돌발 답변과 소재를 바꿔 쓰면 외울 게 줄어요.',
+    p: [
+      ['MP', "Yes. About a year ago, I had to cancel a birthday dinner with my mom at the very last minute, and I still feel bad about it.", '네. 1년쯤 전에 엄마 생신 저녁 약속을 정말 막판에 취소해야 했는데, 아직도 마음에 걸려요.'],
+      ['Body', "I'd booked a nice Italian restaurant weeks in advance, because my mom had always wanted to try it. But that afternoon, our company's website crashed during a big campaign, and my whole team had to stay late to fix it. I called my mom around five. She said, 'It's okay, work comes first,' but I could tell from her voice that she was really disappointed.", '엄마가 늘 가보고 싶어 하셨던 이탈리안 식당을 몇 주 전에 예약해 뒀어요. 그런데 그날 오후 큰 캠페인 중에 회사 웹사이트가 다운돼서 팀 전체가 고치느라 야근을 해야 했어요. 다섯 시쯤 엄마한테 전화했더니 "괜찮아, 일이 먼저지"라고 하셨지만, 목소리만 들어도 정말 실망하신 게 느껴졌어요.'],
+      ['Body', "So I called the restaurant, and luckily they let me move the reservation to the next Saturday. Then, to make up for it, I secretly invited my aunt and my cousins too. When my mom walked in and saw everyone, she was so surprised that she covered her mouth with both hands.", '그래서 식당에 전화했더니 다행히 다음 주 토요일로 예약을 옮겨줬어요. 그리고 만회하려고 이모랑 사촌들까지 몰래 초대했어요. 엄마가 들어와서 다들 있는 걸 보고는 너무 놀라서 두 손으로 입을 막으셨어요.'],
+      ['Conclusion', "In the end, it turned into a better birthday than the original plan. But I learned that when you have to cancel, the most important thing is to make it up to people quickly.", '결국 원래 계획보다 더 좋은 생일이 됐어요. 그래도 취소해야 할 땐 빨리 만회하는 게 제일 중요하다는 걸 배웠어요.']
+    ],
+    v: [['feel bad about', '~이 마음에 걸리다'], ['in advance', '미리'], ['crash', '(시스템이) 다운되다'], ['stay late', '야근하다'], ['come first', '우선이다'], ['I could tell', '~임을 알 수 있었다'], ['move a reservation', '예약을 옮기다'], ['make up for', '~을 만회하다'], ["cover one's mouth", '입을 가리다'], ['turn into', '~이 되다']]
+  }]
+},
+{
+  id: 'rp-repair', group: '롤플레이', icon: '🔧', title: '가전 고장·수리 세트',
+  desc: '새 가전에 대해 문의(11) → 산 물건이 고장(12: 수리·교환 요청) → 물건이 고장 났던 경험(13). 쇼핑·환불 세트와 같은 흐름이라 표현을 섞어 쓸 수 있어요.',
+  items: [{
+    t: 'RP11 질문', q: "I'd like to give you a situation and ask you to act it out. You want to buy a new washing machine. Call the store and ask three or four questions about the washing machine.",
+    qk: '상황극을 해주세요. 새 세탁기를 사려고 합니다. 매장에 전화해서 세탁기에 대해 3~4가지 질문하세요.',
+    tip: '내 상황(1인 가구, 좁은 베란다)을 질문에 녹이면 질문이 자연스러워져요. 크기 → 소음 → 설치·배송 순서.',
+    p: [
+      ['Opening', "Hi, I'm calling about washing machines. I saw your ad online, and I'm thinking about getting a new one. Do you have a few minutes to answer some questions?", '안녕하세요, 세탁기 때문에 전화드렸어요. 온라인 광고를 보고 새로 하나 살까 생각 중이에요. 몇 가지 질문에 답해주실 시간 괜찮으세요?'],
+      ['Q1', "First, I live alone in a pretty small apartment, and my laundry space is really narrow. Do you have any compact models? Oh, there's a slim one that's only fifty centimeters wide? That sounds perfect.", '먼저 제가 꽤 작은 아파트에 혼자 사는데 세탁 공간이 정말 좁아요. 소형 모델이 있나요? 아, 폭이 50cm밖에 안 되는 슬림형이 있다고요? 딱이네요.'],
+      ['Q2', "Next, how loud is it? I usually do laundry at night after work, and I don't want to bother my neighbors. Oh, it has a quiet mode for nighttime? Great, that's a big plus.", '다음으로 소음은 어느 정도인가요? 보통 퇴근 후 밤에 빨래를 해서 이웃에게 피해를 주고 싶지 않거든요. 아, 야간용 저소음 모드가 있다고요? 좋네요, 큰 장점이에요.'],
+      ['Q3', "And do you deliver and install it? Can you also take away my old machine? Free installation, and ten dollars to take the old one? That's reasonable.", '그리고 배송이랑 설치도 해주시나요? 기존 세탁기도 수거해 가실 수 있나요? 설치는 무료고, 기존 제품 수거는 만 원이요? 합리적이네요.'],
+      ['Wrap-up', "Alright, I think I'll order it today. Can I get it delivered by this weekend? Saturday afternoon? Perfect. Thanks a lot for your help!", '좋아요, 오늘 주문할게요. 이번 주말까지 배송될까요? 토요일 오후요? 완벽해요. 도와주셔서 감사합니다!']
+    ],
+    v: [["I'm calling about", '~ 때문에 전화드렸어요'], ['compact', '소형의'], ['narrow', '좁은'], ['do laundry', '빨래하다'], ['bother', '방해하다, 피해를 주다'], ['a big plus', '큰 장점'], ['install', '설치하다'], ['take away', '수거해 가다'], ['reasonable', '합리적인'], ['get it delivered', '배송받다']]
+  }, {
+    t: 'RP12 해결', q: "I'm sorry, but there is a problem you need to resolve. The washing machine was delivered, but it makes a loud banging noise and leaks water. Call the store, explain the problem, and offer two or three alternatives.",
+    qk: '해결해야 할 문제가 있습니다. 세탁기가 배송됐는데 쾅쾅 큰 소리가 나고 물이 샙니다. 매장에 전화해 문제를 설명하고 2~3가지 대안을 제시하세요.',
+    tip: '문제는 구체적으로(언제, 어떤 소리, 물이 어디로). 대안1(새 제품 교환 → 재고 없음 NO) → 대안2(기사 방문 수리 + 보상 → YES).',
+    p: [
+      ['Opening', "Hi, I bought a slim washing machine from you last week, and it was delivered on Saturday. But I'm afraid there's a problem. Every time it starts spinning, it makes this really loud banging noise, like someone's hitting it with a hammer. And this morning, I found water all over the floor. My downstairs neighbor even came up to check if everything was okay.", '안녕하세요, 지난주에 슬림 세탁기를 샀고 토요일에 배송받았는데요. 죄송하지만 문제가 있어요. 탈수만 시작하면 누가 망치로 치는 것처럼 쾅쾅 큰 소리가 나요. 그리고 오늘 아침엔 바닥에 물이 흥건했어요. 아랫집 분이 괜찮냐고 올라와 보셨을 정도예요.'],
+      ['Suggestion 1', "Since it's brand new, I'd like to exchange it for a new one. Could you send a replacement this week? Oh, that model is out of stock for a month? Hmm, that's a problem. I can't go a month without doing laundry.", '새 제품이니까 새것으로 교환하고 싶어요. 이번 주에 교환 제품을 보내주실 수 있나요? 아, 그 모델이 한 달간 품절이라고요? 음, 곤란하네요. 한 달 동안 빨래를 못 할 순 없어요.'],
+      ['Suggestion 2', "Then could you send a technician to fix it as soon as possible? Maybe it just wasn't installed properly. And since this has been a lot of trouble, would you be able to give me a discount or a gift card? Tomorrow evening, and a fifty-dollar gift card? Okay, that sounds fair.", '그럼 최대한 빨리 기사님을 보내서 고쳐주실 수 있나요? 설치가 제대로 안 된 것일 수도 있으니까요. 그리고 꽤 번거로웠으니 할인이나 상품권을 주실 수 있을까요? 내일 저녁에, 5만 원 상품권이요? 네, 그 정도면 괜찮네요.'],
+      ['Wrap-up', "Thanks for sorting this out so quickly. If it still doesn't work after the repair, though, I'd like a full refund. I'll see the technician tomorrow.", '빨리 처리해 주셔서 감사해요. 그래도 수리 후에도 안 되면 전액 환불받고 싶어요. 내일 기사님 뵐게요.']
+    ],
+    v: [["I'm afraid", '유감스럽게도'], ['spin', '(세탁기가) 탈수하다, 돌다'], ['banging noise', '쾅쾅 소리'], ['leak', '(물이) 새다'], ['exchange A for B', 'A를 B로 교환하다'], ['replacement', '교환품, 대체품'], ['out of stock', '품절된'], ['technician', '수리 기사'], ['sound fair', '공정해 보이다'], ['sort out', '해결하다'], ['full refund', '전액 환불']]
+  }, {
+    t: 'RP13 경험', q: 'That is the end of the situation. Have you ever had a problem with something you bought? Tell me what happened and how you solved it.',
+    qk: '상황극이 끝났습니다. 산 물건에 문제가 생긴 적이 있나요? 무슨 일이 있었고 어떻게 해결했는지 말해주세요.',
+    tip: '물건 + 시점 MP → 문제 발생 → 해결 과정(답답함 → 의외의 친절) → 교훈. 상담원의 반응이 타인의 감정 디테일이 돼요.',
+    p: [
+      ['MP', "Yes. Last winter, the noise-canceling headphones I'd bought just two months before suddenly stopped working on the left side.", '네. 지난겨울에 산 지 두 달밖에 안 된 노이즈캔슬링 헤드폰이 갑자기 왼쪽이 안 들렸어요.'],
+      ['Body', "They weren't cheap, and I used them every day on the subway, so I was really annoyed. I tried everything: resetting them, updating the app, even watching YouTube repair videos. Nothing worked. Then I found out the receipt was nowhere to be found, because I'd thrown away the box.", '싸지도 않았고 지하철에서 매일 쓰던 거라 정말 짜증이 났어요. 초기화, 앱 업데이트, 유튜브 수리 영상까지 다 해봤는데 아무것도 안 됐어요. 그런데 상자를 버리는 바람에 영수증도 어디에도 없더라고요.'],
+      ['Body', "I went to the service center anyway, expecting a long argument. But the staff member just checked the serial number and said it was still under warranty. She even felt bad that I'd wasted a whole weekend trying to fix it myself. They gave me a brand-new pair on the spot.", '그래도 길게 실랑이할 각오를 하고 서비스센터에 갔어요. 그런데 직원분이 시리얼 번호만 확인하더니 아직 보증 기간이라고 하셨어요. 제가 혼자 고치려고 주말을 통째로 날렸다니까 안타까워하시기까지 했어요. 그 자리에서 새 제품으로 바꿔주셨어요.'],
+      ['Conclusion', "Lesson learned: don't waste time trying to fix things yourself, and always register your products online.", '교훈은 이거예요. 혼자 고치느라 시간 낭비하지 말고, 제품은 꼭 온라인으로 등록해 둘 것.']
+    ],
+    v: [['noise-canceling', '소음 차단의'], ['stop working', '작동을 멈추다'], ['annoyed', '짜증 난'], ['reset', '초기화하다'], ['nowhere to be found', '어디에도 없는'], ['throw away', '버리다'], ['serial number', '일련번호'], ['under warranty', '보증 기간 중인'], ['on the spot', '그 자리에서'], ['lesson learned', '교훈을 얻었다']]
+  }]
+},
+{
+  id: 'rp-hotel', group: '롤플레이', icon: '🛎️', title: '호텔 예약 세트',
+  desc: '호텔에 객실·시설 문의(11) → 도착했더니 예약이 잘못됨(12) → 여행 중 숙소 문제 경험(13). 여행 예약 세트와 함께 준비하세요.',
+  items: [{
+    t: 'RP11 질문', q: "I'd like to give you a situation and ask you to act it out. You are planning a trip and want to stay at a hotel. Call the hotel and ask three or four questions about the rooms and facilities.",
+    qk: '상황극을 해주세요. 여행을 계획 중이고 호텔에 묵으려 합니다. 호텔에 전화해서 객실과 시설에 대해 3~4가지 질문하세요.',
+    tip: '여행 목적(부모님 결혼기념일)을 Opening에 넣으면 질문마다 이유가 생겨요. 객실 → 조식 → 주차·셔틀 순.',
+    p: [
+      ['Opening', "Hello, is this the Ocean View Hotel in Gangneung? Hi. I'm planning a trip there next month for my parents' anniversary, and I have a few questions about your rooms.", '안녕하세요, 강릉 오션뷰 호텔인가요? 네. 다음 달에 부모님 결혼기념일 여행을 계획 중인데, 객실에 대해 몇 가지 여쭤볼게요.'],
+      ['Q1', "First, do you have any rooms with an ocean view for the second weekend of next month? We need two rooms, one for my parents and one for me. Oh, you have them on the tenth floor? Wonderful.", '먼저 다음 달 둘째 주 주말에 바다 전망 객실이 있나요? 부모님 방 하나, 제 방 하나, 이렇게 두 개가 필요해요. 아, 10층에 있다고요? 좋네요.'],
+      ['Q2', "Next, is breakfast included? My dad is really picky about breakfast, so I want to make sure. A buffet with Korean and Western food? He'll love that.", '다음으로 조식 포함인가요? 아빠가 아침밥에 엄청 까다로우셔서 확실히 하고 싶어요. 한식이랑 양식 뷔페요? 아빠가 좋아하시겠네요.'],
+      ['Q3', "And we're taking the KTX, so is there a shuttle bus from Gangneung Station? Every thirty minutes? Perfect. Oh, one more thing. Is there anything special you can do for an anniversary, like a cake? A small cake and a bottle of wine for free? Wow, that's so thoughtful.", '그리고 KTX를 타고 가는데 강릉역에서 셔틀버스가 있나요? 30분마다요? 완벽해요. 아, 하나 더요. 케이크 같은 기념일 이벤트도 해주시나요? 작은 케이크랑 와인 한 병을 무료로요? 와, 정말 세심하시네요.'],
+      ['Wrap-up', "Great. Please book both rooms under the name Jihoon Kim, and could you keep the cake a secret? Thank you so much!", '좋아요. 두 방 모두 김지훈 이름으로 예약해 주시고, 케이크는 비밀로 해주시겠어요? 정말 감사해요!']
+    ],
+    v: [['anniversary', '기념일'], ['ocean view', '바다 전망'], ['be included', '포함되다'], ['picky about', '~에 까다로운'], ['make sure', '확실히 하다'], ['shuttle bus', '셔틀버스'], ['every thirty minutes', '30분마다'], ['thoughtful', '세심한, 사려 깊은'], ['book ~ under the name', '~ 이름으로 예약하다'], ['keep ~ a secret', '~을 비밀로 하다']]
+  }, {
+    t: 'RP12 해결', q: "I'm sorry, but there is a problem you need to resolve. When you arrive at the hotel, the front desk says they have only one room under your name, not two. Explain the situation and offer two or three alternatives.",
+    qk: '해결해야 할 문제가 있습니다. 호텔에 도착하니 프런트에서 예약이 두 개가 아니라 한 개만 되어 있다고 합니다. 상황을 설명하고 2~3가지 대안을 제시하세요.',
+    tip: '대면 상황 + 화가 나도 정중하게. 증거(확인 메일) 제시 → 대안1(같은 층 방 → 만실 NO) → 대안2(업그레이드/근처 호텔 + 비용 부담 → YES).',
+    p: [
+      ['Opening', "Excuse me, I think there's been a mistake. I definitely booked two ocean-view rooms, not one. Here's the confirmation email on my phone. See? Two rooms, under Jihoon Kim. My parents have been traveling all day, and they're really tired, so I need to sort this out quickly.", '실례지만 착오가 있는 것 같아요. 분명히 바다 전망 방을 하나가 아니라 두 개 예약했어요. 여기 휴대폰에 확인 메일 있어요. 보이시죠? 김지훈 이름으로 방 두 개요. 부모님이 하루 종일 이동하셔서 많이 피곤하시니 빨리 해결해야 해요.'],
+      ['Suggestion 1', "Could you just give us another ocean-view room on the same floor? Oh, you're fully booked this weekend? Even a city-view room? Nothing at all? Hmm, that's really not ideal.", '그냥 같은 층에 바다 전망 방 하나 더 주실 수 있나요? 아, 이번 주말 만실이라고요? 시티뷰 방도요? 하나도 없다고요? 음, 정말 곤란하네요.'],
+      ['Suggestion 2', "Then how about this? Could you upgrade the room we have to a suite with two bedrooms, at no extra charge, since this was your mistake? You have one suite left? Great. And my parents' anniversary cake is still on, right? Okay, perfect.", '그럼 이건 어떨까요? 호텔 측 실수니까 지금 방을 침실 두 개짜리 스위트룸으로 추가 비용 없이 업그레이드해 주실 수 있나요? 스위트룸이 하나 남았다고요? 좋아요. 그리고 부모님 기념일 케이크는 그대로 준비되는 거죠? 네, 완벽해요.'],
+      ['Wrap-up', "Thank you for handling this so quickly. My parents are going to be thrilled when they see the suite. Could we get the keys now?", '빨리 처리해 주셔서 감사해요. 부모님이 스위트룸 보시면 엄청 좋아하실 거예요. 지금 키 받을 수 있을까요?']
+    ],
+    v: [["there's been a mistake", '착오가 있었다'], ['confirmation email', '예약 확인 메일'], ['sort this out', '이 문제를 해결하다'], ['fully booked', '만실인, 예약이 꽉 찬'], ['not ideal', '곤란한, 이상적이지 않은'], ['upgrade A to B', 'A를 B로 업그레이드하다'], ['at no extra charge', '추가 요금 없이'], ['be still on', '여전히 유효하다'], ['handle', '처리하다'], ['thrilled', '매우 기쁜']]
+  }, {
+    t: 'RP13 경험', q: 'That is the end of the situation. Have you ever had a problem with accommodations while traveling? Tell me what happened and how you handled it.',
+    qk: '상황극이 끝났습니다. 여행 중 숙소에 문제가 생긴 적이 있나요? 무슨 일이 있었고 어떻게 대처했나요?',
+    tip: '사진과 다른 숙소(사실) → 실망 → 친구들의 반응(타인) → 의외의 해결. "사진이 전부가 아니다"라는 교훈으로 깔끔하게.',
+    p: [
+      ['MP', "Yes. A few years ago, I booked a guesthouse in Busan for a trip with my friends, and it looked nothing like the pictures.", '네. 몇 년 전에 친구들이랑 부산 여행을 가려고 게스트하우스를 예약했는데, 사진이랑 완전 딴판이었어요.'],
+      ['Body', "Online, it had a big sunny room with a sea view. But when we got there, the room was tiny, it smelled like cigarettes, and the 'sea view' was a small window where you could see a slice of the ocean between two buildings if you leaned out. One of my friends took a photo of it and said, 'Found the ocean!' We laughed, but honestly, we were pretty upset, because I'd been the one who booked it.", '온라인에서는 바다가 보이는 크고 밝은 방이었어요. 그런데 도착해 보니 방은 코딱지만 하고 담배 냄새가 났고, "오션뷰"는 몸을 내밀어야 건물 두 개 사이로 바다가 손톱만큼 보이는 작은 창문이었어요. 친구 하나가 그걸 사진 찍으면서 "바다 찾았다!" 했죠. 웃긴 했는데 솔직히 꽤 속상했어요. 제가 예약한 거였거든요.'],
+      ['Body', "So I went down and politely showed the owner the photos from the website. She was embarrassed and admitted the pictures were of a different room that was being repaired. She gave us a partial refund and recommended a seafood restaurant run by her cousin, where we got free fried shrimp.", '그래서 내려가서 사장님께 웹사이트 사진을 정중하게 보여드렸어요. 사장님은 민망해하시면서 사진은 수리 중인 다른 방이라고 인정하셨어요. 일부 환불해 주시고, 사촌분이 하는 횟집을 추천해 주셨는데 거기서 새우튀김을 서비스로 받았어요.'],
+      ['Conclusion', "Since then, I always read reviews with photos taken by real guests. Pictures from the owner don't tell the whole story.", '그 후로는 항상 실제 투숙객이 찍은 사진 리뷰를 읽어요. 주인이 올린 사진이 전부를 말해주진 않거든요.']
+    ],
+    v: [['look nothing like', '~와 전혀 다르다'], ['tiny', '아주 작은'], ['a slice of', '~의 한 조각'], ['lean out', '몸을 내밀다'], ['upset', '속상한'], ['politely', '정중하게'], ['admit', '인정하다'], ['partial refund', '부분 환불'], ['run by', '~가 운영하는'], ["don't tell the whole story", '전부를 말해주지 않는다']]
+  }]
+},
+{
+  id: 'rp-car', group: '롤플레이', icon: '🚗', title: '렌터카 세트',
+  desc: '렌터카 업체에 문의(11) → 차를 빌렸는데 고장·사고(12) → 차나 교통수단 관련 문제 경험(13). 교통 돌발과 소재를 공유해요.',
+  items: [{
+    t: 'RP11 질문', q: "I'd like to give you a situation and ask you to act it out. You want to rent a car for a trip. Call the car rental company and ask three or four questions about renting a car.",
+    qk: '상황극을 해주세요. 여행을 위해 차를 빌리려고 합니다. 렌터카 회사에 전화해서 3~4가지 질문하세요.',
+    tip: '차종 → 보험 → 반납 조건(연료·시간) 순서가 자연스러워요. 각 질문 앞에 이유(가족 4명, 초행길)를 붙이세요.',
+    p: [
+      ['Opening', "Hi, I'm calling to ask about renting a car on Jeju Island. I'm going there with my family next month, and I've never rented a car before, so I have a few questions.", '안녕하세요, 제주도 렌터카 문의 때문에 전화드렸어요. 다음 달에 가족이랑 가는데 차를 빌려본 적이 없어서 몇 가지 여쭤볼게요.'],
+      ['Q1', "First, what kind of cars do you have for four adults with luggage? We'll have two big suitcases. An SUV? That sounds good. Is it an electric car or a gas car? Electric? Oh, are there enough charging stations on the island? Everywhere? Okay, great.", '먼저 어른 넷이 짐까지 실을 수 있는 차로는 어떤 게 있나요? 큰 캐리어가 두 개예요. SUV요? 좋네요. 전기차인가요, 휘발유차인가요? 전기차요? 아, 섬에 충전소가 충분한가요? 어디에나 있다고요? 네, 좋아요.'],
+      ['Q2', "Next, what kind of insurance do you offer? Since I'll be driving on roads I don't know, I'd like full coverage. Full coverage is an extra twenty dollars a day? That's fine. Better safe than sorry.", '다음으로 보험은 어떤 게 있나요? 모르는 길을 운전할 거라 완전 자차 보험을 들고 싶어요. 하루에 2만 원 추가라고요? 괜찮아요. 돌다리도 두들겨 보고 건너야죠.'],
+      ['Q3', "And what are the rules for returning the car? Do I need to charge it back to full? Eighty percent is fine? Got it. And if our flight is delayed, can I return it a bit late? Up to an hour is okay? Perfect.", '그리고 반납 규정은 어떻게 되나요? 완충해서 돌려드려야 하나요? 80%면 된다고요? 알겠어요. 그리고 비행기가 지연되면 조금 늦게 반납해도 되나요? 한 시간까지는 괜찮다고요? 완벽해요.'],
+      ['Wrap-up', "Okay, I'd like to book the SUV for three days, from the fifteenth. Should I pick it up at the airport? Thank you, you've been really helpful!", '네, 15일부터 3일간 SUV로 예약할게요. 공항에서 픽업하면 되나요? 감사합니다, 정말 도움이 많이 됐어요!']
+    ],
+    v: [['rent a car', '차를 빌리다'], ['luggage', '짐'], ['electric car', '전기차'], ['charging station', '충전소'], ['full coverage', '완전 보장 보험'], ['better safe than sorry', '조심해서 나쁠 것 없다'], ['return', '반납하다'], ['be delayed', '지연되다'], ['pick up', '(차를) 인수하다'], ["you've been really helpful", '큰 도움이 됐어요']]
+  }, {
+    t: 'RP12 해결', q: "I'm sorry, but there is a problem you need to resolve. While driving the rental car, a warning light came on and the car stopped working. Call the rental company, explain the situation, and offer two or three alternatives.",
+    qk: '해결해야 할 문제가 있습니다. 렌터카를 운전하던 중 경고등이 켜지고 차가 멈췄습니다. 렌터카 회사에 전화해 상황을 설명하고 2~3가지 대안을 제시하세요.',
+    tip: '위치·상황·안전 여부를 먼저. 대안1(그 자리에서 수리 → 2시간 대기 NO) → 대안2(대체 차량 배달 + 택시비 → YES). 가족 걱정(감정)을 섞으세요.',
+    p: [
+      ['Opening', "Hi, I rented an SUV from you yesterday, and we've got a problem. We were driving along the coastal road near Hyeopjae Beach, and suddenly a red warning light came on and the car just died. We pulled over safely, but it won't start again. My parents are with me, and it's getting really hot in here.", '안녕하세요, 어제 SUV를 빌렸는데 문제가 생겼어요. 협재해수욕장 근처 해안도로를 달리던 중에 갑자기 빨간 경고등이 켜지더니 차가 그냥 멈췄어요. 안전하게 갓길에 세웠는데 시동이 다시 안 걸려요. 부모님이랑 같이 있는데 차 안이 너무 더워지고 있어요.'],
+      ['Suggestion 1', "Could you send a mechanic to fix it here? Oh, it would take about two hours for someone to get here? Hmm, that's too long. My parents can't wait in this heat for two hours.", '정비 기사님을 보내서 여기서 고쳐주실 수 있나요? 아, 오는 데 두 시간쯤 걸린다고요? 음, 너무 길어요. 부모님이 이 더위에 두 시간을 기다리실 순 없어요.'],
+      ['Suggestion 2', "Then how about this? We'll take a taxi to the café right next to the beach and wait there. Could you bring a replacement car to that café, and cover our taxi fare? Within an hour, and you'll refund the taxi? That works. Thank you.", '그럼 이렇게 하면 어떨까요? 저희는 택시 타고 해변 바로 옆 카페로 가서 기다릴게요. 대체 차량을 그 카페로 가져다주시고 택시비를 부담해 주시겠어요? 한 시간 안에, 택시비도 환불해 주신다고요? 좋아요. 감사합니다.'],
+      ['Wrap-up', "I'll text you the name of the café. And I hope we won't be charged for the lost time, right? Okay, great. See you soon.", '카페 이름은 문자로 보내드릴게요. 그리고 손해 본 시간에 대해서는 요금이 안 나가는 거죠? 네, 좋아요. 이따 뵐게요.']
+    ],
+    v: [['coastal road', '해안도로'], ['warning light', '경고등'], ['come on', '(불이) 켜지다'], ['die', '(차가) 멈추다, 꺼지다'], ['pull over', '차를 길가에 세우다'], ["won't start", '시동이 안 걸리다'], ['mechanic', '정비사'], ['replacement car', '대체 차량'], ['cover the fare', '요금을 부담하다'], ['be charged for', '~에 대해 요금이 청구되다']]
+  }, {
+    t: 'RP13 경험', q: 'That is the end of the situation. Have you ever had a problem while driving or using transportation? Tell me what happened in detail.',
+    qk: '상황극이 끝났습니다. 운전하거나 교통수단을 이용하다 문제가 생긴 적이 있나요? 무슨 일이 있었는지 자세히 말해주세요.',
+    tip: '초보 운전 시절 첫 경험 + 문제 경험의 결합. 당황(감정) → 낯선 사람의 도움(타인) → 지금의 습관(교훈)으로 정리.',
+    p: [
+      ['MP', "Yes. Right after I got my driver's license, I got a flat tire on the highway in the middle of the night. It was one of the scariest moments of my life.", '네. 운전면허를 따자마자 한밤중에 고속도로에서 타이어가 펑크 났어요. 인생에서 가장 무서웠던 순간 중 하나였어요.'],
+      ['Body', "I was driving my dad's car back to Seoul from my cousin's wedding. Suddenly, I heard a loud pop, and the car started shaking. I managed to pull over onto the shoulder, but trucks were flying past me, and the whole car shook every time. I had no idea how to change a tire, and my phone was at five percent.", '사촌 결혼식에 갔다가 아빠 차를 몰고 서울로 돌아오던 길이었어요. 갑자기 펑 하는 소리가 나더니 차가 흔들리기 시작했어요. 간신히 갓길에 세웠는데 트럭들이 쌩쌩 지나갈 때마다 차 전체가 흔들렸어요. 타이어 가는 법도 몰랐고 휴대폰 배터리는 5%였어요.'],
+      ['Body', "I called my insurance company with shaking hands, and they said a tow truck would come in forty minutes. While I was waiting, a highway patrol car stopped behind me and turned on its lights to keep me safe. The officer said, 'First time? Don't worry, it happens to everyone.' That really calmed me down.", '떨리는 손으로 보험사에 전화했더니 견인차가 40분 뒤에 온다고 했어요. 기다리는 동안 고속도로 순찰차가 제 뒤에 서서 안전하게 경광등을 켜줬어요. 경찰관이 "처음이에요? 걱정 마요, 누구나 겪어요"라고 했는데 그게 정말 마음을 진정시켜 줬어요.'],
+      ['Conclusion', "Since then, I always check my tires before a long drive, and I keep a power bank in the car. My dad still teases me about calling him crying that night.", '그 후로는 장거리 운전 전에 항상 타이어를 확인하고, 차에 보조배터리를 둬요. 아빠는 아직도 그날 밤 제가 울면서 전화했다고 놀리세요.']
+    ],
+    v: [["get a driver's license", '운전면허를 따다'], ['flat tire', '펑크 난 타이어'], ['pop', '펑 하는 소리'], ['shoulder', '갓길'], ['fly past', '쌩 지나가다'], ['change a tire', '타이어를 갈다'], ['tow truck', '견인차'], ['highway patrol', '고속도로 순찰대'], ['calm ~ down', '~를 진정시키다'], ['power bank', '보조배터리']]
+  }]
+},
+{
+  id: 'rp-gym', group: '롤플레이', icon: '🏋️‍♀️', title: '헬스장 등록 세트',
+  desc: '헬스장·운동 시설 등록 문의(11) → 다쳐서 운동을 못 하게 됨(12: 일시정지·양도·환불) → 운동하다 다친 경험(13). 헬스·요가 서베이와 연결돼요.',
+  items: [{
+    t: 'RP11 질문', q: "I'd like to give you a situation and ask you to act it out. You want to join a new gym. Call the gym and ask three or four questions to get the information you need.",
+    qk: '상황극을 해주세요. 새 헬스장에 등록하려고 합니다. 헬스장에 전화해서 필요한 정보를 얻기 위해 3~4가지 질문하세요.',
+    tip: '운영 시간 → 요금·프로모션 → PT·샤워 시설. "Is there a trial?" 같은 질문으로 신중한 소비자 캐릭터를 보여주세요.',
+    p: [
+      ['Opening', "Hi, I just moved to this neighborhood, and I'm looking for a gym near my place. I'd like to ask a few things about your membership.", '안녕하세요, 이 동네로 막 이사 왔는데 집 근처 헬스장을 찾고 있어요. 회원권에 대해 몇 가지 여쭤보고 싶어요.'],
+      ['Q1', "First, what are your hours? I usually work out early in the morning before work, like six. Oh, you open at five thirty? Wow, that's early. Good.", '먼저 운영 시간이 어떻게 되나요? 저는 보통 출근 전 아침 6시쯤 운동하거든요. 아, 5시 반에 여신다고요? 와, 이르네요. 좋아요.'],
+      ['Q2', "Next, how much is a membership? Is it cheaper if I sign up for a longer period? Six months is thirty percent cheaper than monthly? Hmm, tempting. But is there a free trial so I can check out the place first? A one-day pass? Great, I'll try that first.", '다음으로 회원권은 얼마예요? 길게 등록하면 더 저렴한가요? 6개월이 월 단위보다 30% 싸다고요? 음, 끌리네요. 그런데 먼저 둘러볼 수 있게 무료 체험이 있나요? 1일 이용권이요? 좋아요, 그거 먼저 해볼게요.'],
+      ['Q3', "Last question. Are towels and workout clothes included, and do you have showers? I'm going straight to work after, so that's really important. All included? Perfect.", '마지막 질문이요. 수건이랑 운동복도 포함되고 샤워 시설도 있나요? 운동하고 바로 출근할 거라 정말 중요하거든요. 다 포함이라고요? 완벽해요.'],
+      ['Wrap-up', "Okay, I'll stop by tomorrow morning for the one-day pass. Thanks for all the information!", '네, 내일 아침에 1일 이용권으로 들를게요. 알려주셔서 감사해요!']
+    ],
+    v: [['membership', '회원권'], ['work out', '운동하다'], ['sign up for', '~에 등록하다'], ['tempting', '끌리는, 솔깃한'], ['free trial', '무료 체험'], ['check out', '둘러보다, 확인하다'], ['one-day pass', '1일 이용권'], ['workout clothes', '운동복'], ['go straight to', '~로 바로 가다'], ['stop by', '들르다']]
+  }, {
+    t: 'RP12 해결', q: "I'm sorry, but there is a problem you need to resolve. You signed up for a six-month membership, but you hurt your knee and can't work out for two months. Call the gym, explain the situation, and offer two or three alternatives.",
+    qk: '해결해야 할 문제가 있습니다. 6개월 회원권을 등록했는데 무릎을 다쳐 두 달간 운동을 못 하게 됐습니다. 헬스장에 전화해 상황을 설명하고 2~3가지 대안을 제시하세요.',
+    tip: '증빙(진단서) 언급으로 신뢰감. 대안1(환불 → 규정상 불가 NO) → 대안2(일시정지 + 양도 가능 여부 → YES).',
+    p: [
+      ['Opening', "Hi, this is Jihoon Kim. I signed up for a six-month membership about a month ago. Unfortunately, I hurt my knee playing soccer last weekend, and my doctor says I can't work out for at least two months. I have a doctor's note if you need it.", '안녕하세요, 김지훈입니다. 한 달쯤 전에 6개월 회원권을 등록했는데요. 안타깝게도 지난 주말에 축구하다 무릎을 다쳐서, 의사가 최소 두 달은 운동하면 안 된대요. 필요하시면 진단서도 있어요.'],
+      ['Suggestion 1', "So I was wondering if I could get a refund for the remaining months. Oh, long-term memberships aren't refundable? Hmm, I see. That's a bit disappointing.", '그래서 남은 기간을 환불받을 수 있을까 해서요. 아, 장기 회원권은 환불이 안 된다고요? 음, 그렇군요. 좀 아쉽네요.'],
+      ['Suggestion 2', "Then could you pause my membership for two months and start it again when I'm better? With a doctor's note, you can pause it for up to three months? That's great. And if my knee takes longer to heal, could I transfer the rest to my friend? For a small fee? Okay, that sounds fair.", '그럼 두 달간 회원권을 일시정지하고 나으면 다시 시작할 수 있을까요? 진단서가 있으면 최대 3개월까지 정지가 된다고요? 좋네요. 그리고 무릎이 더 오래 걸리면 남은 기간을 친구한테 양도할 수 있나요? 약간의 수수료로요? 네, 합리적이네요.'],
+      ['Wrap-up', "Thank you so much. I'll email you the doctor's note today. Hopefully I'll see you in two months!", '정말 감사해요. 오늘 진단서 이메일로 보낼게요. 두 달 뒤에 뵐 수 있으면 좋겠네요!']
+    ],
+    v: [['unfortunately', '안타깝게도'], ['hurt my knee', '무릎을 다치다'], ["doctor's note", '진단서, 소견서'], ['I was wondering if', '~할 수 있을까 해서요'], ['remaining', '남은'], ['refundable', '환불 가능한'], ['pause', '일시정지하다'], ['heal', '낫다'], ['transfer', '양도하다'], ['for a small fee', '약간의 수수료로']]
+  }, {
+    t: 'RP13 경험', q: 'That is the end of the situation. Have you ever gotten hurt while exercising or doing an activity? Tell me what happened.',
+    qk: '상황극이 끝났습니다. 운동하거나 활동하다가 다친 적이 있나요? 무슨 일이 있었는지 말해주세요.',
+    tip: '욕심(무리한 중량) → 부상(사실) → 트레이너·엄마의 반응(타인) → 교훈. 헬스 서베이 과거경험으로도 그대로 쓸 수 있어요.',
+    p: [
+      ['MP', "Yes. About two years ago, I hurt my back at the gym because I was trying to show off.", '네. 2년쯤 전에 헬스장에서 허세 부리다가 허리를 다쳤어요.'],
+      ['Body', "I was doing deadlifts, and a guy next to me was lifting a lot more than I was. I got competitive, so I added way more weight than usual, without warming up properly. On the third rep, I felt something snap in my lower back. I couldn't even stand up straight. My trainer rushed over and helped me lie down, and he looked really worried.", '데드리프트를 하고 있었는데, 옆 사람이 저보다 훨씬 무겁게 들고 있었어요. 경쟁심이 생겨서 제대로 몸도 안 풀고 평소보다 훨씬 무거운 무게를 끼웠어요. 세 번째 반복에서 허리 아래쪽에서 뭔가 뚝 하는 느낌이 났어요. 똑바로 설 수도 없었죠. 트레이너가 달려와서 눕는 걸 도와줬는데 정말 걱정스러운 얼굴이었어요.'],
+      ['Body', "I had to take three days off work and walk like an old man for two weeks. The worst part was my mom. She came over with herbal medicine and lectured me the whole time, saying, 'Who were you trying to impress?' I had nothing to say.", '회사를 사흘 쉬어야 했고 2주 동안 노인처럼 걸어 다녔어요. 최악은 엄마였어요. 한약을 들고 오셔서 내내 "누구한테 잘 보이려고 그랬니?" 하고 잔소리하셨어요. 할 말이 없었죠.'],
+      ['Conclusion', "Lesson learned. Now I always warm up for ten minutes, and I never compare myself to the guy next to me.", '교훈을 얻었죠. 이제는 항상 10분씩 몸을 풀고, 절대 옆 사람과 비교하지 않아요.']
+    ],
+    v: [['show off', '과시하다, 허세 부리다'], ['get competitive', '경쟁심이 생기다'], ['warm up', '몸을 풀다'], ['rep', '(운동) 반복 횟수'], ['snap', '뚝 하고 끊어지다(소리)'], ['stand up straight', '똑바로 서다'], ['rush over', '급히 달려오다'], ['take ~ days off', '~일 쉬다'], ['herbal medicine', '한약'], ['impress', '좋은 인상을 주다']]
   }]
 },
 {
@@ -1381,6 +1792,168 @@ window.TOPICS = [
   }]
 },
 {
+  id: 'industry', group: '돌발', icon: '🏭', title: '산업·회사',
+  desc: '돌발: 우리나라의 대표 산업, 내가 일하는 업계의 변화. 14·15번(어드밴스)에서도 자주 나오는 주제라 같이 준비하면 효율적이에요.',
+  items: [{
+    t: '묘사', q: 'Tell me about a well-known industry in your country. What is it, and why is it famous?',
+    qk: '당신 나라의 잘 알려진 산업에 대해 말해주세요. 어떤 산업이고 왜 유명한가요?',
+    tip: '반도체·자동차처럼 뻔한 답 대신 "콘텐츠 산업(웹툰)"으로 구체적 MP. 과거(아무도 몰랐던 K-드라마) → 현재(세계 1위)로 대조.',
+    p: [
+      ['MP', "Korea is famous for things like smartphones and cars, but the industry I find most interesting is the content industry: K-pop, dramas, and especially webtoons.", '한국은 스마트폰이나 자동차로 유명하지만, 제가 제일 흥미롭게 보는 산업은 콘텐츠 산업이에요. K팝, 드라마, 특히 웹툰이요.'],
+      ['Past', "When I studied in Australia for a semester about twelve years ago, almost nobody there knew anything about Korean culture. When I said I was Korean, people asked me about North Korea or kimchi, and that was about it.", '12년쯤 전에 호주에서 한 학기 공부했을 때, 거기선 한국 문화에 대해 아는 사람이 거의 없었어요. 한국 사람이라고 하면 북한이나 김치 얘기를 묻는 게 다였죠.'],
+      ['Present', "Now it's completely different. Korean dramas are always in Netflix's global top ten, and webtoons, which are comics you read by scrolling down on your phone, are turned into movies and series all over the world. My American coworker binge-read a webtoon in one weekend and then told me about the plot like it was the best thing ever written. It was a Korean story I hadn't even heard of.", '지금은 완전히 달라요. 한국 드라마는 늘 넷플릭스 글로벌 톱10에 있고, 휴대폰으로 아래로 스크롤해서 보는 만화인 웹툰이 전 세계에서 영화와 시리즈로 만들어져요. 미국인 동료는 주말 동안 웹툰 하나를 정주행하고 나서 역사상 최고의 이야기인 것처럼 줄거리를 설명해 줬어요. 저는 들어본 적도 없는 한국 이야기였어요.'],
+      ['Conclusion', "So I think content has become one of Korea's most powerful exports. Honestly, it makes me kind of proud.", '그래서 콘텐츠가 한국의 가장 강력한 수출품 중 하나가 됐다고 생각해요. 솔직히 좀 뿌듯해요.']
+    ],
+    v: [['content industry', '콘텐츠 산업'], ['semester', '학기'], ['that was about it', '그게 다였다'], ['global top ten', '글로벌 톱10'], ['be turned into', '~로 만들어지다'], ['binge-read', '정주행하다(읽기)'], ['plot', '줄거리'], ["haven't even heard of", '들어본 적도 없다'], ['export', '수출품'], ['proud', '자랑스러운, 뿌듯한']]
+  }, {
+    t: '비교', q: 'How has the industry you work in changed over the years? What are the biggest changes?',
+    qk: '당신이 일하는 업계는 몇 년 사이 어떻게 변했나요? 가장 큰 변화는 무엇인가요?',
+    tip: '업계 변화를 "내 업무 하루"로 보여주면 추상적이지 않아요. 과거(TV 광고·감) vs 현재(데이터·인플루언서·AI 도구), 선배의 말로 대조.',
+    p: [
+      ['MP', "I work in marketing for an IT company, and the industry has changed more in the last five years than in the twenty years before that.", '저는 IT 회사에서 마케팅을 하는데, 이 업계는 지난 20년보다 최근 5년 동안 더 많이 변했어요.'],
+      ['Past', "When my team leader started his career, marketing was mostly about TV commercials and big banners in subway stations. You spent a huge budget, waited a month, and honestly just hoped it worked. He says decisions were made by whoever had the best gut feeling in the meeting room.", '팀장님이 처음 일을 시작했을 때 마케팅은 주로 TV 광고나 지하철역 대형 현수막이었대요. 큰 예산을 쓰고 한 달을 기다린 다음 솔직히 잘되길 바랄 뿐이었다고요. 회의실에서 감이 제일 좋은 사람이 결정했다고 하더라고요.'],
+      ['Present', "Now, everything is about data. We can see in real time how many people click an ad, and if it isn't working, we change it the same afternoon. We also work with influencers a lot more than celebrities, because people trust a YouTuber with fifty thousand fans more than a famous actor. And recently, AI tools write the first draft of our ads, so my job has shifted from writing to choosing and editing.", '지금은 모든 게 데이터예요. 광고를 몇 명이 클릭하는지 실시간으로 보고, 반응이 없으면 그날 오후에 바로 바꿔요. 유명인보다 인플루언서와 일하는 경우도 훨씬 많아졌어요. 사람들이 유명 배우보다 구독자 5만 명짜리 유튜버를 더 믿거든요. 그리고 최근엔 AI 도구가 광고 초안을 써줘서 제 일은 쓰는 것에서 고르고 다듬는 것으로 바뀌었어요.'],
+      ['Conclusion', "It's faster and smarter, but also more stressful, because the numbers never sleep. My team leader says he misses the days when he could wait a month for results.", '더 빠르고 똑똑해졌지만 숫자가 잠들지 않으니까 스트레스도 더 커요. 팀장님은 결과를 한 달 기다릴 수 있던 시절이 그립다고 하세요.']
+    ],
+    v: [["start one's career", '일을 시작하다'], ['TV commercial', 'TV 광고'], ['budget', '예산'], ['gut feeling', '직감'], ['in real time', '실시간으로'], ['influencer', '인플루언서'], ['first draft', '초안'], ['shift from A to B', 'A에서 B로 바뀌다'], ['the numbers never sleep', '숫자는 쉬지 않는다'], ['miss the days when', '~하던 시절이 그립다']]
+  }]
+},
+{
+  id: 'school', group: '돌발', icon: '🏫', title: '학교·교육',
+  desc: '돌발: 다녔던 학교 묘사, 학창 시절 기억에 남는 경험. 14번 "교육의 변화", 15번 "사교육 이슈"와 연결돼요.',
+  items: [{
+    t: '묘사', q: 'Describe the high school you went to. What was it like, and what did you do there?',
+    qk: '다녔던 고등학교를 묘사해 주세요. 어떤 곳이었고, 거기서 무엇을 했나요?',
+    tip: '건물 묘사는 짧게, 한국만의 학교 생활(야자·급식·교복)을 길게. "그땐 싫었지만 지금은 그리운" 감정 대조로 마무리.',
+    p: [
+      ['MP', "I went to an all-boys high school in Seoul, and the first thing I remember is the long hill we had to climb every morning to get there.", '저는 서울에 있는 남고를 다녔는데, 제일 먼저 떠오르는 건 매일 아침 등교하려면 올라야 했던 긴 언덕이에요.'],
+      ['Body', "The building itself was old and pretty plain: four floors of gray concrete with a big dirt field in front. In winter, the classrooms were freezing, so we wore our padded jackets over our school uniforms, even though it was against the rules. Our teachers just gave up on that one.", '건물 자체는 낡고 꽤 밋밋했어요. 회색 콘크리트 4층 건물에 앞에는 큰 흙 운동장이 있었죠. 겨울엔 교실이 꽁꽁 얼어서 규칙 위반인데도 교복 위에 패딩을 입었어요. 선생님들도 그건 포기하셨어요.'],
+      ['Body', "What made it really Korean was the schedule. Classes ended around four, but then we had 'night self-study' until ten, sitting in silence and solving workbooks. The only thing we looked forward to was lunch and dinner in the cafeteria, especially on fried chicken days. Everyone would literally run down the stairs when the bell rang.", '정말 한국적이었던 건 일과였어요. 수업은 4시쯤 끝났지만 그 후 밤 10시까지 "야간 자율학습"을 하면서 조용히 앉아 문제집을 풀었어요. 유일하게 기다려지던 건 급식실 점심이랑 저녁, 특히 치킨 나오는 날이었어요. 종이 울리면 다들 말 그대로 계단을 뛰어 내려갔죠.'],
+      ['Conclusion', "Back then, I couldn't wait to graduate. But now, whenever I meet my high school friends, we end up talking about those nights and laughing for hours.", '그땐 빨리 졸업하고 싶어서 안달이었어요. 그런데 지금은 고등학교 친구들을 만나면 결국 그 밤들 얘기를 하면서 몇 시간씩 웃어요.']
+    ],
+    v: [['all-boys school', '남학교'], ['plain', '밋밋한, 수수한'], ['dirt field', '흙 운동장'], ['freezing', '꽁꽁 얼 듯 추운'], ['padded jacket', '패딩 점퍼'], ['against the rules', '규칙 위반인'], ['give up on', '~을 포기하다'], ['in silence', '조용히'], ['cafeteria', '급식실, 구내식당'], ["can't wait to", '~하고 싶어 안달이다']]
+  }, {
+    t: '과거경험', q: 'Tell me about a memorable teacher or experience from your school days. What happened, and why do you remember it?',
+    qk: '학창 시절 기억에 남는 선생님이나 경험에 대해 말해주세요. 무슨 일이 있었고 왜 기억에 남나요?',
+    tip: '오픽 준비생에게 딱 맞는 소재: 영어 말하기를 처음 칭찬해 준 선생님. 창피함 → 칭찬(타인의 말) → 지금 시험 준비까지 연결.',
+    p: [
+      ['MP', "The teacher I remember most is my English teacher in my second year of high school, Ms. Park. She's actually part of the reason I'm still studying English.", '제가 제일 기억하는 선생님은 고2 때 영어 선생님인 박 선생님이에요. 사실 제가 아직도 영어 공부를 하는 이유 중 하나예요.'],
+      ['Body', "Back then, English class was all about grammar and reading for the college entrance exam. Nobody actually spoke. But Ms. Park started every class with a two-minute speech, and each day a different student had to talk about anything in English. When it was my turn, I talked about my favorite movie, and I was so nervous that my voice was shaking. The whole class giggled when I said 'chicken' instead of 'kitchen.'", '그때 영어 수업은 수능용 문법과 독해가 전부였어요. 실제로 말하는 사람은 없었죠. 그런데 박 선생님은 매 수업을 2분 스피치로 시작했고, 매일 다른 학생이 아무 주제로나 영어로 말해야 했어요. 제 차례가 됐을 때 좋아하는 영화 얘기를 했는데, 너무 긴장해서 목소리가 떨렸어요. "kitchen" 대신 "chicken"이라고 했을 땐 반 전체가 킥킥거렸고요.'],
+      ['Body', "I wanted to disappear. But after class, she called me over and said, 'Your grammar wasn't perfect, but you made everyone listen. That's what real speaking is.' Nobody had ever said anything like that to me about English. I went home and practiced talking to myself in the mirror that night.", '쥐구멍에 숨고 싶었어요. 그런데 수업 끝나고 선생님이 저를 불러서 "문법은 완벽하지 않았지만 모두가 귀 기울이게 만들었어. 그게 진짜 말하기야"라고 하셨어요. 영어에 대해 그런 말을 해준 사람은 처음이었어요. 그날 밤 집에 가서 거울 보며 혼잣말을 연습했어요.'],
+      ['Conclusion', "So whenever I prepare for a speaking test like this one, I still think about what she said. I hope she'd be proud.", '그래서 지금 같은 말하기 시험을 준비할 때마다 아직도 그 말을 떠올려요. 선생님이 뿌듯해하셨으면 좋겠어요.']
+    ],
+    v: [['part of the reason', '이유 중 하나'], ['be all about', '~가 전부다'], ['college entrance exam', '대학 입시(수능)'], ['my turn', '내 차례'], ['nervous', '긴장한'], ['giggle', '킥킥거리다'], ['want to disappear', '쥐구멍에 숨고 싶다'], ['call ~ over', '~를 불러오다'], ['talk to oneself', '혼잣말하다'], ['be proud', '자랑스러워하다']]
+  }]
+},
+{
+  id: 'freetime', group: '돌발', icon: '⏳', title: '자유시간·여가',
+  desc: '돌발: 사람들의 여가 활용과 그 변화, 최근 보낸 자유로운 하루. 서베이 여가 활동 답변을 모두 끌어와 쓸 수 있는 만능 주제예요.',
+  items: [{
+    t: '비교', q: 'How do people in your country spend their free time? How is it different from the past?',
+    qk: '당신 나라 사람들은 자유시간을 어떻게 보내나요? 과거와 어떻게 다른가요?',
+    tip: '과거(가족이 TV 앞에 모임) vs 현재(각자 OTT·원데이 클래스·자기계발). "갓생" 같은 트렌드어를 영어로 풀어 설명하면 어휘력 점수.',
+    p: [
+      ['MP', "Free time in Korea has changed from something people did together to something people do alone, and also from resting to self-improvement.", '한국의 여가는 함께하는 것에서 혼자 하는 것으로, 그리고 쉬는 것에서 자기계발로 바뀌었어요.'],
+      ['Past', "When I was a kid, free time meant the whole family sitting in front of one TV on Sunday night, watching the same variety show and arguing over the remote. My dad's idea of a perfect weekend was a nap and a hiking trip with his coworkers.", '어릴 땐 여가라고 하면 일요일 밤에 온 가족이 TV 한 대 앞에 앉아 같은 예능을 보면서 리모컨 쟁탈전을 벌이는 거였어요. 아빠가 생각하는 완벽한 주말은 낮잠, 그리고 직장 동료들과의 등산이었죠.'],
+      ['Present', "Now, everyone has their own screen, so even families at home watch different shows in different rooms. And a lot of young people try to use their free time productively. There's even a word for it in Korean, 'gat-saeng,' which means living a super disciplined life. My friends take one-day pottery classes, study for certificates, or run marathons. Honestly, sometimes our free time feels busier than work.", '지금은 다들 자기 화면이 있어서 가족끼리도 각자 방에서 다른 걸 봐요. 그리고 많은 젊은 사람들이 자유시간을 생산적으로 쓰려고 해요. 한국어로 "갓생"이라는 말도 있는데, 아주 자기관리가 철저한 삶을 뜻해요. 제 친구들은 원데이 도자기 클래스를 듣거나 자격증 공부를 하거나 마라톤을 뛰어요. 솔직히 가끔은 여가가 일보다 더 바쁘게 느껴져요.'],
+      ['Conclusion', "I think it's great that people invest in themselves, but I also think we've forgotten how to just do nothing. Sometimes I miss my dad's lazy Sundays.", '사람들이 자기 자신에게 투자하는 건 좋다고 생각하지만, 그냥 아무것도 안 하는 법은 잊어버린 것 같아요. 가끔 아빠의 느긋한 일요일이 그리워요.']
+    ],
+    v: [['self-improvement', '자기계발'], ['variety show', '예능 프로그램'], ['argue over the remote', '리모컨을 두고 다투다'], ["one's idea of", '~가 생각하는 …'], ['productively', '생산적으로'], ['disciplined', '자기관리가 철저한'], ['certificate', '자격증'], ['invest in oneself', '자신에게 투자하다'], ['do nothing', '아무것도 안 하다'], ['lazy', '느긋한, 게으른']]
+  }, {
+    t: '과거경험', q: 'Tell me about the last time you had a completely free day. What did you do, and how did you feel?',
+    qk: '마지막으로 완전히 자유로운 하루를 보낸 게 언제인가요? 무엇을 했고 기분이 어땠나요?',
+    tip: '최근 경험 유형. 거창한 계획 → 아무것도 안 함(반전) → 죄책감 → 의외의 만족. 친구의 반응(타인)으로 결론에 힘을 실어요.',
+    p: [
+      ['MP', "The last time I had a completely free day was about two weeks ago, on a Saturday. I had no plans at all, which almost never happens.", '마지막으로 완전히 자유로운 하루를 보낸 건 2주쯤 전 토요일이었어요. 약속이 하나도 없었는데, 거의 없는 일이에요.'],
+      ['Body', "On Friday night, I made this ambitious list: go to the gym, clean the whole apartment, read fifty pages, and try a new brunch place. But on Saturday morning, I woke up at eleven, and it was raining. So I made myself a cup of coffee and lay on the sofa, just for a minute. And then the minute became the whole afternoon. I watched four episodes of a drama and ordered tteokbokki for lunch.", '금요일 밤에 야심 찬 목록을 만들었어요. 헬스장 가기, 집 전체 청소, 책 50쪽 읽기, 새 브런치 가게 가보기. 그런데 토요일 아침 11시에 일어났더니 비가 오고 있었어요. 그래서 커피 한 잔 타서 딱 1분만 소파에 누웠는데, 그 1분이 오후 전체가 됐어요. 드라마 네 편을 보고 점심으로 떡볶이를 시켜 먹었죠.'],
+      ['Body', "Around six, I started to feel guilty, like I'd wasted the whole day. I texted my friend Minji to complain about myself. But she replied, 'You've worked late every night this month. Your body is just asking for a break.' That actually changed how I felt. I stopped feeling guilty and took a long walk by the river when the rain stopped.", '6시쯤 되니까 하루를 통째로 날린 것 같아 죄책감이 들기 시작했어요. 친구 민지한테 제 자신을 한탄하는 문자를 보냈죠. 그런데 민지가 "너 이번 달 매일 야근했잖아. 몸이 좀 쉬자고 하는 거야"라고 답장했어요. 그 말에 기분이 완전히 바뀌었어요. 죄책감을 내려놓고, 비가 그치자 강가를 오래 걸었어요.'],
+      ['Conclusion', "On Monday, I felt more refreshed than I had in months. So now I think doing nothing every once in a while is actually doing something.", '월요일엔 몇 달 만에 가장 개운했어요. 그래서 이제는 가끔 아무것도 안 하는 게 사실 뭔가를 하는 거라고 생각해요.']
+    ],
+    v: [['ambitious', '야심 찬'], ['make oneself a cup of coffee', '커피를 한 잔 타다'], ['just for a minute', '딱 잠깐만'], ['episode', '(드라마) 한 편'], ['feel guilty', '죄책감을 느끼다'], ['complain about', '~에 대해 불평하다'], ['ask for a break', '쉬자고 하다'], ['take a walk', '산책하다'], ['refreshed', '개운한, 상쾌한'], ['every once in a while', '가끔']]
+  }]
+},
+{
+  id: 'car', group: '돌발', icon: '🚙', title: '자동차·운전',
+  desc: '돌발: 운전 습관·내 차, 자동차의 변화(전기차·자율주행). 교통 돌발, 렌터카 롤플레이와 소재를 공유해요.',
+  items: [{
+    t: '묘사', q: 'Do you drive? Tell me about your car or the way you usually get around.',
+    qk: '운전을 하나요? 당신의 차나 평소 이동 방법에 대해 말해주세요.',
+    tip: '차가 없으면 "없는 이유"로 묘사하면 돼요. 서울의 주차·교통 현실 vs 가끔 빌리는 아빠 차, 아빠의 잔소리(타인)로 생동감.',
+    p: [
+      ['MP', "I have a driver's license, but I actually don't own a car. Living in Seoul, I just don't need one most of the time.", '운전면허는 있지만 사실 차는 없어요. 서울에 살다 보니 대부분은 필요가 없어요.'],
+      ['Body', "The subway takes me pretty much everywhere, and it's way faster than driving during rush hour. Plus, parking in Seoul is a nightmare. My apartment building only has enough spaces for about half the residents, and in the city center, parking can cost more than lunch. When I did the math, owning a car would cost me hundreds of dollars a month for something I'd use on weekends.", '지하철이 거의 어디든 데려다주고, 출퇴근 시간엔 운전보다 훨씬 빨라요. 게다가 서울에서 주차는 악몽이에요. 저희 아파트는 주차 공간이 입주민 절반 정도밖에 안 되고, 도심에선 주차비가 점심값보다 비쌀 때도 있어요. 계산해 보니 주말에만 쓸 걸 위해 차 유지에 매달 수십만 원이 들겠더라고요.'],
+      ['Body', "When I do need a car, like when I take my parents somewhere or go camping, I borrow my dad's car. It's a ten-year-old gray sedan that he takes better care of than himself. Every time I return it, he walks around it slowly, checking for scratches, like a detective. If there's even a little dust on the dashboard, I hear about it.", '정말 차가 필요할 땐, 부모님을 모시고 어디 가거나 캠핑 갈 때처럼요, 아빠 차를 빌려요. 아빠가 자기 몸보다 더 아끼는 10년 된 회색 세단이에요. 돌려드릴 때마다 아빠는 탐정처럼 천천히 차 주위를 돌며 흠집을 확인하세요. 대시보드에 먼지라도 조금 있으면 한 소리 들어요.'],
+      ['Conclusion', "So for now, I'm happy without a car. Maybe if I move out of the city someday, I'll get an electric one, and my dad can inspect that too.", '그래서 지금은 차 없이도 만족해요. 언젠가 도시를 떠나면 전기차를 살 것 같은데, 그것도 아빠가 검사하시겠죠.']
+    ],
+    v: [['own a car', '차를 소유하다'], ['take me everywhere', '어디든 데려다주다'], ['rush hour', '출퇴근 혼잡 시간'], ['a nightmare', '악몽'], ['do the math', '계산해 보다'], ['take care of', '~을 아끼다, 관리하다'], ['scratch', '흠집'], ['detective', '탐정'], ['hear about it', '한 소리 듣다'], ['inspect', '검사하다']]
+  }, {
+    t: '비교', q: 'How have cars changed compared to the past? Talk about the differences between cars in the past and cars today.',
+    qk: '자동차는 과거와 비교해 어떻게 변했나요? 예전 차와 요즘 차의 차이를 말해주세요.',
+    tip: '과거(수동 기어·종이 지도) vs 현재(전기차·자동 주차·내비). 아빠가 새 기능을 못 믿는 반응(타인)으로 세대 대조까지.',
+    p: [
+      ['MP', "Cars have changed so much that my dad's first car and the cars today feel like completely different machines.", '자동차가 너무 많이 변해서 아빠의 첫 차와 요즘 차는 완전히 다른 기계처럼 느껴져요.'],
+      ['Past', "My dad's first car, back in the nineties, had a manual transmission, no air bags, and you had to roll down the windows with a handle. There was no navigation either, so my mom sat in the passenger seat with a huge paper map, and they argued about directions on every family trip. I remember being carsick in the back seat while they fought about which exit to take.", '90년대 아빠의 첫 차는 수동 기어에 에어백도 없었고, 창문은 손잡이를 돌려서 내려야 했어요. 내비게이션도 없어서 엄마가 조수석에서 커다란 종이 지도를 들고 계셨고, 가족 여행 때마다 길 때문에 다투셨어요. 두 분이 어느 출구로 나갈지 싸우는 동안 뒷자리에서 멀미하던 기억이 나요.'],
+      ['Present', "Today, cars are basically computers on wheels. A lot of new cars are electric, so they're super quiet. They can keep their lane on the highway, brake by themselves, and even park themselves. When my cousin showed my dad the automatic parking feature, my dad refused to let go of the steering wheel. He just didn't trust it.", '요즘 차는 사실상 바퀴 달린 컴퓨터예요. 신차 중엔 전기차가 많아서 정말 조용해요. 고속도로에서 차선을 유지하고, 스스로 브레이크를 밟고, 주차까지 알아서 해요. 사촌이 아빠한테 자동 주차 기능을 보여줬을 때 아빠는 끝까지 핸들을 안 놓으셨어요. 그냥 못 믿으시더라고요.'],
+      ['Conclusion', "Cars are much safer and more convenient now. But I kind of miss those noisy family trips with the paper map.", '지금 차는 훨씬 안전하고 편리해요. 그래도 종이 지도 들고 시끌벅적했던 가족 여행이 좀 그리워요.']
+    ],
+    v: [['manual transmission', '수동 변속기'], ['roll down the window', '창문을 내리다'], ['passenger seat', '조수석'], ['directions', '길 안내'], ['carsick', '차멀미하는'], ['computers on wheels', '바퀴 달린 컴퓨터'], ["keep one's lane", '차선을 유지하다'], ['by themselves', '스스로'], ['let go of', '~을 놓다'], ['steering wheel', '핸들']]
+  }]
+},
+{
+  id: 'town', group: '돌발', icon: '🏙️', title: '동네',
+  desc: '돌발: 사는 동네 묘사, 동네의 변화. 이웃·거주지 답변과 이어서 쓰면 일관된 캐릭터가 돼요.',
+  items: [{
+    t: '묘사', q: 'Describe the neighborhood you live in. What is it like, and what can you find there?',
+    qk: '당신이 사는 동네를 묘사해 주세요. 어떤 곳이고 무엇이 있나요?',
+    tip: '위치 → 대표 장소(강변·시장) → 장단점 대조. "조용하지만 지루하지 않은" 같은 대조 문장으로 MP를 잡으면 깔끔해요.',
+    p: [
+      ['MP', "I live in a quiet residential neighborhood in the east of Seoul, about ten minutes' walk from the Han River. It's calm, but it's definitely not boring.", '저는 서울 동쪽의 조용한 주택가에 사는데, 한강까지 걸어서 10분 정도예요. 조용하지만 절대 지루하진 않아요.'],
+      ['Body', "Most of the buildings are apartment complexes, with small parks and playgrounds in between. The best part is the riverside park. In the evenings, it's full of people jogging, riding bikes, and having fried chicken picnics on the grass. That's where I go to clear my head after work.", '건물은 대부분 아파트 단지고, 그 사이사이에 작은 공원과 놀이터가 있어요. 제일 좋은 건 한강공원이에요. 저녁이면 조깅하는 사람, 자전거 타는 사람, 잔디밭에서 치킨 먹으며 소풍하는 사람들로 가득해요. 퇴근 후 머리 식히러 가는 곳이에요.'],
+      ['Body', "There's also an old traditional market near the subway station. It's a little messy and loud, but the food is amazing, and the lady at the dumpling stand always gives me an extra dumpling because she says I look too skinny. On the other hand, the area doesn't have many trendy restaurants, so when friends visit, we usually go somewhere else.", '지하철역 근처엔 오래된 전통시장도 있어요. 좀 어수선하고 시끄럽지만 음식이 끝내주고, 만두 가게 아주머니는 제가 너무 말라 보인다며 항상 만두 하나를 더 주세요. 반면에 동네에 트렌디한 식당은 별로 없어서, 친구들이 오면 보통 다른 데로 가요.'],
+      ['Conclusion', "So it's not the fanciest neighborhood, but it feels like home. I can't imagine living anywhere else right now.", '그래서 가장 화려한 동네는 아니지만 집 같은 곳이에요. 지금은 다른 곳에 사는 걸 상상할 수 없어요.']
+    ],
+    v: [['residential neighborhood', '주택가'], ["ten minutes' walk", '걸어서 10분'], ['apartment complex', '아파트 단지'], ['in between', '사이사이에'], ['riverside park', '강변 공원'], ['clear my head', '머리를 식히다'], ['messy', '어수선한'], ['stand', '노점, 가판대'], ['skinny', '마른'], ['feel like home', '집처럼 편하다']]
+  }, {
+    t: '비교', q: 'How has your neighborhood changed since you first moved there? What are the differences?',
+    qk: '처음 이사 왔을 때와 비교해 동네가 어떻게 변했나요? 차이점은 무엇인가요?',
+    tip: '좋아진 점(새 지하철역) vs 아쉬운 점(단골 가게가 프랜차이즈로). 오래된 가게 사장님의 말(타인의 감정)로 대조를 선명하게.',
+    p: [
+      ['MP', "My neighborhood has changed a lot in the five years I've lived there. Some changes made life easier, but some made me a little sad.", '제가 산 5년 동안 동네가 많이 변했어요. 생활이 편해진 것도 있지만 조금 슬퍼진 것도 있어요.'],
+      ['Past', "When I first moved in, the nearest subway station was a twenty-minute bus ride away, so my commute was really long. The streets were full of small family-run shops: a tiny bookstore, an old barbershop, and a bakery where the owner knew everyone's name.", '처음 이사 왔을 땐 가장 가까운 지하철역이 버스로 20분 거리라 출퇴근이 정말 길었어요. 거리엔 작은 가족 가게들이 가득했죠. 아주 작은 서점, 오래된 이발소, 그리고 사장님이 모든 사람 이름을 아는 빵집이요.'],
+      ['Present', "Then, about two years ago, a new subway line opened right in our neighborhood. My commute got twenty minutes shorter, and apartment prices went way up. But rent for shops went up too, and the little bakery couldn't afford it anymore. On its last day, the owner gave out free bread and told me, 'I watched this street grow up.' Now it's a franchise coffee shop that looks exactly like every other one.", '그러다 2년쯤 전에 새 지하철 노선이 바로 우리 동네에 개통했어요. 출퇴근이 20분 줄었고 아파트값도 확 올랐죠. 그런데 상가 임대료도 올라서 그 작은 빵집은 더 이상 버틸 수 없었어요. 마지막 날 사장님은 빵을 무료로 나눠주시면서 "이 거리가 크는 걸 다 봤는데"라고 하셨어요. 지금 거기는 다른 데랑 똑같이 생긴 프랜차이즈 커피숍이에요.'],
+      ['Conclusion', "So the neighborhood is more convenient now, but it's lost a bit of its character. I try to shop at the few local stores that are left.", '그래서 동네는 더 편리해졌지만 특유의 개성을 조금 잃었어요. 저는 남아 있는 몇 안 되는 동네 가게를 이용하려고 해요.']
+    ],
+    v: [['a twenty-minute bus ride away', '버스로 20분 거리'], ['family-run', '가족이 운영하는'], ['barbershop', '이발소'], ['open', '개통하다, 문을 열다'], ['go way up', '확 오르다'], ['rent', '임대료, 월세'], ["can't afford", '감당할 수 없다'], ['give out', '나눠주다'], ['franchise', '프랜차이즈'], ['lose its character', '개성을 잃다']]
+  }]
+},
+{
+  id: 'delivery', group: '돌발', icon: '📦', title: '택배·우체국',
+  desc: '돌발: 택배를 보내고 받는 방법, 배송 문제 경험. 한국의 새벽배송·택배 문화가 외국인에게 신선한 소재예요.',
+  items: [{
+    t: '루틴', q: 'How do you usually send and receive packages? Tell me about the process in detail.',
+    qk: '보통 택배를 어떻게 보내고 받나요? 과정을 자세히 말해주세요.',
+    tip: '받기(새벽배송·문 앞) vs 보내기(편의점 택배·우체국) 대조. 엄마가 보내는 반찬 택배 같은 가족 디테일이 따뜻함을 더해요.',
+    p: [
+      ['MP', "I receive packages almost every day, but I only send them a few times a year, so the two experiences are really different.", '택배는 거의 매일 받지만 보내는 건 1년에 몇 번뿐이라 둘은 정말 다른 경험이에요.'],
+      ['Body', "Receiving is super easy in Korea. I order things on a shopping app before midnight, and they're sitting in front of my door by seven the next morning. I get a text with a photo of the package at my door. Since I live alone, the delivery person never rings the bell; they just leave it there. Sometimes I order something at night, half asleep, and get surprised in the morning.", '한국에선 받는 건 정말 쉬워요. 자정 전에 쇼핑 앱으로 주문하면 다음 날 아침 7시까지 문 앞에 와 있어요. 문 앞에 놓인 택배 사진이 문자로 와요. 혼자 살다 보니 기사님은 벨도 안 누르고 그냥 두고 가세요. 가끔은 밤에 비몽사몽 주문하고 아침에 깜짝 놀라기도 해요.'],
+      ['Body', "Sending is more work. When I send something small, like a gift for a friend, I just drop it off at a convenience store, where you can print a label and pay right at the counter. But for my parents, I go to the post office, because it's more reliable. And in return, my mom sends me a box of homemade side dishes every month, wrapped in about five layers of plastic so the kimchi doesn't leak.", '보내는 건 좀 더 일이에요. 친구 선물처럼 작은 걸 보낼 땐 편의점에 맡기는데, 거기서 바로 송장을 출력하고 계산대에서 결제할 수 있어요. 그런데 부모님께 보낼 땐 더 믿을 만해서 우체국에 가요. 그리고 그 답례로 엄마는 매달 직접 만든 반찬을 한 상자 보내주시는데, 김치가 안 새도록 비닐로 다섯 겹쯤 싸서 보내세요.'],
+      ['Conclusion', "So I'm on the receiving end most of the time, and honestly, my mom's boxes are the best deliveries I get.", '그래서 저는 대부분 받는 쪽인데, 솔직히 엄마 택배가 제가 받는 최고의 배송이에요.']
+    ],
+    v: [['package', '택배, 소포'], ['be sitting in front of my door', '문 앞에 놓여 있다'], ['ring the bell', '벨을 누르다'], ['half asleep', '비몽사몽으로'], ['drop off', '맡기다, 갖다 놓다'], ['print a label', '송장을 출력하다'], ['reliable', '믿을 만한'], ['in return', '답례로'], ['side dishes', '반찬'], ['on the receiving end', '받는 쪽인']]
+  }, {
+    t: '과거경험', q: 'Have you ever had a problem with a delivery? Tell me what happened and how you solved it.',
+    qk: '배송에 문제가 생긴 적이 있나요? 무슨 일이 있었고 어떻게 해결했나요?',
+    tip: '문제 경험 유형. 사라진 택배(사실) → 추리(감정의 오르내림) → 같은 이름의 이웃이라는 반전 → 그 후 친해진 결말.',
+    p: [
+      ['MP', "Yes. Last fall, a birthday gift I'd ordered for my mom disappeared, and it turned into a little mystery in my building.", '네. 작년 가을에 엄마 생신 선물로 주문한 게 사라졌는데, 우리 건물에서 작은 미스터리가 됐어요.'],
+      ['Body', "The app said it had been delivered, and there was even a photo of it in front of a door. But it wasn't my door. I checked the hallway, the lobby, and even the trash room. Nothing. My mom's birthday was in two days, so I was really stressed. I called the delivery company, and they said they'd check, but nobody called back.", '앱에는 배송 완료라고 나오고 문 앞에 놓인 사진까지 있었어요. 그런데 그게 저희 집 문이 아니었어요. 복도, 로비, 심지어 분리수거장까지 찾아봤는데 없었어요. 엄마 생신이 이틀 남아서 정말 스트레스받았죠. 택배사에 전화했더니 확인해 보겠다고 했는데 아무도 다시 연락이 없었어요.'],
+      ['Body', "So I played detective. I looked at the photo closely and noticed a small sticker on the door, a cartoon cat. I walked up and down every floor and finally found that door, on the eighth floor instead of the eleventh. When I knocked, a guy about my age opened it, holding my package. It turned out his name was also Kim Jihoon, and the driver had mixed us up. He'd been trying to figure out why he received a lady's scarf.", '그래서 탐정 놀이를 했어요. 사진을 자세히 보다가 문에 붙은 작은 고양이 캐릭터 스티커를 발견했어요. 층마다 오르내리다가 11층이 아니라 8층에서 드디어 그 문을 찾았어요. 노크하니까 제 또래 남자가 제 택배를 들고 문을 열었어요. 알고 보니 그 사람 이름도 김지훈이었고, 기사님이 우리를 헷갈렸던 거예요. 그 사람은 왜 자기한테 여성용 스카프가 왔는지 고민하고 있었대요.'],
+      ['Conclusion', "We laughed so hard. Now we text each other whenever a package gets mixed up, which happens about once a month.", '둘이 엄청 웃었어요. 지금은 택배가 바뀔 때마다 서로 문자해요. 한 달에 한 번쯤은 그래요.']
+    ],
+    v: [['disappear', '사라지다'], ['turn into', '~이 되다'], ['hallway', '복도'], ['call back', '다시 전화하다'], ['play detective', '탐정 놀이를 하다'], ['look at ~ closely', '자세히 보다'], ['walk up and down', '오르내리다'], ['it turned out', '알고 보니'], ['mix up', '혼동하다'], ['figure out', '알아내다']]
+  }]
+},
+{
   id: 'adv14', group: '어드밴스', icon: '⚖️', title: '14번 · 비교/변화',
   desc: 'Time 유형: General MP → Past → Present → Conclusion. Non-Time 유형: General MP → A → B → Conclusion. 개인 경험을 근거로 넣으면 추상적인 주제도 생생해져요.',
   items: [{
@@ -1438,6 +2011,39 @@ window.TOPICS = [
       ['Conclusion', "So I think it depends on what you want. If I want to relax and have fun, I go with friends. But if I want to recharge and think, I go alone.", '그래서 원하는 게 뭐냐에 달린 것 같아요. 쉬면서 즐기고 싶으면 친구들과 가고, 재충전하며 생각을 정리하고 싶으면 혼자 가요.']
     ],
     v: [['take pictures of each other', '서로 사진 찍어주다'], ['split costs', '비용을 나누다'], ['compromise', '타협하다'], ['argue about', '~에 대해 다투다'], ['the complete opposite', '정반대'], ['total freedom', '완전한 자유'], ['on a whim', '즉흥적으로'], ['by myself', '혼자서'], ['get lonely', '외로워지다'], ['it depends on', '~에 달려 있다']]
+  }, {
+    t: '비교', q: 'How has education in your country changed since you were a student? What are the biggest differences?',
+    qk: '당신이 학생이었을 때와 비교해 당신 나라의 교육은 어떻게 변했나요? 가장 큰 차이는 무엇인가요?',
+    tip: 'Time 유형. Past에 내 학창 시절(칠판·야자)을, Present에 초등학생 조카의 태블릿 수업·학원 일정(타인)을 넣어 대조를 선명하게. 학교 돌발 답변과 소재를 공유해요.',
+    p: [
+      ['MP', "Education in Korea has changed a lot in terms of technology, but honestly, the pressure on students hasn't changed much at all.", '한국 교육은 기술 면에서는 많이 변했지만, 솔직히 학생들이 받는 압박은 거의 그대로예요.'],
+      ['Past', "When I was in school, everything was on a chalkboard and in thick paper textbooks. Teachers lectured, we copied notes, and that was it. Asking questions in class was almost seen as showing off. And in high school, we stayed at school until ten at night for self-study, so we barely saw daylight in winter.", '제가 학교 다닐 땐 모든 게 칠판과 두꺼운 종이 교과서였어요. 선생님이 강의하면 우리는 필기했고, 그게 다였죠. 수업 중에 질문하는 건 거의 잘난 척처럼 여겨졌어요. 고등학교 땐 밤 10시까지 학교에 남아 자습을 해서 겨울엔 햇빛을 거의 못 봤어요.'],
+      ['Present', "Now, classrooms look completely different. My nine-year-old niece uses a tablet in class, does group projects, and even makes presentation videos. Teachers encourage students to speak up and share their opinions. But at the same time, she goes to three different academies after school: English, math, and coding. When I asked her what she does for fun, she said, 'I don't really have time for fun.' That really hit me.", '지금은 교실이 완전히 달라요. 아홉 살 조카는 수업 시간에 태블릿을 쓰고, 모둠 과제를 하고, 발표 영상까지 만들어요. 선생님들은 학생들이 적극적으로 말하고 의견을 나누도록 격려하고요. 그런데 동시에 조카는 방과 후에 영어, 수학, 코딩 학원 세 군데를 다녀요. 재미로 뭘 하냐고 물었더니 "놀 시간이 별로 없어"라고 하더라고요. 그 말이 정말 마음에 박혔어요.'],
+      ['Conclusion', "So the tools are much better now, and classes are more creative. But I hope kids today can have a bit more free time than I did.", '그래서 도구는 훨씬 좋아졌고 수업도 더 창의적이에요. 그래도 요즘 아이들은 저보다 조금 더 자유로운 시간을 가졌으면 좋겠어요.']
+    ],
+    v: [['in terms of', '~면에서'], ['pressure', '압박, 부담'], ['chalkboard', '칠판'], ['lecture', '강의하다'], ['be seen as', '~로 여겨지다'], ['barely', '거의 ~않다'], ['group project', '모둠 과제'], ['speak up', '적극적으로 말하다'], ['academy', '학원'], ['that really hit me', '그 말이 마음에 박혔다']]
+  }, {
+    t: '비교', q: 'Compare how young people and older people in your country spend their free time. What are the differences?',
+    qk: '당신 나라의 젊은 사람들과 나이 든 사람들이 여가를 보내는 방식을 비교해 주세요. 어떤 차이가 있나요?',
+    tip: 'Non-Time 유형: General MP → A(젊은 층) → B(부모님 세대) → Conclusion. A와 B에 각각 구체적 인물(나·친구 / 부모님)을 넣고, 결론에서 공통점을 찾아주면 고급 답변.',
+    p: [
+      ['MP', "Young people and older people in Korea spend their free time in really different ways. I can see it just by comparing my weekends with my parents'.", '한국의 젊은 사람들과 나이 든 사람들은 여가를 정말 다르게 보내요. 제 주말과 부모님의 주말만 비교해 봐도 알 수 있어요.'],
+      ['A', "Young people like me tend to spend free time on screens or on experiences. We watch shows on Netflix, play online games, or go to trendy cafés that we found on Instagram. We also spend a lot on one-time experiences, like concerts, pop-up stores, or weekend trips. A lot of it is done alone or in small groups, and it's usually planned on our phones.", '저 같은 젊은 사람들은 여가를 화면이나 경험에 쓰는 편이에요. 넷플릭스로 드라마를 보거나 온라인 게임을 하거나 인스타그램에서 찾은 트렌디한 카페에 가요. 콘서트, 팝업 스토어, 주말여행 같은 일회성 경험에도 돈을 많이 쓰고요. 대부분 혼자 또는 소수로 하고, 보통 휴대폰으로 계획해요.'],
+      ['B', "My parents' generation is the opposite. Their free time is more about health and community. My dad goes hiking every Sunday with the same group of friends he's known for thirty years, and they always end with makgeolli and a pancake. My mom goes to a community center for a choir class, and she says the best part is chatting with the other moms afterwards. They don't really plan; they just show up.", '부모님 세대는 정반대예요. 그분들의 여가는 건강과 공동체 중심이에요. 아빠는 30년 지기 친구들과 매주 일요일 등산을 가시고, 항상 막걸리랑 전으로 마무리하세요. 엄마는 주민센터 합창 수업에 다니시는데, 제일 좋은 건 끝나고 다른 어머니들과 수다 떠는 거래요. 따로 계획하지 않고 그냥 가세요.'],
+      ['Conclusion', "So the activities are different, but I think both generations are looking for the same thing: a break from stress. Lately, I've even started joining my dad's hiking group once a month, and his friends treat me like a celebrity.", '그래서 활동은 다르지만 두 세대 모두 같은 걸 찾는다고 생각해요. 스트레스에서 벗어나는 시간이요. 요즘은 저도 한 달에 한 번 아빠 등산 모임에 따라가는데, 아빠 친구분들이 저를 연예인처럼 대해주세요.']
+    ],
+    v: [['tend to', '~하는 경향이 있다'], ['trendy', '유행하는'], ['one-time experience', '일회성 경험'], ['pop-up store', '팝업 스토어'], ['generation', '세대'], ['community', '공동체'], ["someone he's known for thirty years", '30년 지기'], ['community center', '주민센터'], ['show up', '나타나다, 가다'], ['a break from', '~로부터의 휴식']]
+  }, {
+    t: '비교', q: 'Talk about how technology has changed a particular industry in your country, such as shopping or banking. What was it like before, and what is it like now?',
+    qk: '기술이 당신 나라의 특정 산업(예: 쇼핑, 은행)을 어떻게 바꿨는지 말해주세요. 예전엔 어땠고 지금은 어떤가요?',
+    tip: 'Time 유형. 산업 하나(유통)를 정해 Past(마트 계산원·현금) → Present(키오스크·무인점포·새벽배송). 키오스크 앞에서 당황하신 할머니(타인)로 그늘까지 언급하면 균형 잡힌 AL 답변.',
+    p: [
+      ['MP', "One industry that technology has completely changed in Korea is retail, basically the way we shop for everyday things.", '기술이 한국에서 완전히 바꿔놓은 산업 하나는 유통, 그러니까 생필품을 사는 방식이에요.'],
+      ['Past', "When I was a kid, my mom went to the supermarket twice a week, and every checkout line had a cashier who scanned everything and counted change by hand. If you wanted ice cream at midnight, you were out of luck, because most stores closed early. And people paid with cash a lot more.", '어릴 땐 엄마가 일주일에 두 번 마트에 가셨는데, 계산대마다 직원이 물건을 하나하나 찍고 거스름돈을 손으로 세줬어요. 자정에 아이스크림이 먹고 싶으면 운이 없는 거였죠. 대부분 가게가 일찍 닫았거든요. 그리고 사람들이 현금을 훨씬 많이 썼어요.'],
+      ['Present', "Now, I barely talk to a human when I shop. I order groceries on an app at night, and they arrive before I wake up. In my neighborhood, there are even unstaffed ice cream shops that are open twenty-four hours, where you just scan and pay with your phone. Restaurants and cafés use touch-screen kiosks too. But not everyone has kept up. Last month, I saw an elderly lady standing in front of a kiosk at a fast-food place, looking totally lost, and the people behind her were getting impatient. I helped her order, and she said she'd given up going out to eat because of those machines.", '지금은 쇼핑할 때 사람과 말할 일이 거의 없어요. 밤에 앱으로 장을 보면 제가 일어나기 전에 도착해요. 우리 동네엔 24시간 여는 무인 아이스크림 가게도 있는데, 휴대폰으로 찍고 결제하면 끝이에요. 식당이랑 카페도 터치스크린 키오스크를 써요. 그런데 모두가 따라온 건 아니에요. 지난달 패스트푸드점에서 어떤 할머니가 키오스크 앞에서 완전히 막막한 표정으로 서 계셨고, 뒷사람들은 짜증을 내기 시작했어요. 제가 주문을 도와드렸더니, 그 기계들 때문에 외식을 포기하셨다고 하더라고요.'],
+      ['Conclusion', "So shopping is incredibly fast and convenient now, but I think companies should make sure older people aren't left behind.", '그래서 쇼핑은 엄청나게 빠르고 편리해졌지만, 기업들이 어르신들이 소외되지 않도록 신경 써야 한다고 생각해요.']
+    ],
+    v: [['retail', '유통, 소매업'], ['everyday things', '생필품'], ['checkout line', '계산대 줄'], ['cashier', '계산원'], ['out of luck', '운이 없는'], ['unstaffed', '무인의'], ['keep up', '(변화를) 따라가다'], ['look totally lost', '완전히 막막해 보이다'], ['impatient', '짜증 난, 조급한'], ['be left behind', '뒤처지다, 소외되다']]
   }]
 },
 {
@@ -1487,6 +2093,39 @@ window.TOPICS = [
       ['Conclusion', "Tourism is obviously great for the economy, but I think we need to find a better balance so that local people don't suffer. As a tourist, I try to be respectful and visit less crowded places.", '관광은 분명 경제에 좋지만, 지역 주민들이 고통받지 않도록 더 나은 균형을 찾아야 한다고 생각해요. 저도 관광객으로서 예의를 지키고 덜 붐비는 곳을 찾아가려고 해요.']
     ],
     v: [['overtourism', '과잉 관광'], ['in the news', '뉴스에 나오는'], ['peek into', '~을 들여다보다'], ['residents', '주민'], ['fed up', '진절머리가 난'], ['move out', '이사 나가다'], ['curfew', '통행 제한(시간)'], ['water shortage', '물 부족'], ['locals', '현지인'], ['find a balance', '균형을 찾다'], ['suffer', '고통받다'], ['respectful', '예의를 지키는']]
+  }, {
+    t: '이슈', q: 'What concerns do people have about artificial intelligence and jobs? Why are people worried?',
+    qk: 'AI와 일자리에 대해 사람들은 어떤 우려를 갖고 있나요? 왜 걱정하나요?',
+    tip: '이슈 구조: 문제 제시 → 내 업계의 실제 변화(근거) → 주변 사람 사례(번역가 친구) → 다른 시각(새 일자리) → 의견. 직접 겪은 변화가 가장 강력한 근거예요.',
+    p: [
+      ['MP', "A lot of people are worried that AI is going to take their jobs, and honestly, I see why, because I've watched it change my own job.", '많은 사람이 AI가 일자리를 빼앗을까 봐 걱정하는데, 솔직히 이해가 돼요. 제 일이 바뀌는 걸 직접 봤거든요.'],
+      ['Body', "In my marketing team, AI tools now write the first drafts of ads, make simple images, and even analyze data in seconds. Tasks that used to take a junior employee a whole day now take ten minutes. Last year, our company hired fewer new graduates than usual, and a lot of people think that's not a coincidence.", '우리 마케팅팀에선 이제 AI 도구가 광고 초안을 쓰고, 간단한 이미지를 만들고, 데이터 분석까지 몇 초 만에 해요. 신입이 하루 종일 걸리던 일이 이제 10분이면 끝나요. 작년에 회사가 신입을 평소보다 적게 뽑았는데, 많은 사람들이 그게 우연이 아니라고 생각해요.'],
+      ['Body', "It's even harder for some of my friends. One friend has been a freelance translator for eight years, and she says her work has dropped by half, because clients just use AI translation and pay her a little to check it. She told me, 'I used to be a translator. Now I'm a proofreader for a machine.' On the other hand, some people argue that AI will create new jobs that don't exist yet, just like the internet did.", '제 친구들 중엔 더 힘든 경우도 있어요. 8년째 프리랜서 번역가인 친구는 일이 절반으로 줄었대요. 고객들이 그냥 AI 번역을 쓰고, 그걸 검토하는 데만 돈을 조금 준대요. 그 친구가 "예전엔 번역가였는데, 이젠 기계의 교정자야"라고 하더라고요. 반면에 인터넷이 그랬듯 AI도 아직 존재하지 않는 새로운 일자리를 만들 거라고 주장하는 사람들도 있어요.'],
+      ['Conclusion', "I think both are true. Some jobs will disappear, so the government and companies need to help people learn new skills. Personally, I'm trying to become the person who uses AI best, not the person AI replaces.", '둘 다 맞다고 생각해요. 사라지는 일자리도 있을 테니 정부와 기업이 사람들이 새 기술을 배우도록 도와야 해요. 개인적으로는 AI에 대체되는 사람이 아니라 AI를 가장 잘 쓰는 사람이 되려고 노력하고 있어요.']
+    ],
+    v: [['take ~ jobs', '~의 일자리를 빼앗다'], ['I see why', '이유를 알겠다'], ['analyze', '분석하다'], ['junior employee', '신입·하급 직원'], ['new graduates', '신규 졸업생'], ['not a coincidence', '우연이 아닌'], ['drop by half', '절반으로 줄다'], ['proofreader', '교정자'], ['argue that', '~라고 주장하다'], ['replace', '대체하다']]
+  }, {
+    t: '이슈', q: 'What are some issues related to education in your country, such as private education? Why are these issues important?',
+    qk: '사교육 같은 당신 나라의 교육 관련 문제는 무엇인가요? 왜 중요한가요?',
+    tip: '문제(사교육 과열) → 구체적 사례(누나의 학원비·조카 일정) → 사회적 파급(가계 부담·출산율·격차) → 대책 → 의견. 원인-결과 연결이 15번의 핵심.',
+    p: [
+      ['MP', "One of the biggest education issues in Korea is private education. Almost every student goes to private academies after school, and it's become a huge burden for families.", '한국의 가장 큰 교육 문제 중 하나는 사교육이에요. 거의 모든 학생이 방과 후 학원에 다니고, 그게 가정에 엄청난 부담이 됐어요.'],
+      ['Body', "My sister is a good example. Her son is only nine, but he goes to English, math, and coding academies, and she spends more on those classes than on their monthly groceries. When I asked why, she said, 'If everyone else is doing it, I can't be the only one who doesn't.' That's the real problem. It's not about learning anymore; it's about not falling behind.", '누나가 좋은 예예요. 아들이 겨우 아홉 살인데 영어, 수학, 코딩 학원에 다니고, 누나는 그 학원비에 한 달 식비보다 더 많이 써요. 왜 그러냐고 물었더니 "다들 하는데 나만 안 시킬 순 없잖아"라고 하더라고요. 그게 진짜 문제예요. 이젠 배움이 아니라 뒤처지지 않는 게 목적이 된 거죠.'],
+      ['Body', "This matters because it affects so many things. Kids lose their childhood and get stressed from a really young age. Parents feel so much financial pressure that some young couples say it's one of the reasons they don't want to have kids. And families who can't afford expensive academies feel like their children are already behind, so the gap between rich and poor keeps growing.", '이게 중요한 이유는 너무 많은 것에 영향을 주기 때문이에요. 아이들은 어린 시절을 잃고 아주 어릴 때부터 스트레스를 받아요. 부모들은 경제적 압박이 너무 커서, 일부 젊은 부부들은 그게 아이를 낳고 싶지 않은 이유 중 하나라고 말해요. 그리고 비싼 학원을 보낼 수 없는 가정은 아이가 벌써 뒤처졌다고 느껴서 빈부 격차가 계속 커져요.'],
+      ['Conclusion', "The government has tried things like free after-school programs and online lectures, but competition for top universities is still the root cause. I think until that changes, private education won't really go away.", '정부는 무료 방과후 프로그램이나 온라인 강의 같은 걸 시도해 왔지만, 근본 원인은 여전히 명문대 입시 경쟁이에요. 그게 바뀌기 전까지 사교육은 사라지지 않을 거라고 생각해요.']
+    ],
+    v: [['private education', '사교육'], ['burden', '부담'], ['monthly groceries', '한 달 식비'], ['fall behind', '뒤처지다'], ["lose one's childhood", '어린 시절을 잃다'], ['financial pressure', '경제적 압박'], ["can't afford", '감당할 수 없다'], ['the gap between rich and poor', '빈부 격차'], ['root cause', '근본 원인'], ['go away', '사라지다']]
+  }, {
+    t: '이슈', q: 'What are some issues people in your country are concerned about regarding electric cars or new transportation technology?',
+    qk: '전기차나 새로운 교통 기술과 관련해 당신 나라 사람들이 우려하는 문제는 무엇인가요?',
+    tip: '장점을 짧게 인정 → 우려 2가지(충전 인프라, 화재 불안) → 주변 사례(전기차 산 동료) → 대책 → 균형 잡힌 의견. 자동차 돌발과 연결돼요.',
+    p: [
+      ['MP', "Electric cars are getting really popular in Korea, but people still have a few big concerns, mainly about charging and safety.", '한국에서 전기차가 정말 인기를 끌고 있지만, 사람들에겐 아직 몇 가지 큰 우려가 있어요. 주로 충전과 안전이요.'],
+      ['Body', "The first issue is charging. Most Koreans live in apartments, and many older buildings only have a few chargers for hundreds of residents. My coworker bought an electric car last year, and she says finding an empty charger at night is like a war. Sometimes she has to wake up at six just to move her car. There have also been arguments between neighbors about people who leave their cars plugged in all day.", '첫 번째 문제는 충전이에요. 한국 사람 대부분이 아파트에 사는데, 오래된 단지 중엔 주민 수백 명에 충전기가 몇 대뿐인 곳이 많아요. 작년에 전기차를 산 동료는 밤에 빈 충전기를 찾는 게 전쟁 같대요. 가끔은 차를 옮기려고 새벽 여섯 시에 일어나야 한대요. 하루 종일 충전기에 꽂아두는 사람들 때문에 이웃끼리 다툼도 있었고요.'],
+      ['Body', "The second concern is fire. A couple of years ago, an electric car caught fire in an underground parking lot of an apartment complex, and it damaged dozens of other cars. It was all over the news, and afterwards, some apartments even tried to ban electric cars from their underground parking lots. Battery fires are hard to put out, so people got really scared, even though experts say they're not more common than fires in regular cars.", '두 번째 우려는 화재예요. 몇 년 전에 한 아파트 지하주차장에서 전기차에 불이 나서 다른 차 수십 대가 피해를 입었어요. 뉴스에 대대적으로 나왔고, 그 후 일부 아파트는 지하주차장에 전기차 출입을 금지하려고까지 했어요. 배터리 화재는 끄기가 어려워서 사람들이 정말 겁을 먹었죠. 전문가들은 일반 차보다 화재가 더 잦은 건 아니라고 하는데도요.'],
+      ['Conclusion', "I think electric cars are definitely the future, but the infrastructure and safety rules need to catch up. Until then, I can understand why people hesitate.", '전기차가 분명 미래라고 생각하지만, 인프라와 안전 규정이 따라와야 해요. 그때까지는 사람들이 망설이는 것도 이해가 돼요.']
+    ],
+    v: [['charging', '충전'], ['charger', '충전기'], ['resident', '주민'], ['like a war', '전쟁 같은'], ['plugged in', '(전원에) 꽂혀 있는'], ['catch fire', '불이 붙다'], ['underground parking lot', '지하주차장'], ['put out', '(불을) 끄다'], ['infrastructure', '기반 시설'], ['catch up', '따라잡다'], ['hesitate', '망설이다']]
   }]
 }];
 

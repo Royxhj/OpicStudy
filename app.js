@@ -1,8 +1,10 @@
 (() => {
 'use strict';
 const KEY = 'opic-al-66-v1';
-const S = Object.assign({ fav: [], done: [], lang: 'both', hide: false, rate: 0.95, theme: 'auto', voice: '' },
-  JSON.parse(localStorage.getItem(KEY) || '{}'));
+const S = Object.assign({
+  fav: [], done: [], hard: [], vhard: [], mySurvey: [], onlyMine: true, last: null, filter: 'all',
+  lang: 'both', hide: false, rate: 0.95, theme: 'auto', voice: '', mockVoice: true, cardKo: false
+}, JSON.parse(localStorage.getItem(KEY) || '{}'));
 const save = () => localStorage.setItem(KEY, JSON.stringify(S));
 // 돌발 주제를 주제별로 나누면서 바뀐 ID로 기존 즐겨찾기·외움 기록을 옮김
 const MOVED = { 'unexpected-0': 'recycle-0', 'unexpected-1': 'weather-0', 'unexpected-2': 'tech-1', 'unexpected-3': 'transport-0',
@@ -15,16 +17,24 @@ const ALL = [];
 TOPICS.forEach(t => t.items.forEach((it, i) => { it.id = t.id + '-' + i; it.topic = t; it.n = i; ALL.push(it); }));
 const byId = id => ALL.find(x => x.id === id);
 const GROUPS = ['기본', '서베이', '롤플레이', '돌발', '어드밴스'];
-// 서베이 카드 표시 순서: 배경 → 여가 → 취미 → 운동 → 여행
-const ORDER = ['home', 'work', 'movie', 'concert', 'tv', 'park', 'beach', 'cafe', 'music', 'cook', 'pet',
-  'jog', 'bike', 'gym', 'domestic', 'overseas', 'staycation',
-  // 돌발: 환경·기술 → 생활 → 사람 → 장소·소비
-  'recycle', 'weather', 'tech', 'internet', 'transport', 'bank', 'hotel', 'holiday', 'furniture', 'chores',
-  'neighbor', 'friends', 'appoint', 'geo', 'shopping', 'fashion', 'salon', 'health', 'restaurant', 'library'];
+// 카드 표시 순서 — 서베이: 배경 → 여가 → 취미 → 운동 → 여행 / 롤플레이: 쇼핑·예약 → 생활 / 돌발: 환경·기술 → 생활 → 사람 → 장소·소비
+const ORDER = ['home', 'work', 'movie', 'concert', 'tv', 'sportswatch', 'game', 'sns', 'park', 'beach', 'camp', 'cafe',
+  'music', 'read', 'cook', 'pet', 'jog', 'bike', 'gym', 'yoga', 'swim', 'hike', 'domestic', 'overseas', 'staycation',
+  'roleplay', 'rp-shop', 'rp-repair', 'rp-travel', 'rp-hotel', 'rp-car', 'rp-clinic', 'rp-gym', 'rp-friend', 'rp-eva',
+  'recycle', 'weather', 'tech', 'internet', 'transport', 'car', 'bank', 'delivery', 'hotel', 'holiday', 'furniture', 'chores',
+  'neighbor', 'town', 'friends', 'appoint', 'school', 'freetime', 'industry', 'geo', 'shopping', 'fashion', 'salon', 'health',
+  'restaurant', 'library'];
+const rank = t => ORDER.indexOf(t.id) + 1 || 999;
+const inGroup = g => TOPICS.filter(t => t.group === g).sort((a, b) => rank(a) - rank(b));
+const SORTED = GROUPS.flatMap(inGroup);
+const SURVEY = inGroup('서베이');
+S.mySurvey = S.mySurvey.filter(id => SURVEY.some(t => t.id === id));
 
 const $ = s => document.querySelector(s);
 const view = $('#view');
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.random() * (i + 1) | 0; [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const pick = a => a[Math.random() * a.length | 0];
 const I = {
   chev: '<svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>',
   play: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5L6 9H2v6h4l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14"/></svg>',
@@ -32,6 +42,8 @@ const I = {
   star: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 3l2.8 5.7 6.2.9-4.5 4.4 1.1 6.2L12 17.3 6.4 20.2l1.1-6.2L3 9.6l6.2-.9z"/></svg>',
   starF: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 3l2.8 5.7 6.2.9-4.5 4.4 1.1 6.2L12 17.3 6.4 20.2l1.1-6.2L3 9.6l6.2-.9z"/></svg>',
   check: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>',
+  q: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.6 2.6 0 0 1 5 .9c0 1.7-2.5 2.2-2.5 3.6M12 17h.01"/></svg>',
+  mic: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>',
   search: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>',
   eye: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3l18 18M10.6 10.6a2 2 0 0 0 2.8 2.8M9.9 5.1A9.8 9.8 0 0 1 12 5c6 0 10 7 10 7a17 17 0 0 1-3.2 3.9M6.1 6.1C3.6 7.8 2 12 2 12s4 7 10 7a9.6 9.6 0 0 0 5.9-2.1"/></svg>'
 };
@@ -57,28 +69,34 @@ function applyBody() {
 let tt;
 function toast(msg) {
   const el = $('#toast'); el.textContent = msg; el.classList.add('show');
-  clearTimeout(tt); tt = setTimeout(() => el.classList.remove('show'), 1600);
+  clearTimeout(tt); tt = setTimeout(() => el.classList.remove('show'), 1800);
 }
 
 /* ---------- vocab highlight ---------- */
-function terms(v) {
-  return v.map(([p]) => {
-    let s = p.split(/\s*[~/]|\s+\(|\s+A\b|\s+B\b/)[0].replace(/\b(one's|oneself)\b/g, '').trim();
-    if (/^be\s/i.test(s) && s.split(' ').length > 2) s = s.replace(/^be\s/i, '');
-    return s;
-  }).filter(s => s.length > 3 && !/^be\s\w+$/i.test(s));
+function term(p) {
+  let s = p.split(/\s*[~/]|\s+\(|\s+A\b|\s+B\b/)[0].replace(/\b(one's|oneself)\b/g, '').trim();
+  if (/^be\s/i.test(s) && s.split(' ').length > 2) s = s.replace(/^be\s/i, '');
+  return s;
 }
+const terms = v => v.map(([p]) => term(p)).filter(s => s.length > 3 && !/^be\s\w+$/i.test(s));
+const termRe = w => new RegExp('\\b' + w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&').replace(/'/g, "['’]") + '\\b', 'i');
 function highlight(text, words) {
   const ranges = [];
   words.forEach(w => {
-    const re = new RegExp('\\b' + w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&').replace(/'/g, "['’]") + '\\b', 'i');
-    const m = re.exec(text);
+    const m = termRe(w).exec(text);
     if (m && !ranges.some(r => m.index < r[1] && m.index + m[0].length > r[0])) ranges.push([m.index, m.index + m[0].length]);
   });
   ranges.sort((a, b) => a[0] - b[0]);
   let out = '', last = 0;
   ranges.forEach(([a, b]) => { out += esc(text.slice(last, a)) + '<mark>' + esc(text.slice(a, b)) + '</mark>'; last = b; });
   return out + esc(text.slice(last));
+}
+// 검색어 강조 (대소문자 무시, 모든 위치)
+function hlQuery(text, q) {
+  if (!q) return esc(text);
+  const lo = text.toLowerCase(); let out = '', i = 0, j;
+  while ((j = lo.indexOf(q, i)) > -1) { out += esc(text.slice(i, j)) + '<mark>' + esc(text.slice(j, j + q.length)) + '</mark>'; i = j + q.length; }
+  return out + esc(text.slice(i));
 }
 
 /* ---------- speech ---------- */
@@ -113,21 +131,28 @@ function markPlaying() {
   document.querySelectorAll('[data-speak]').forEach(b => {
     const on = b.dataset.speak === speakKey;
     b.classList.toggle('playing', on);
-    if (b.classList.contains('act')) b.innerHTML = (on ? I.stop + '정지' : I.play + '전체 듣기');
+    if (b.classList.contains('act')) b.innerHTML = (on ? I.stop + '정지' : I.play + (b.dataset.label || '전체 듣기'));
   });
 }
 
 /* ---------- renderers ---------- */
 const badgeCls = t => 'b-' + (t.startsWith('RP') ? 'RP' : t);
+const flagsHtml = id => (S.fav.includes(id) ? '<span class="s">★</span>' : '') + (S.done.includes(id) ? '<span class="d">✓</span>' : '')
+  + (S.hard.includes(id) ? '<span class="h">?</span>' : '') + I.chev;
+function stateBtns(id) {
+  const fav = S.fav.includes(id), done = S.done.includes(id), hard = S.hard.includes(id);
+  return `<button class="act${fav ? ' on-star' : ''}" data-act="fav">${fav ? I.starF + '저장됨' : I.star + '즐겨찾기'}</button>
+    <button class="act${done ? ' on-done' : ''}" data-act="done">${I.check}${done ? '외웠어요' : '외움'}</button>
+    <button class="act${hard ? ' on-hard' : ''}" data-act="hard">${I.q}헷갈림</button>`;
+}
 function qaCard(it, opts = {}) {
-  const fav = S.fav.includes(it.id), done = S.done.includes(it.id);
   const words = terms(it.v);
   const full = it.p.map(p => p[1]).join(' ');
   return `<article class="qa${opts.open ? ' open' : ''}" id="q-${it.id}" data-id="${it.id}">
     <button class="qa-head" data-act="toggle" aria-expanded="${!!opts.open}">
       <div class="qa-row"><span class="badge ${badgeCls(it.t)}">${esc(it.t)}</span>
         <span class="qnum">${opts.showTopic ? esc(it.topic.icon + ' ' + it.topic.title) : 'Q' + (it.n + 1)}</span>
-        <span class="flags">${fav ? '<span class="s">★</span>' : ''}${done ? '<span class="d">✓</span>' : ''}${I.chev}</span></div>
+        <span class="flags">${flagsHtml(it.id)}</span></div>
       <div class="qtext">${esc(it.q)}</div>
       <div class="qko">${esc(it.qk)}</div>
     </button>
@@ -135,8 +160,7 @@ function qaCard(it, opts = {}) {
       <div class="tip"><b>💡 포인트</b> ${esc(it.tip)}</div>
       <div class="actions">
         <button class="act" data-act="speakAll" data-speak="${it.id}">${I.play}전체 듣기</button>
-        <button class="act${fav ? ' on-star' : ''}" data-act="fav">${fav ? I.starF : I.star}${fav ? '저장됨' : '즐겨찾기'}</button>
-        <button class="act${done ? ' on-done' : ''}" data-act="done">${I.check}${done ? '외웠어요' : '외움 체크'}</button>
+        ${stateBtns(it.id)}
       </div>
       <div class="ans" data-full="${esc(full)}">
         ${it.p.map((p, k) => `<div class="para">
@@ -153,11 +177,15 @@ function qaCard(it, opts = {}) {
     </div>
   </article>`;
 }
+// 내 서베이만 보기 중이면 고르지 않은 서베이 주제는 건너뜀
+const hiddenSurvey = t => t.group === '서베이' && S.onlyMine && S.mySurvey.length > 0 && !S.mySurvey.includes(t.id);
+function nextTopic(t) { return SORTED.slice(SORTED.indexOf(t) + 1).find(x => !hiddenSurvey(x)); }
 function navBar(it) {
-  const t = it.topic, prev = t.items[it.n - 1], next = t.items[it.n + 1];
+  const t = it.topic, prev = t.items[it.n - 1], next = t.items[it.n + 1], nt = !next && nextTopic(t);
   return `<div class="nextbar">
     ${prev ? `<button class="btn ghost" data-act="goto" data-to="${prev.id}">← 이전 질문</button>` : ''}
     ${next ? `<button class="btn" data-act="goto" data-to="${next.id}">다음 질문 →</button>` : ''}
+    ${nt ? `<a class="btn next-topic" href="#/t/${nt.id}"><small>다음 주제</small>${esc(nt.icon + ' ' + nt.title)} →</a>` : ''}
   </div>`;
 }
 function toolbar() {
@@ -169,30 +197,44 @@ function toolbar() {
   </div>`;
 }
 const doneCount = t => t.items.filter(i => S.done.includes(i.id)).length;
+function tcard(t, wide) {
+  const d = doneCount(t), n = t.items.length;
+  return `<a class="tcard${wide ? ' wide' : ''}" href="#/t/${t.id}">
+    <span class="ic">${t.icon}</span>
+    ${wide ? '<span class="tx">' : ''}<b>${esc(t.title)}</b>
+    <span class="cnt">${n}문항 · ${d}개 외움</span>
+    <span class="mini"><i style="width:${d / n * 100}%"></i></span>${wide ? '</span>' : ''}</a>`;
+}
 
 function renderHome() {
   setHeader('OPIc AL 6-6', false);
   const total = ALL.length, dn = S.done.length, pct = Math.round(dn / total * 100);
+  const last = S.last && byId(S.last);
   let h = `<div class="fade">
     <section class="hero"><small>난이도 6-6 · 서베이별 영/한 예시답변</small>
       <h2>오늘도 한 문제씩,<br>AL까지 가봐요 💪</h2>
       <div class="bar"><i style="width:${pct}%"></i></div>
-      <div class="meta"><span>외운 답변 ${dn} / ${total}</span><span>${pct}%</span></div></section>
+      <div class="meta"><span>외운 답변 ${dn} / ${total}${S.hard.length ? ` · 헷갈림 ${S.hard.length}` : ''}</span><span>${pct}%</span></div>
+      ${last ? `<a class="resume" href="#/t/${last.topic.id}/${last.n}"><span>▶ 이어서 보기</span><b>${esc(last.topic.icon + ' ' + last.topic.title)} · Q${last.n + 1}</b></a>` : ''}
+    </section>
     ${deferredPrompt ? `<div class="install"><p>📲 홈 화면에 앱으로 설치하면 오프라인에서도 볼 수 있어요.</p><button class="btn" data-act="install">설치</button></div>` : ''}
     <div class="search">${I.search}<input id="q" type="search" placeholder="질문·답변·표현 검색 (예: commute, 반전)" autocomplete="off" enterkeyhint="search"></div>
+    <div class="filters" role="tablist" aria-label="분류">
+      ${['all', ...GROUPS.slice(1)].map(g => `<button role="tab" data-act="filter" data-v="${g}" class="${S.filter === g ? 'on' : ''}" aria-selected="${S.filter === g}">${g === 'all' ? '전체' : g}</button>`).join('')}
+    </div>
     <div id="results"></div><div id="cats">`;
   GROUPS.forEach(g => {
-    const ts = TOPICS.filter(t => t.group === g)
-      .sort((a, b) => (ORDER.indexOf(a.id) + 1 || 99) - (ORDER.indexOf(b.id) + 1 || 99));
-    h += `<div class="sec-title">${g}</div><div class="grid">`;
-    ts.forEach(t => {
-      const d = doneCount(t), n = t.items.length, wide = ts.length < 3;
-      h += `<a class="tcard${wide ? ' wide' : ''}" href="#/t/${t.id}">
-        <span class="ic">${t.icon}</span>
-        ${wide ? '<span class="tx">' : ''}<b>${esc(t.title)}</b>
-        <span class="cnt">${n}문항 · ${d}개 외움</span>
-        <span class="mini"><i style="width:${d / n * 100}%"></i></span>${wide ? '</span>' : ''}</a>`;
-    });
+    if (S.filter !== 'all' && g !== S.filter) return;
+    let ts = inGroup(g), act = '';
+    if (g === '서베이') {
+      const mine = S.mySurvey.length > 0;
+      if (mine && S.onlyMine) ts = ts.filter(t => S.mySurvey.includes(t.id));
+      act = mine
+        ? `<button class="sec-act" data-act="onlyMine">${S.onlyMine ? `내 서베이 ${ts.length}개 · 전체 보기` : `전체 ${ts.length}개 · 내 서베이만`}</button><a class="sec-act" href="#/pick">편집</a>`
+        : `<a class="sec-act strong" href="#/pick">＋ 내 서베이 고르기</a>`;
+    }
+    h += `<div class="sec-title"><span>${g}</span>${act}</div><div class="grid">`;
+    ts.forEach(t => { h += tcard(t, ts.length < 3); });
     h += '</div>';
   });
   view.innerHTML = h + '</div></div>';
@@ -215,26 +257,223 @@ function renderResults() {
     if (v) snip = '📌 ' + v[0] + ' — ' + v[1];
     else if (p) { const src = p[1].toLowerCase().includes(s) ? p[1] : p[2]; const i = src.toLowerCase().indexOf(s); snip = (i > 30 ? '…' : '') + src.slice(Math.max(0, i - 30), i + 60) + '…'; }
     return `<a class="result" href="#/t/${it.topic.id}/${it.n}"><div class="rt">${it.topic.icon} ${esc(it.topic.title)} · ${esc(it.t)}</div>
-      <div class="rq">${esc(it.q)}</div>${snip ? `<div class="rs">${esc(snip)}</div>` : ''}</a>`;
+      <div class="rq">${hlQuery(it.q, s)}</div>${snip ? `<div class="rs">${hlQuery(snip, s)}</div>` : ''}</a>`;
   }).filter(Boolean);
-  box.innerHTML = hits.length ? `<div class="sec-title">검색 결과 ${hits.length}개</div>` + hits.join('')
+  box.innerHTML = hits.length ? `<div class="sec-title"><span>검색 결과 ${hits.length}개</span></div>` + hits.join('')
     : `<div class="empty"><div class="e">🔍</div>검색 결과가 없어요</div>`;
 }
 
 function renderTopic(id, n) {
   const t = TOPICS.find(x => x.id === id); if (!t) return go('#/');
   setHeader(t.icon + ' ' + t.title, true);
-  const openN = n == null ? 0 : +n;
+  const openN = Math.min(n == null ? 0 : +n || 0, t.items.length - 1);
+  S.last = t.items[openN].id; save();
   view.innerHTML = `<div class="fade"><div class="tdesc">${esc(t.desc)}</div>${toolbar()}
     ${t.items.map((it, i) => qaCard(it, { open: i === openN, nav: true })).join('')}</div>`;
   if (n != null) requestAnimationFrame(() => document.getElementById('q-' + t.items[openN].id)?.scrollIntoView({ block: 'start' }));
 }
-function renderFav() {
-  setHeader('⭐ 즐겨찾기', false);
-  const items = S.fav.map(byId).filter(Boolean);
+function renderList(title, ids, empty) {
+  setHeader(title, title !== '⭐ 즐겨찾기');
+  const items = ids.map(byId).filter(Boolean);
   view.innerHTML = `<div class="fade">${items.length ? toolbar() + items.map((it, i) => qaCard(it, { open: i === 0, showTopic: true })).join('')
-    : `<div class="empty"><div class="e">⭐</div><p>아직 저장한 답변이 없어요.<br>답변을 펼쳐서 <b>즐겨찾기</b>를 눌러보세요.</p><a class="btn" href="#/" style="display:inline-grid;place-items:center">주제 보러 가기</a></div>`}</div>`;
+    : `<div class="empty"><div class="e">${empty[0]}</div><p>${empty[1]}</p><a class="btn" href="#/" style="display:inline-grid;place-items:center">주제 보러 가기</a></div>`}</div>`;
 }
+const renderFav = () => renderList('⭐ 즐겨찾기', S.fav, ['⭐', '아직 저장한 답변이 없어요.<br>답변을 펼쳐서 <b>즐겨찾기</b>를 눌러보세요.']);
+const renderHard = () => renderList('🤔 헷갈리는 답변', S.hard, ['🤔', '헷갈림 표시한 답변이 없어요.<br>답변을 펼쳐서 <b>헷갈림</b>을 눌러두면 여기 모여요.']);
+
+function renderPick() {
+  setHeader('📝 내 서베이 고르기', true);
+  view.innerHTML = `<div class="fade">
+    <div class="tdesc">실제 시험 서베이에서 고를 주제를 체크하세요. 홈에는 고른 주제만 보이고, <b>모의고사</b>도 이 주제로 출제돼요. 보통 12개 이상 골라야 해요.</div>
+    <div class="pick-grid">${SURVEY.map(t => `<button class="pick${S.mySurvey.includes(t.id) ? ' on' : ''}" data-act="pick" data-v="${t.id}" aria-pressed="${S.mySurvey.includes(t.id)}">
+      <span class="ic">${t.icon}</span><span>${esc(t.title)}</span><i>${I.check}</i></button>`).join('')}</div>
+    <div class="pick-foot"><span id="pickN">${S.mySurvey.length}개 선택</span><a class="btn" href="#/">완료</a></div></div>`;
+}
+
+function renderPractice() {
+  setHeader('🎯 연습', false);
+  const myN = S.mySurvey.length;
+  view.innerHTML = `<div class="fade">
+    <a class="pcard" href="#/mock"><span class="ic">🎯</span><span class="tx"><b>모의고사</b>
+      <small>6-6 구성 15문항을 무작위로 · 타이머와 녹음으로 실전처럼${myN ? ` · 내 서베이 ${myN}개 기준` : ''}</small></span></a>
+    <a class="pcard" href="#/cards"><span class="ic">🃏</span><span class="tx"><b>표현 카드</b>
+      <small>답변 속 표현 ${VOC.length}개를 카드로 넘기며 외우기${S.vhard.length ? ` · 모르는 표현 ${S.vhard.length}개` : ''}</small></span></a>
+    <a class="pcard" href="#/hard"><span class="ic">🤔</span><span class="tx"><b>헷갈리는 답변</b>
+      <small>${S.hard.length ? `${S.hard.length}개 모아서 다시 보기` : '답변에서 "헷갈림"을 눌러두면 여기 모여요'}</small></span></a>
+    ${myN ? '' : `<a class="pcard soft" href="#/pick"><span class="ic">📝</span><span class="tx"><b>내 서베이 고르기</b><small>먼저 고르면 모의고사가 실제 시험과 더 비슷해져요</small></span></a>`}
+  </div>`;
+}
+
+/* ---------- mock test ---------- */
+let M = null, mTimer = null;
+function buildMock() {
+  // 실제 시험처럼 한 주제에서 3문항이 나오도록 3문항 이상인 주제를 먼저 씀
+  const surveyPool = shuffle(S.mySurvey.length >= 3 ? SURVEY.filter(t => S.mySurvey.includes(t.id)) : SURVEY)
+    .sort((a, b) => (b.items.length >= 3) - (a.items.length >= 3));
+  const unexpected = shuffle(inGroup('돌발'));
+  const combo = (pool, label) => {
+    const t = pool.shift(); let items = t.items.slice();
+    if (items.length > 3) { const drop = Math.random() * items.length | 0; items.splice(drop, 1); }
+    while (items.length < 3 && pool.length) items.push(pick(pool.shift().items));
+    return items.map(it => ({ id: it.id, sec: label }));
+  };
+  const rp = pick(TOPICS.filter(t => t.group === '롤플레이' && t.items.some(i => i.t.startsWith('RP12'))));
+  const rpItems = ['RP11', 'RP12', 'RP13'].map(k => rp.items.find(i => i.t.startsWith(k)));
+  const evaQ = TOPICS.find(t => t.id === 'rp-eva');
+  if (evaQ && Math.random() < 0.3) rpItems[0] = pick(evaQ.items);
+  const list = [{ id: 'intro-0', sec: '자기소개' }]
+    .concat(combo(surveyPool, '서베이 콤보'), combo(surveyPool, '서베이 콤보'), combo(unexpected, '돌발 콤보'))
+    .concat(rpItems.map(it => ({ id: it.id, sec: '롤플레이' })))
+    .concat([{ id: pick(TOPICS.find(t => t.id === 'adv14').items).id, sec: '어드밴스 14번' },
+      { id: pick(TOPICS.find(t => t.id === 'adv15').items).id, sec: '어드밴스 15번' }]);
+  M = { list, i: -1, secs: list.map(() => 0), rec: [], t0: 0, showAns: false, showKo: false };
+}
+const fmt = s => Math.floor(s / 60) + ':' + String(Math.floor(s % 60)).padStart(2, '0');
+function mockSecs() { return M.secs[M.i] + (M.t0 ? (Date.now() - M.t0) / 1000 : 0); }
+function leaveQ() { if (M && M.i >= 0 && M.i < M.list.length && M.t0) { M.secs[M.i] = mockSecs(); M.t0 = 0; } }
+function tick() {
+  const el = $('#mt'); if (!el || !M) return;
+  const s = mockSecs(); el.textContent = fmt(s);
+  el.className = 'timer' + (s >= 150 ? ' over' : s >= 90 ? ' good' : '');
+}
+function renderMock() {
+  setHeader('🎯 모의고사', true);
+  clearInterval(mTimer);
+  if (!M || M.i < 0) return renderMockStart();
+  if (M.i >= M.list.length) return renderMockEnd();
+  const q = M.list[M.i], it = byId(q.id);
+  if (!M.t0) M.t0 = Date.now();
+  view.innerHTML = `<div class="fade mock">
+    <div class="mock-top"><span>Q${M.i + 1} <small>/ ${M.list.length}</small></span><span class="sec">${esc(q.sec)}</span><span id="mt" class="timer">0:00</span></div>
+    <div class="bar soft"><i style="width:${(M.i + 1) / M.list.length * 100}%"></i></div>
+    <div class="mock-q card">
+      <div class="qa-row"><span class="badge ${badgeCls(it.t)}">${esc(it.t)}</span><span class="qnum">${esc(it.topic.icon + ' ' + it.topic.title)}</span></div>
+      <div class="qtext big">${esc(it.q)}</div>
+      ${M.showKo ? `<div class="qko">${esc(it.qk)}</div>` : ''}
+      <div class="actions flat">
+        <button class="act" data-act="mockSay" data-speak="mq-${M.i}" data-label="질문 듣기">${I.play}질문 듣기</button>
+        <button class="act${M.showKo ? ' on-done' : ''}" data-act="mockKo">해석</button>
+      </div>
+      <p class="small hint">답변 목표 1:30~2:30 · 타이머가 초록색이면 충분한 길이예요</p>
+    </div>
+    <div class="rec-box">
+      <button class="rec${rec ? ' on' : ''}" data-act="rec">${I.mic}<span>${rec ? '녹음 중… 탭해서 멈추기' : M.rec[M.i] ? '다시 녹음하기' : '내 답변 녹음하기'}</span></button>
+      ${M.rec[M.i] ? `<audio controls src="${M.rec[M.i]}"></audio>` : ''}
+    </div>
+    <button class="btn ghost wide-btn" data-act="mockAns">${M.showAns ? '예시답변 접기' : '예시답변 보기'}</button>
+    ${M.showAns ? qaCard(it, { open: true }) : ''}
+    <div class="nextbar mock-nav">
+      ${M.i > 0 ? '<button class="btn ghost" data-act="mockPrev">← 이전</button>' : ''}
+      <button class="btn" data-act="mockNext">${M.i === M.list.length - 1 ? '끝내기' : '다음 문제 →'}</button>
+    </div></div>`;
+  tick(); mTimer = setInterval(tick, 500);
+}
+function renderMockStart() {
+  const myN = S.mySurvey.length;
+  view.innerHTML = `<div class="fade">
+    <div class="card"><h3>🎯 6-6 모의고사</h3>
+      <p class="small" style="margin:0 0 10px">실제 시험처럼 15문항이 순서대로 나와요. 질문을 듣고, 타이머를 보며 소리 내어 답해 보세요. 녹음해서 바로 들어볼 수도 있어요.</p>
+      <table class="tbl">${TIPS.layout.map(r => `<tr><td>${r[0]}</td><td>${esc(r[1])}</td></tr>`).join('')}</table>
+      <p class="small" style="margin:10px 0 0">서베이: ${myN >= 3 ? `내 서베이 ${myN}개에서 출제` : '전체 서베이에서 출제 (<a href="#/pick" class="link">내 서베이 고르기</a>)'}</p>
+    </div>
+    <div class="card"><div class="row"><label>질문 자동으로 읽어주기<small>실제 시험처럼 질문을 먼저 들어요</small></label>
+      <input type="checkbox" class="switch" id="mv" ${S.mockVoice ? 'checked' : ''}></div></div>
+    <button class="btn wide-btn big" data-act="mockStart">시작하기</button></div>`;
+  $('#mv').onchange = e => { S.mockVoice = e.target.checked; save(); };
+}
+function renderMockEnd() {
+  const total = M.secs.reduce((a, b) => a + b, 0);
+  view.innerHTML = `<div class="fade">
+    <div class="card"><h3>🎉 수고했어요!</h3>
+      <p class="small" style="margin:0">총 ${fmt(total)} · 문항 평균 ${fmt(total / M.list.length)}. 1분이 안 된 문항은 예시답변 구조를 다시 확인해 보세요.</p></div>
+    ${M.list.map((q, i) => { const it = byId(q.id), s = M.secs[i]; return `<a class="result" href="#/t/${it.topic.id}/${it.n}">
+      <div class="rt">Q${i + 1} · ${esc(q.sec)} · <span class="${s < 60 ? 'warn' : s >= 90 ? 'okc' : ''}">${fmt(s)}</span>${M.rec[i] ? ' · 🎙️ 녹음' : ''}</div>
+      <div class="rq">${esc(it.q)}</div></a>`; }).join('')}
+    <button class="btn wide-btn big" data-act="mockStart">새 모의고사</button></div>`;
+}
+function mockGo(d) {
+  if (rec) rec.stop();
+  leaveQ(); stopSpeak();
+  M.i += d; M.showAns = false; M.showKo = false;
+  renderMock(); window.scrollTo(0, 0);
+  if (M.i < M.list.length && S.mockVoice) speak(byId(M.list[M.i].id).q, 'mq-' + M.i);
+}
+/* recording */
+let rec = null;
+async function toggleRec() {
+  if (rec) { rec.stop(); return; }
+  if (!navigator.mediaDevices?.getUserMedia || !window.MediaRecorder) { toast('이 브라우저는 녹음을 지원하지 않아요'); return; }
+  let stream;
+  try { stream = await navigator.mediaDevices.getUserMedia({ audio: true }); } catch (e) { toast('마이크 권한을 허용해야 녹음할 수 있어요'); return; }
+  stopSpeak();
+  const chunks = [], idx = M.i, r = new MediaRecorder(stream);
+  r.ondataavailable = e => chunks.push(e.data);
+  r.onstop = () => {
+    stream.getTracks().forEach(t => t.stop());
+    if (M.rec[idx]) URL.revokeObjectURL(M.rec[idx]);
+    M.rec[idx] = URL.createObjectURL(new Blob(chunks, { type: r.mimeType }));
+    rec = null;
+    if (location.hash === '#/mock') renderMock();
+  };
+  rec = r; r.start(); renderMock();
+}
+
+/* ---------- vocab cards ---------- */
+const VOC = ALL.flatMap(it => it.v.map(([e, k], j) => ({ id: it.id + '-v' + j, e, k, it })));
+let C = null;
+function cardPool(f) {
+  if (f === 'hard') return VOC.filter(v => S.vhard.includes(v.id));
+  if (f === 'fav') return VOC.filter(v => S.fav.includes(v.it.id));
+  if (f === 'mine') return VOC.filter(v => v.it.topic.group !== '서베이' || S.mySurvey.includes(v.it.topic.id));
+  return VOC;
+}
+function exampleOf(v) {
+  const re = termRe(term(v.e));
+  for (const p of v.it.p) {
+    const sents = p[1].match(/[^.!?]+[.!?'"]*/g) || [p[1]];
+    const s = sents.find(x => re.test(x));
+    if (s) return highlight(s.trim(), [term(v.e)]);
+  }
+  return '';
+}
+function renderCards() {
+  setHeader('🃏 표현 카드', true);
+  if (!C) C = { f: 'all', order: shuffle(VOC.map((_, i) => i)), i: 0, flip: false };
+  const pool = cardPool(C.f);
+  const ids = C.order.map(i => VOC[i]).filter(v => pool.includes(v));
+  const filters = [['all', '전체'], ['mine', '내 서베이'], ['fav', '즐겨찾기'], ['hard', `모르는 표현 ${S.vhard.length}`]];
+  let body;
+  if (!ids.length) body = `<div class="empty"><div class="e">🃏</div><p>${C.f === 'hard' ? '모르는 표현으로 표시한 카드가 없어요.' : C.f === 'fav' ? '즐겨찾기한 답변이 없어요.' : '카드가 없어요.'}</p></div>`;
+  else {
+    if (C.i >= ids.length) C.i = 0;
+    const v = ids[C.i], front = S.cardKo ? v.k : v.e, back = S.cardKo ? v.e : v.k, known = !S.vhard.includes(v.id);
+    body = `<div class="flash-meta"><span>${C.i + 1} / ${ids.length}</span><span>${esc(v.it.topic.icon + ' ' + v.it.topic.title)}</span></div>
+      <button class="flash${C.flip ? ' flipped' : ''}" data-act="flip" aria-label="카드 뒤집기">
+        <span class="front">${esc(front)}</span>
+        ${C.flip ? `<span class="back">${esc(back)}</span>${exampleOf(v) ? `<span class="exs">${exampleOf(v)}</span>` : ''}` : '<span class="tap">탭해서 뜻 보기</span>'}
+      </button>
+      <div class="flash-btns">
+        <button class="btn ghost" data-act="cardNo">${known ? '모르겠어요' : '아직 몰라요'}</button>
+        <button class="say big" data-act="speakWord" data-speak="card-${v.id}" data-text="${esc(v.e.replace(/~/g, '').replace(/\(.*?\)/g, ''))}" aria-label="발음 듣기">${I.play}</button>
+        <button class="btn" data-act="cardYes">알아요 →</button>
+      </div>
+      <a class="link center" href="#/t/${v.it.topic.id}/${v.it.n}">이 표현이 나온 답변 보기</a>`;
+  }
+  view.innerHTML = `<div class="fade">
+    <div class="filters">${filters.map(([k, l]) => `<button data-act="cardF" data-v="${k}" class="${C.f === k ? 'on' : ''}">${l}</button>`).join('')}</div>
+    <div class="flash-opts"><label><input type="checkbox" id="ck" ${S.cardKo ? 'checked' : ''}> 뜻 먼저 보기</label><button class="link" data-act="cardShuffle">🔀 섞기</button></div>
+    ${body}</div>`;
+  $('#ck').onchange = e => { S.cardKo = e.target.checked; save(); C.flip = false; renderCards(); };
+  C.ids = ids;
+}
+function cardMark(known) {
+  const v = C.ids[C.i]; if (!v) return;
+  S.vhard = known ? S.vhard.filter(x => x !== v.id) : [...new Set([...S.vhard, v.id])]; save();
+  C.flip = false;
+  if (!(C.f === 'hard' && known)) C.i++;
+  renderCards();
+}
+
 function renderTips() {
   setHeader('💡 AL 공략', false);
   view.innerHTML = `<div class="fade">
@@ -255,6 +494,7 @@ function renderSettings() {
   setHeader('⚙️ 설정', false);
   const vopts = ['<option value="">자동 (미국 영어)</option>'].concat(voices.map(v => `<option ${S.voice === v.name ? 'selected' : ''} value="${esc(v.name)}">${esc(v.name)} (${esc(v.lang)})</option>`)).join('');
   view.innerHTML = `<div class="fade"><div class="card">
+    <div class="row"><label>내 서베이<small>${S.mySurvey.length ? `${S.mySurvey.length}개 선택됨` : '아직 고르지 않았어요'}</small></label><a class="btn ghost" href="#/pick" style="display:grid;place-items:center">고르기</a></div>
     <div class="row"><label>테마</label><select id="sTheme">
       ${[['auto', '시스템 설정'], ['light', '라이트'], ['dark', '다크']].map(([k, l]) => `<option value="${k}" ${S.theme === k ? 'selected' : ''}>${l}</option>`).join('')}</select></div>
     <div class="row"><label>읽기 속도<small id="rateV">${S.rate.toFixed(2)}배</small></label><input id="sRate" type="range" min="0.6" max="1.3" step="0.05" value="${S.rate}"></div>
@@ -262,7 +502,7 @@ function renderSettings() {
     <div class="row"><label>음성 테스트</label><button class="btn ghost" data-act="speakWord" data-speak="test" data-text="Hi, I'm ready for the OPIc test. Let's get that AL!">▶ 재생</button></div>
   </div>
   <div class="card">
-    <div class="row"><label>학습 기록<small>외움 ${S.done.length}개 · 즐겨찾기 ${S.fav.length}개</small></label><button class="btn ghost" data-act="reset">초기화</button></div>
+    <div class="row"><label>학습 기록<small>외움 ${S.done.length} · 헷갈림 ${S.hard.length} · 즐겨찾기 ${S.fav.length} · 모르는 표현 ${S.vhard.length}</small></label><button class="btn ghost" data-act="reset">초기화</button></div>
     ${deferredPrompt ? '<div class="row"><label>홈 화면에 설치</label><button class="btn" data-act="install">설치</button></div>' : ''}
   </div>
   <div class="card small">
@@ -282,13 +522,20 @@ function setHeader(title, back) {
 
 /* ---------- router ---------- */
 function go(h) { location.hash = h; }
+const NAV = { t: 'home', pick: 'home', mock: 'practice', cards: 'practice', hard: 'practice' };
 function route() {
-  stopSpeak();
+  stopSpeak(); clearInterval(mTimer);
   const parts = (location.hash || '#/').slice(2).split('/');
-  const nav = parts[0] === 't' ? 'home' : (parts[0] || 'home');
+  if (parts[0] !== 'mock') { if (rec) rec.stop(); if (M) leaveQ(); }
+  const nav = NAV[parts[0]] || parts[0] || 'home';
   document.querySelectorAll('[data-nav]').forEach(a => a.classList.toggle('on', a.dataset.nav === nav));
   if (parts[0] === 't') renderTopic(parts[1], parts[2]);
   else if (parts[0] === 'fav') renderFav();
+  else if (parts[0] === 'hard') renderHard();
+  else if (parts[0] === 'practice') renderPractice();
+  else if (parts[0] === 'mock') renderMock();
+  else if (parts[0] === 'cards') renderCards();
+  else if (parts[0] === 'pick') renderPick();
   else if (parts[0] === 'tips') renderTips();
   else if (parts[0] === 'set') renderSettings();
   else renderHome();
@@ -301,6 +548,14 @@ $('#back').onclick = () => { if (inAppNav > 0) history.back(); else go('#/'); };
 window.addEventListener('scroll', () => $('#top').classList.toggle('scrolled', scrollY > 4), { passive: true });
 
 /* ---------- events ---------- */
+function toggleIn(key, id) { const has = S[key].includes(id); S[key] = has ? S[key].filter(x => x !== id) : [...S[key], id]; return !has; }
+function refreshCard(card) {
+  const id = card.dataset.id;
+  card.querySelector('.flags').innerHTML = flagsHtml(id);
+  const acts = card.querySelector('.actions');
+  acts.querySelectorAll('[data-act=fav],[data-act=done],[data-act=hard]').forEach(b => b.remove());
+  acts.insertAdjacentHTML('beforeend', stateBtns(id));
+}
 document.addEventListener('click', e => {
   const el = e.target.closest('[data-act]'); if (!el) return;
   const card = el.closest('.qa'), id = card?.dataset.id;
@@ -308,29 +563,25 @@ document.addEventListener('click', e => {
     case 'toggle': {
       const open = !card.classList.contains('open');
       card.classList.toggle('open', open); el.setAttribute('aria-expanded', open);
-      if (open) { const r = card.getBoundingClientRect(); if (r.top < 100) card.scrollIntoView({ block: 'start', behavior: 'smooth' }); }
+      if (open) { S.last = id; save(); const r = card.getBoundingClientRect(); if (r.top < 100) card.scrollIntoView({ block: 'start', behavior: 'smooth' }); }
       break;
     }
     case 'goto': {
       const it = byId(el.dataset.to); stopSpeak();
       card.classList.remove('open');
       const nc = document.getElementById('q-' + it.id); nc.classList.add('open');
+      S.last = it.id; save();
       nc.scrollIntoView({ block: 'start', behavior: 'smooth' });
       break;
     }
-    case 'fav': {
-      const has = S.fav.includes(id);
-      S.fav = has ? S.fav.filter(x => x !== id) : [...S.fav, id]; save();
-      el.classList.toggle('on-star', !has); el.innerHTML = (!has ? I.starF + '저장됨' : I.star + '즐겨찾기');
-      refreshFlags(card); toast(has ? '즐겨찾기에서 뺐어요' : '⭐ 즐겨찾기에 저장했어요');
-      break;
-    }
+    case 'fav': { const on = toggleIn('fav', id); save(); refreshCard(card); toast(on ? '⭐ 즐겨찾기에 저장했어요' : '즐겨찾기에서 뺐어요'); break; }
     case 'done': {
-      const has = S.done.includes(id);
-      S.done = has ? S.done.filter(x => x !== id) : [...S.done, id]; save();
-      el.classList.toggle('on-done', !has); el.innerHTML = I.check + (!has ? '외웠어요' : '외움 체크');
-      refreshFlags(card); toast(has ? '외움 표시를 해제했어요' : `✅ 외움! (${S.done.length}/${ALL.length})`);
-      break;
+      const on = toggleIn('done', id); if (on) S.hard = S.hard.filter(x => x !== id); save(); refreshCard(card);
+      toast(on ? `✅ 외움! (${S.done.length}/${ALL.length})` : '외움 표시를 해제했어요'); break;
+    }
+    case 'hard': {
+      const on = toggleIn('hard', id); if (on) S.done = S.done.filter(x => x !== id); save(); refreshCard(card);
+      toast(on ? '🤔 헷갈림 목록에 넣었어요 · 연습 탭에서 모아 봐요' : '헷갈림 표시를 해제했어요'); break;
     }
     case 'speakAll': speak(card.querySelector('.ans').dataset.full, el.dataset.speak); break;
     case 'speakPara': speak(el.parentElement.querySelector('.en').textContent, el.dataset.speak); break;
@@ -346,18 +597,36 @@ document.addEventListener('click', e => {
       el.classList.toggle('on', S.hide); el.setAttribute('aria-pressed', S.hide);
       toast(S.hide ? '영어 답변을 가렸어요 · 문단을 탭하면 보여요' : '가리기 해제');
       break;
+    case 'filter': S.filter = el.dataset.v; save(); renderHome(); break;
+    case 'onlyMine': S.onlyMine = !S.onlyMine; save(); renderHome(); break;
+    case 'pick': {
+      const on = toggleIn('mySurvey', el.dataset.v); save();
+      el.classList.toggle('on', on); el.setAttribute('aria-pressed', on);
+      $('#pickN').textContent = S.mySurvey.length + '개 선택';
+      break;
+    }
+    case 'mockStart': buildMock(); mockGo(1); break;
+    case 'mockNext': mockGo(1); break;
+    case 'mockPrev': mockGo(-1); break;
+    case 'mockSay': speak(byId(M.list[M.i].id).q, el.dataset.speak); break;
+    case 'mockKo': M.showKo = !M.showKo; renderMock(); break;
+    case 'mockAns': M.showAns = !M.showAns; stopSpeak(); renderMock(); break;
+    case 'rec': toggleRec(); break;
+    case 'flip': C.flip = !C.flip; renderCards(); break;
+    case 'cardYes': cardMark(true); break;
+    case 'cardNo': cardMark(false); break;
+    case 'cardF': C.f = el.dataset.v; C.i = 0; C.flip = false; renderCards(); break;
+    case 'cardShuffle': C.order = shuffle(C.order); C.i = 0; C.flip = false; renderCards(); toast('카드를 섞었어요'); break;
     case 'install':
       if (deferredPrompt) { deferredPrompt.prompt(); deferredPrompt.userChoice.finally(() => { deferredPrompt = null; route(); }); }
       break;
     case 'reset':
-      if (confirm('외움 체크와 즐겨찾기를 모두 지울까요?')) { S.done = []; S.fav = []; save(); renderSettings(); toast('초기화했어요'); }
+      if (confirm('외움·헷갈림 표시, 즐겨찾기, 모르는 표현 기록을 모두 지울까요? (내 서베이 선택은 유지돼요)')) {
+        S.done = []; S.fav = []; S.hard = []; S.vhard = []; S.last = null; save(); renderSettings(); toast('초기화했어요');
+      }
       break;
   }
 });
-function refreshFlags(card) {
-  const id = card.dataset.id, f = card.querySelector('.flags');
-  f.innerHTML = (S.fav.includes(id) ? '<span class="s">★</span>' : '') + (S.done.includes(id) ? '<span class="d">✓</span>' : '') + I.chev;
-}
 
 /* ---------- PWA ---------- */
 let deferredPrompt = null;
