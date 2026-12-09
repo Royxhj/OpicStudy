@@ -103,7 +103,7 @@ const IRR = Object.fromEntries(('be:is|am|are|was|were|been|being|\'m|\'re|\'s;h
   + 'hang:hangs|hung|hanging;teach:teaches|taught|teaching;fight:fights|fought|fighting;lend:lends|lent|lending;build:builds|built|building;'
   + 'grow:grows|grew|grown|growing;know:knows|knew|known|knowing;forgive:forgives|forgave|forgiven|forgiving;steal:steals|stole|stolen|stealing;'
   + 'spill:spills|spilled|spilt|spilling;burn:burns|burned|burnt|burning;light:lights|lit|lighted|lighting;sell:sells|sold|selling;'
-  + 'lay:lays|laid|laying;fly:flies|flew|flown|flying;stick:sticks|stuck|sticking;sweep:sweeps|swept|sweeping;slide:slides|slid|sliding;'
+  + 'lay:lays|laid|laying;fly:flies|flew|flown|flying;sing:sings|sang|sung|singing;forget:forgets|forgot|forgotten|forgetting;agree:agrees|agreed|agreeing;stick:sticks|stuck|sticking;sweep:sweeps|swept|sweeping;slide:slides|slid|sliding;'
   + 'can\'t:cannot|couldn\'t|can not;doesn\'t:don\'t|didn\'t;won\'t:wouldn\'t;haven\'t:hasn\'t|hadn\'t')
   .split(';').map(s => { const [k, v] = s.split(':'); return [k, k + '|' + v]; }));
 const DET = /^(a|an|the|my|your|his|her|our|their|its|someone|something|somebody)$/i;
@@ -371,11 +371,11 @@ function buildMock() {
   const unexpected = shuffle(inGroup('돌발'));
   const combo = (pool, label) => {
     const t = pool.shift(); let items = t.view.slice();
-    // 4문항이면 묘사·과거경험은 남기고 루틴·비교 중 하나를 뺌 (실제 콤보: 묘사 → 루틴/비교 → 경험)
-    while (items.length > 3) {
-      const mid = items.map((it, i) => /루틴|비교/.test(it.t) ? i : -1).filter(i => i >= 0);
-      items.splice(mid.length ? pick(mid) : Math.random() * items.length | 0, 1);
-    }
+    // 실제 콤보: 묘사 → 루틴/비교 → 경험. 유형별로 하나씩 무작위로 골라 3문항을 만듦
+    const of = re => items.filter(it => re.test(it.t));
+    const picked = [of(/묘사/), of(/루틴|비교/), of(/과거경험/)].filter(g => g.length).map(pick);
+    if (picked.length === 3) items = picked;
+    while (items.length > 3) items.splice(Math.random() * items.length | 0, 1);
     while (items.length < 3 && pool.length) items.push(pick(pool.shift().items));
     return items.map(it => ({ id: it.id, sec: label }));
   };
