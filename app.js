@@ -15,6 +15,13 @@ save();
 const TOPICS = window.TOPICS, TIPS = window.TIPS;
 const ALL = [];
 TOPICS.forEach(t => t.items.forEach((it, i) => { it.id = t.id + '-' + i; it.topic = t; it.n = i; ALL.push(it); }));
+// 화면·모의고사에선 실제 시험 순서(묘사 → 루틴 → 비교 → 과거경험)로 보여줌. ID(it.n)는 저장 기록 때문에 그대로 둠
+const TYPE_ORDER = ['묘사', '루틴', '비교', '과거경험'];
+TOPICS.forEach(t => {
+  const k = it => (t.group === '서베이' || t.group === '돌발') && TYPE_ORDER.includes(it.t) ? TYPE_ORDER.indexOf(it.t) : 0;
+  t.view = t.items.slice().sort((a, b) => k(a) - k(b) || a.n - b.n);
+  t.view.forEach((it, i) => { it.pos = i; });
+});
 const byId = id => ALL.find(x => x.id === id);
 const GROUPS = ['기본', '서베이', '롤플레이', '돌발', '어드밴스'];
 // 카드 표시 순서 — 서베이: 배경 → 여가 → 취미 → 운동 → 여행 / 롤플레이: 쇼핑·예약 → 생활 / 돌발: 환경·기술 → 생활 → 사람 → 장소·소비
@@ -74,12 +81,62 @@ function toast(msg) {
 
 /* ---------- vocab highlight ---------- */
 function term(p) {
-  let s = p.split(/\s*[~/]|\s+\(|\s+A\b|\s+B\b/)[0].replace(/\b(one's|oneself)\b/g, '').trim();
+  let s = p.split(/\s*[~/]|\s+\(|\s+A\b|\s+B\b/)[0].replace(/(^|\s)(-ing|p\.p\.)(?=\s|$)/g, ' ').trim();
   if (/^be\s/i.test(s) && s.split(' ').length > 2) s = s.replace(/^be\s/i, '');
   return s;
 }
 const terms = v => v.map(([p]) => term(p)).filter(s => s.length > 3 && !/^be\s\w+$/i.test(s));
-const termRe = w => new RegExp('\\b' + w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&').replace(/'/g, "['’]") + '\\b', 'i');
+// 표현 원형으로 답변 속 활용형(과거형·-ing·3인칭·불규칙 동사·소유격 바뀜)까지 찾아냄
+const IRR = Object.fromEntries(('be:is|am|are|was|were|been|being|\'m|\'re|\'s;have:has|had|having;do:does|did|done|doing;'
+  + 'go:goes|went|gone|going;get:gets|got|gotten|getting;take:takes|took|taken|taking;make:makes|made|making;'
+  + 'come:comes|came|coming;run:runs|ran|running;keep:keeps|kept|keeping;put:puts|putting;leave:leaves|left|leaving;'
+  + 'find:finds|found|finding;give:gives|gave|given|giving;break:breaks|broke|broken|breaking;bring:brings|brought|bringing;'
+  + 'buy:buys|bought|buying;catch:catches|caught|catching;fall:falls|fell|fallen|falling;feel:feels|felt|feeling;'
+  + 'hold:holds|held|holding;lose:loses|lost|losing;pay:pays|paid|paying;say:says|said|saying;sit:sits|sat|sitting;'
+  + 'spend:spends|spent|spending;stand:stands|stood|standing;think:thinks|thought|thinking;wake:wakes|woke|woken|waking;'
+  + 'set:sets|setting;dig:digs|dug|digging;freeze:freezes|froze|frozen|freezing;lie:lies|lay|lying;ride:rides|rode|ridden|riding;'
+  + 'drive:drives|drove|driven|driving;win:wins|won|winning;sleep:sleeps|slept|sleeping;hit:hits|hitting;tell:tells|told|telling;'
+  + 'kneel:kneels|knelt|kneeled|kneeling;mean:means|meant|meaning;meet:meets|met|meeting;send:sends|sent|sending;'
+  + 'shake:shakes|shook|shaken|shaking;throw:throws|threw|thrown|throwing;wear:wears|wore|worn|wearing;write:writes|wrote|written|writing;'
+  + 'eat:eats|ate|eaten|eating;see:sees|saw|seen|seeing;begin:begins|began|begun|beginning;swim:swims|swam|swum|swimming;'
+  + 'shut:shuts|shutting;cut:cuts|cutting;let:lets|letting;split:splits|splitting;reset:resets|resetting;sink:sinks|sank|sunk|sinking;'
+  + 'hang:hangs|hung|hanging;teach:teaches|taught|teaching;fight:fights|fought|fighting;lend:lends|lent|lending;build:builds|built|building;'
+  + 'grow:grows|grew|grown|growing;know:knows|knew|known|knowing;forgive:forgives|forgave|forgiven|forgiving;steal:steals|stole|stolen|stealing;'
+  + 'spill:spills|spilled|spilt|spilling;burn:burns|burned|burnt|burning;light:lights|lit|lighted|lighting;sell:sells|sold|selling;'
+  + 'lay:lays|laid|laying;stick:sticks|stuck|sticking;sweep:sweeps|swept|sweeping;slide:slides|slid|sliding;'
+  + 'can\'t:cannot|couldn\'t|can not;doesn\'t:don\'t|didn\'t;won\'t:wouldn\'t;haven\'t:hasn\'t|hadn\'t')
+  .split(';').map(s => { const [k, v] = s.split(':'); return [k, k + '|' + v]; }));
+const DET = /^(a|an|the|my|your|his|her|our|their|its|someone|something|somebody)$/i;
+const reEsc = s => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+const PARTICLE = /^(up|out|off|on|in|down|back|over|apart|together|away|around|through)$/i;
+function wordRe(w) {
+  const lw = w.toLowerCase();
+  if (lw === "one's") return "(?:my|your|his|her|our|their|its|one['’]s|\\w+['’]s)";
+  if (lw === 'oneself') return '(?:myself|yourself|himself|herself|ourselves|themselves|oneself|me|him|her|us|them)';
+  if (DET.test(lw)) return '(?:a|an|the|my|your|his|her|our|their|its|him|me|us|them|someone|something|somebody)';
+  if (IRR[lw]) return '(?:' + IRR[lw].replace(/'/g, "['’]") + ')';
+  const hy = w.match(/^(.+-)([a-z]{3,})$/i); // triple-check, e-book: 마지막 마디만 활용
+  if (hy) return reEsc(hy[1]) + wordRe(hy[2]);
+  if (!/^[a-z]{3,}$/i.test(w)) return reEsc(w).replace(/'/g, "['’]");
+  if (/[^aeiou]y$/i.test(w)) return reEsc(w.slice(0, -1)) + '(?:y|ies|ied|ying|ier|iest)';
+  if (/e$/i.test(w)) return reEsc(w.slice(0, -1)) + '(?:e|es|ed|ing|e?d|er|est)';
+  return reEsc(w) + '(?:s|es|ed|ing|er|est|[a-z](?:ed|ing))?';
+}
+// 단어 사이엔 꾸밈말 한 단어(my heart *just* sank), 끝 소사 앞엔 목적어 세 단어까지(put most of it together) 허용
+const GAP = "(?:[\\w'’-]+\\s+)?", OBJ = "(?:[\\w'’-]+\\s+){0,3}?";
+function termRe(w) {
+  const ws = w.trim().split(/\s+/);
+  let re = '', det = '', first = true;
+  ws.forEach((x, i) => {
+    const last = i === ws.length - 1, particle = last && PARTICLE.test(x);
+    if (ws.length > 1 && !last && DET.test(x)) { det += '(?:' + wordRe(x) + '\\s+)?'; return; } // 관사·소유격은 없어도 됨
+    // take *a short* break, learned *that the* hard way: 꾸밈말은 관사 앞뒤 어디에 와도 됨
+    if (!first) re += '\\s+' + (particle ? OBJ : det ? '(?:' + det + GAP + '|' + GAP + det + ')' : GAP);
+    else re += det;
+    re += wordRe(x); det = ''; first = false;
+  });
+  return new RegExp("(?:\\b|(?=['’]))" + re + (/\w$/.test(w.trim()) ? '\\b' : ''), 'i');
+}
 function highlight(text, words) {
   const ranges = [];
   words.forEach(w => {
@@ -151,7 +208,7 @@ function qaCard(it, opts = {}) {
   return `<article class="qa${opts.open ? ' open' : ''}" id="q-${it.id}" data-id="${it.id}">
     <button class="qa-head" data-act="toggle" aria-expanded="${!!opts.open}">
       <div class="qa-row"><span class="badge ${badgeCls(it.t)}">${esc(it.t)}</span>
-        <span class="qnum">${opts.showTopic ? esc(it.topic.icon + ' ' + it.topic.title) : 'Q' + (it.n + 1)}</span>
+        <span class="qnum">${opts.showTopic ? esc(it.topic.icon + ' ' + it.topic.title) : 'Q' + (it.pos + 1)}</span>
         <span class="flags">${flagsHtml(it.id)}</span></div>
       <div class="qtext">${esc(it.q)}</div>
       <div class="qko">${esc(it.qk)}</div>
@@ -181,7 +238,7 @@ function qaCard(it, opts = {}) {
 const hiddenSurvey = t => t.group === '서베이' && S.onlyMine && S.mySurvey.length > 0 && !S.mySurvey.includes(t.id);
 function nextTopic(t) { return SORTED.slice(SORTED.indexOf(t) + 1).find(x => !hiddenSurvey(x)); }
 function navBar(it) {
-  const t = it.topic, prev = t.items[it.n - 1], next = t.items[it.n + 1], nt = !next && nextTopic(t);
+  const t = it.topic, prev = t.view[it.pos - 1], next = t.view[it.pos + 1], nt = !next && nextTopic(t);
   return `<div class="nextbar">
     ${prev ? `<button class="btn ghost" data-act="goto" data-to="${prev.id}">← 이전 질문</button>` : ''}
     ${next ? `<button class="btn" data-act="goto" data-to="${next.id}">다음 질문 →</button>` : ''}
@@ -215,7 +272,7 @@ function renderHome() {
       <h2>오늘도 한 문제씩,<br>AL까지 가봐요 💪</h2>
       <div class="bar"><i style="width:${pct}%"></i></div>
       <div class="meta"><span>외운 답변 ${dn} / ${total}${S.hard.length ? ` · 헷갈림 ${S.hard.length}` : ''}</span><span>${pct}%</span></div>
-      ${last ? `<a class="resume" href="#/t/${last.topic.id}/${last.n}"><span>▶ 이어서 보기</span><b>${esc(last.topic.icon + ' ' + last.topic.title)} · Q${last.n + 1}</b></a>` : ''}
+      ${last ? `<a class="resume" href="#/t/${last.topic.id}/${last.n}"><span>▶ 이어서 보기</span><b>${esc(last.topic.icon + ' ' + last.topic.title)} · Q${last.pos + 1}</b></a>` : ''}
     </section>
     ${deferredPrompt ? `<div class="install"><p>📲 홈 화면에 앱으로 설치하면 오프라인에서도 볼 수 있어요.</p><button class="btn" data-act="install">설치</button></div>` : ''}
     <div class="search">${I.search}<input id="q" type="search" placeholder="질문·답변·표현 검색 (예: commute, 반전)" autocomplete="off" enterkeyhint="search"></div>
@@ -266,11 +323,12 @@ function renderResults() {
 function renderTopic(id, n) {
   const t = TOPICS.find(x => x.id === id); if (!t) return go('#/');
   setHeader(t.icon + ' ' + t.title, true);
-  const openN = Math.min(n == null ? 0 : +n || 0, t.items.length - 1);
-  S.last = t.items[openN].id; save();
+  // 주소의 n은 저장 ID 번호(it.n). 없으면 시험 순서상 첫 문항을 펼침
+  const open = n == null ? t.view[0] : t.items[Math.min(+n || 0, t.items.length - 1)];
+  S.last = open.id; save();
   view.innerHTML = `<div class="fade"><div class="tdesc">${esc(t.desc)}</div>${toolbar()}
-    ${t.items.map((it, i) => qaCard(it, { open: i === openN, nav: true })).join('')}</div>`;
-  if (n != null) requestAnimationFrame(() => document.getElementById('q-' + t.items[openN].id)?.scrollIntoView({ block: 'start' }));
+    ${t.view.map(it => qaCard(it, { open: it === open, nav: true })).join('')}</div>`;
+  if (n != null) requestAnimationFrame(() => document.getElementById('q-' + open.id)?.scrollIntoView({ block: 'start' }));
 }
 function renderList(title, ids, empty) {
   setHeader(title, title !== '⭐ 즐겨찾기');
@@ -312,8 +370,12 @@ function buildMock() {
     .sort((a, b) => (b.items.length >= 3) - (a.items.length >= 3));
   const unexpected = shuffle(inGroup('돌발'));
   const combo = (pool, label) => {
-    const t = pool.shift(); let items = t.items.slice();
-    if (items.length > 3) { const drop = Math.random() * items.length | 0; items.splice(drop, 1); }
+    const t = pool.shift(); let items = t.view.slice();
+    // 4문항이면 묘사·과거경험은 남기고 루틴·비교 중 하나를 뺌 (실제 콤보: 묘사 → 루틴/비교 → 경험)
+    while (items.length > 3) {
+      const mid = items.map((it, i) => /루틴|비교/.test(it.t) ? i : -1).filter(i => i >= 0);
+      items.splice(mid.length ? pick(mid) : Math.random() * items.length | 0, 1);
+    }
     while (items.length < 3 && pool.length) items.push(pick(pool.shift().items));
     return items.map(it => ({ id: it.id, sec: label }));
   };
