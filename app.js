@@ -663,6 +663,56 @@ function voiceDiag() {
     사용 중: ${cur ? esc(cur.name) + ' / ' + esc(cur.lang) + (cur.localService ? ' / 기기 음성' : ' / 온라인 음성') : '없음 (브라우저 기본)'} · 높낮이 ${voicePitch(cur).toFixed(2)}<br>
     ${voices.map(v => '• ' + esc(v.name) + ' (' + esc(v.lang) + (v.default ? ', 기본' : '') + (v.localService ? '' : ', 온라인') + ')').join('<br>')}`;
 }
+/* ---------- 남성 녹음 미리 받기 ---------- */
+// mine: 내가 고른 서베이 + 돌발·롤플레이·어드밴스·자기소개 (시험에 나오는 범위), all: 앱의 모든 녹음
+const REC_AVG_MB = 0.033;
+function recKeys(scope) {
+  const vClean = e => e.replace(/~/g, '').replace(/\(.*?\)/g, '');
+  const texts = [];
+  TOPICS.filter(t => scope === 'all' || t.group !== '서베이' || !S.mySurvey.length || S.mySurvey.includes(t.id))
+    .forEach(t => t.items.forEach(it => { texts.push(it.q); it.p.forEach(p => texts.push(p[1])); (it.v || []).forEach(v => texts.push(vClean(v[0]))); }));
+  if (scope === 'all') {
+    TIPS.phrases.forEach(([, arr]) => arr.forEach(p => texts.push(p.replace(/~/g, ''))));
+    PERSONA.forEach(([, rows]) => rows.forEach(r => texts.push(r[2])));
+  }
+  return [...new Set(texts.map(audioKey))].filter(k => AUDIO.has(k));
+}
+const recUrl = k => new URL('audio/' + k + '.mp3', location.href).href;
+async function recCached() {
+  if (!('caches' in window)) return new Set();
+  const ks = await (await caches.open('opic-audio')).keys();
+  return new Set(ks.map(r => (r.url.match(/([0-9a-f]{8})\.mp3/) || [])[1]).filter(Boolean));
+}
+const DL = { run: 0, done: 0, total: 0, fail: 0, scope: '' };
+async function recStat() {
+  const el = $('#dlStat'); if (!el) return;
+  if (DL.run) { document.querySelectorAll('[data-act=dlRec]').forEach(b => { b.textContent = b.dataset.v === DL.scope ? '중지' : '받기'; b.disabled = b.dataset.v !== DL.scope; }); el.textContent = `받는 중… ${DL.done} / ${DL.total}${DL.fail ? ` · 실패 ${DL.fail}` : ''}`; return; }
+  const have = await recCached(), cnt = ks => ks.filter(k => have.has(k)).length, m = recKeys('mine'), a = recKeys('all');
+  if (!$('#dlStat')) return;
+  $('#dlStat').textContent = `저장됨: 내 시험 범위 ${cnt(m)} / ${m.length} · 전체 ${cnt(a)} / ${a.length}`;
+  document.querySelectorAll('[data-act=dlRec]').forEach(b => { b.textContent = '받기'; b.disabled = false; });
+}
+async function dlRec(scope) {
+  if (DL.run) { DL.run = 0; toast('받기를 멈췄어요'); return; } // 받는 중에 다시 누르면 중지
+  if (!('caches' in window)) { toast('이 브라우저는 저장을 지원하지 않아요'); return; }
+  if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {}); // 브라우저가 공간 부족 때 지우지 않게 요청
+  const cache = await caches.open('opic-audio'), have = await recCached(), todo = recKeys(scope).filter(k => !have.has(k));
+  if (!todo.length) { toast('이미 다 받아뒀어요'); return; }
+  const run = Date.now(); Object.assign(DL, { run, done: 0, total: todo.length, fail: 0, scope });
+  document.querySelectorAll('[data-act=dlRec]').forEach(b => { b.textContent = b.dataset.v === scope ? '중지' : '받기'; b.disabled = b.dataset.v !== scope; });
+  recStat();
+  let i = 0;
+  const worker = async () => {
+    while (DL.run === run && i < todo.length) {
+      const url = recUrl(todo[i++]);
+      try { const res = await fetch(url); if (!res.ok) throw 0; await cache.put(url, res); DL.done++; } catch (e) { DL.fail++; }
+      if ((DL.done + DL.fail) % 10 === 0) recStat();
+    }
+  };
+  await Promise.all(Array.from({ length: 6 }, worker));
+  if (DL.run === run) { DL.run = 0; toast(DL.fail ? `완료 · ${DL.fail}개는 못 받았어요 (다시 누르면 이어 받아요)` : `녹음 ${DL.done}개를 저장했어요 · 이제 인터넷 없이 들을 수 있어요`); }
+  recStat();
+}
 function renderSettings() {
   setHeader('⚙️ 설정', false);
   const list = genderPool(), cur = pickVoice();
@@ -683,6 +733,12 @@ function renderSettings() {
       <div style="padding-top:6px;line-height:1.6;word-break:break-all">${voiceDiag()}</div></details>`}
     <div class="row"><label>음성 테스트</label><button class="btn ghost" data-act="speakWord" data-speak="test" data-text="Hi, I'm ready for the OPIc test. Let's get that AL!">▶ 재생</button></div>
   </div>
+  ${AUDIO.size ? (() => { const m = recKeys('mine').length, a = recKeys('all').length, mb = n => Math.round(n * REC_AVG_MB);
+    return `<div class="card"><h3>🎧 남성 녹음 미리 받기</h3>
+    <p class="small" style="margin:0 0 4px">인터넷이 약한 곳에서도 남성 목소리를 들을 수 있게 휴대폰에 저장해요. 와이파이에서 받으세요.</p>
+    <div class="row"><label>내 시험 범위<small>${S.mySurvey.length ? `내 서베이 ${S.mySurvey.length}개 + 돌발·롤플레이·어드밴스` : '서베이를 안 골라서 서베이 전체 포함'} · ${m}개 · 약 ${mb(m)}MB</small></label><button class="btn" data-act="dlRec" data-v="mine">받기</button></div>
+    <div class="row"><label>전체<small>${a}개 · 약 ${mb(a)}MB</small></label><button class="btn ghost" data-act="dlRec" data-v="all">받기</button></div>
+    <div class="row"><label><small id="dlStat">저장된 녹음 확인 중…</small></label><button class="btn ghost" data-act="delRec">지우기</button></div></div>`; })() : ''}
   <div class="card">
     <div class="row"><label>학습 기록<small>외움 ${S.done.length} · 헷갈림 ${S.hard.length} · 즐겨찾기 ${S.fav.length} · 모르는 표현 ${S.vhard.length}</small></label><button class="btn ghost" data-act="reset">초기화</button></div>
     ${deferredPrompt ? '<div class="row"><label>홈 화면에 설치</label><button class="btn" data-act="install">설치</button></div>' : ''}
@@ -697,6 +753,7 @@ function renderSettings() {
   if ($('#sPitch')) $('#sPitch').onchange = () => { stopSpeak(); speak("Hi, I'm ready for the OPIc test.", 'test'); };
   $('#sRate').oninput = e => { S.rate = +e.target.value; $('#rateV').textContent = S.rate.toFixed(2) + '배'; save(); };
   if ($('#sVoice')) $('#sVoice').onchange = e => { S.voice = e.target.value; save(); renderSettings(); };
+  recStat();
 }
 
 function setHeader(title, back) {
@@ -813,6 +870,11 @@ document.addEventListener('click', e => {
     case 'cardShuffle': C.order = shuffle(C.order); C.i = 0; C.flip = false; renderCards(); toast('카드를 섞었어요'); break;
     case 'install':
       if (deferredPrompt) { deferredPrompt.prompt(); deferredPrompt.userChoice.finally(() => { deferredPrompt = null; route(); }); }
+      break;
+    case 'dlRec': dlRec(el.dataset.v); break;
+    case 'delRec':
+      if (DL.run) { toast('받는 중에는 지울 수 없어요'); break; }
+      if (confirm('저장한 남성 녹음을 모두 지울까요? 다시 들을 때는 인터넷으로 받아요.')) caches.delete('opic-audio').then(() => { toast('저장한 녹음을 지웠어요'); recStat(); });
       break;
     case 'reset':
       if (confirm('외움·헷갈림 표시, 즐겨찾기, 모르는 표현 기록을 모두 지울까요? (내 서베이 선택은 유지돼요)')) {
