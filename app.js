@@ -220,7 +220,7 @@ function speak(text, key) {
     if (token !== speakToken) return;
     if (i >= chunks.length) { speakKey = null; markPlaying(); return; }
     const u = new SpeechSynthesisUtterance(chunks[i++].trim());
-    const v = pickVoice(); u.lang = 'en-US'; u.rate = S.rate; u.pitch = voicePitch(v); if (v) u.voice = v;
+    const v = pickVoice(); u.lang = v ? v.lang.replace('_', '-') : 'en-US'; u.rate = S.rate; // 안드로이드 크롬은 u.voice를 무시하고 lang으로 목소리를 고름 u.pitch = voicePitch(v); if (v) u.voice = v;
     u.onend = next; u.onerror = () => { if (token === speakToken) { speakKey = null; markPlaying(); } };
     speechSynthesis.speak(u);
   };
