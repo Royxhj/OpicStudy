@@ -1,0 +1,15 @@
+// 앱이 읽어줄 수 있는 모든 영어 문장을 모아 해시 이름을 붙임 (app.js의 audioKey와 같은 규칙)
+const path = require('path'), fs = require('fs');
+const repo = path.join(__dirname, "..");
+global.window = {}; require(path.join(repo, 'data.js'));
+const norm = t => t.trim().replace(/\s+/g, ' ');
+const fnv = t => { let h = 0x811c9dc5; for (let i = 0; i < t.length; i++) { h ^= t.charCodeAt(i); h = Math.imul(h, 0x01000193) >>> 0; } return h.toString(16).padStart(8, '0'); };
+const clean = e => e.replace(/~/g, '').replace(/\(.*?\)/g, '');
+const set = new Map(), add = t => { t = norm(t); if (t && /[a-z]/i.test(t)) set.set(fnv(t), t); };
+window.TOPICS.forEach(tp => tp.items.forEach(it => { add(it.q); it.p.forEach(p => add(p[1])); (it.v || []).forEach(v => add(clean(v[0]))); }));
+window.TIPS.phrases.forEach(([, arr]) => arr.forEach(p => add(p.replace(/~/g, ''))));
+(window.PERSONA || []).forEach(([, rows]) => rows.forEach(r => add(r[2])));
+add("Hi, I'm ready for the OPIc test. Let's get that AL!"); add("Hi, I'm ready for the OPIc test.");
+const list = [...set].map(([h, text]) => ({ h, text }));
+fs.writeFileSync(process.argv[2] || path.join(__dirname, "texts.json"), JSON.stringify(list));
+console.log('texts', list.length, 'chars', list.reduce((a, x) => a + x.text.length, 0));

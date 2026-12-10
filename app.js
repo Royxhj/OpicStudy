@@ -207,12 +207,39 @@ function voiceLabel(v) {
   if (g) return (g === 'm' ? '👨 ' : '👩 ') + v.name.replace(/^(Microsoft|Google)\s+/, '').replace(/\s+-\s+English.*$/, '') + ' · ' + where;
   return where + (/^(English|영어)/i.test(v.name) || /United|Kingdom|Australia|India/i.test(v.name) ? '' : ' · ' + v.name);
 }
+// 남성 목소리는 미리 녹음한 mp3(Microsoft Andrew 신경망 음성)로 재생: 휴대폰 브라우저가 음성·높낮이 설정을 무시해도 확실히 남자 목소리
+// 파일 이름 = 공백을 정리한 문장의 FNV-1a 해시 (녹음 스크립트와 같은 규칙), 목록은 audio.js
+const AUDIO = new Set((window.AUDIO || '').split(',').filter(Boolean));
+const audioKey = t => { t = t.trim().replace(/\s+/g, ' '); let h = 0x811c9dc5; for (let i = 0; i < t.length; i++) { h ^= t.charCodeAt(i); h = Math.imul(h, 0x01000193) >>> 0; } return h.toString(16).padStart(8, '0'); };
+const useRec = () => S.gender === 'm' && AUDIO.size > 0;
+let aud = null;
 let speakKey = null, speakToken = 0;
-function stopSpeak() { speakToken++; speakKey = null; if ('speechSynthesis' in window) speechSynthesis.cancel(); markPlaying(); }
-function speak(text, key) {
-  if (!('speechSynthesis' in window)) { toast('이 브라우저는 음성 읽기를 지원하지 않아요'); return; }
+function stopSpeak() { speakToken++; speakKey = null; if ('speechSynthesis' in window) speechSynthesis.cancel(); if (aud) aud.pause(); markPlaying(); }
+// parts: 전체 듣기처럼 여러 문단을 이어 읽을 때 문단별 녹음을 차례로 재생
+function speak(text, key, parts) {
   if (speakKey === key) { stopSpeak(); return; }
   stopSpeak();
+  const token = speakToken, done = () => { if (token === speakToken) { speakKey = null; markPlaying(); } };
+  const keys = (parts || [text]).map(audioKey);
+  speakKey = key; markPlaying();
+  if (useRec() && keys.every(k => AUDIO.has(k))) {
+    if (!aud) aud = new Audio();
+    let i = 0;
+    const next = () => {
+      if (token !== speakToken) return;
+      if (i >= keys.length) return done();
+      aud.src = 'audio/' + keys[i++] + '.mp3'; aud.playbackRate = S.rate;
+      aud.play().catch(() => { if (token === speakToken) { speakKey = null; deviceSpeak(text, key); } }); // 자동재생이 막히면 기기 음성으로
+    };
+    aud.onended = next;
+    aud.onerror = () => { if (token === speakToken) { toast('녹음 파일을 못 불러왔어요 · 기기 음성으로 읽어요'); speakKey = null; deviceSpeak(text, key); } };
+    return next();
+  }
+  speakKey = null; deviceSpeak(text, key);
+}
+function deviceSpeak(text, key) {
+  if (!('speechSynthesis' in window)) { toast('이 브라우저는 음성 읽기를 지원하지 않아요'); markPlaying(); return; }
+  speechSynthesis.cancel();
   const token = speakToken, chunks = text.match(/[^.!?]+[.!?'"]*\s*/g) || [text];
   speakKey = key; markPlaying();
   let i = 0;
@@ -220,7 +247,10 @@ function speak(text, key) {
     if (token !== speakToken) return;
     if (i >= chunks.length) { speakKey = null; markPlaying(); return; }
     const u = new SpeechSynthesisUtterance(chunks[i++].trim());
-    const v = pickVoice(); u.lang = v ? v.lang.replace('_', '-') : 'en-US'; u.rate = S.rate; // 안드로이드 크롬은 u.voice를 무시하고 lang으로 목소리를 고름 u.pitch = voicePitch(v); if (v) u.voice = v;
+    const v = pickVoice();
+    u.lang = v ? v.lang.replace('_', '-') : 'en-US'; // 안드로이드 크롬은 u.voice를 무시하고 lang으로 목소리를 고름
+    u.rate = S.rate; u.pitch = voicePitch(v);
+    if (v) u.voice = v;
     u.onend = next; u.onerror = () => { if (token === speakToken) { speakKey = null; markPlaying(); } };
     speechSynthesis.speak(u);
   };
@@ -645,11 +675,12 @@ function renderSettings() {
     <div class="row"><label>테마</label><select id="sTheme">
       ${[['auto', '시스템 설정'], ['light', '라이트'], ['dark', '다크']].map(([k, l]) => `<option value="${k}" ${S.theme === k ? 'selected' : ''}>${l}</option>`).join('')}</select></div>
     <div class="row"><label>읽기 속도<small id="rateV">${S.rate.toFixed(2)}배</small></label><input id="sRate" type="range" min="0.6" max="1.3" step="0.05" value="${S.rate}"></div>
+    <div class="row"><label>목소리<small>남성은 원어민 녹음, 여성·자동은 휴대폰 음성</small></label><div class="seg" style="flex:0 0 auto;min-width:190px">${[['', '자동'], ['m', '남성'], ['f', '여성']].map(([k, l]) => `<button class="${S.gender === k ? 'on' : ''}" data-act="gender" data-v="${k}">${l}</button>`).join('')}</div></div>
+    ${useRec() ? `<div class="row"><label>음성<small>🎙️ 미국 원어민 남성 녹음 (Andrew) · 인터넷이 필요하고, 한 번 들은 건 오프라인에서도 나와요</small></label></div>` : `
     <div class="row"><label>목소리 높낮이<small id="pitchV">${voicePitch(cur).toFixed(2)}${S.pitch == null ? ' (자동)' : ''} · 낮을수록 굵은 목소리</small></label><input id="sPitch" type="range" min="0.1" max="2" step="0.05" value="${voicePitch(cur)}"></div>
-    <div class="row"><label>목소리</label><div class="seg" style="flex:0 0 auto;min-width:190px">${[['', '자동'], ['m', '남성'], ['f', '여성']].map(([k, l]) => `<button class="${S.gender === k ? 'on' : ''}" data-act="gender" data-v="${k}">${l}</button>`).join('')}</div></div>
     <div class="row"><label>음성<small>${esc(vnote)}</small></label><select id="sVoice">${vopts}</select></div>${vhelp}
     <details class="small" style="padding:4px 0 8px"><summary style="cursor:pointer">🔍 음성 정보 (목소리가 안 바뀔 때 확인)</summary>
-      <div style="padding-top:6px;line-height:1.6;word-break:break-all">${voiceDiag()}</div></details>
+      <div style="padding-top:6px;line-height:1.6;word-break:break-all">${voiceDiag()}</div></details>`}
     <div class="row"><label>음성 테스트</label><button class="btn ghost" data-act="speakWord" data-speak="test" data-text="Hi, I'm ready for the OPIc test. Let's get that AL!">▶ 재생</button></div>
   </div>
   <div class="card">
@@ -662,10 +693,10 @@ function renderSettings() {
     iPhone 사파리: 공유 버튼 → <b>홈 화면에 추가</b><br>
     설치 후에는 인터넷 없이도 열려요.</div></div>`;
   $('#sTheme').onchange = e => { S.theme = e.target.value; save(); applyTheme(); };
-  $('#sPitch').oninput = e => { S.pitch = +e.target.value; $('#pitchV').textContent = S.pitch.toFixed(2) + ' · 낮을수록 굵은 목소리'; save(); };
-  $('#sPitch').onchange = () => { stopSpeak(); speak("Hi, I'm ready for the OPIc test.", 'test'); };
+  if ($('#sPitch')) $('#sPitch').oninput = e => { S.pitch = +e.target.value; $('#pitchV').textContent = S.pitch.toFixed(2) + ' · 낮을수록 굵은 목소리'; save(); };
+  if ($('#sPitch')) $('#sPitch').onchange = () => { stopSpeak(); speak("Hi, I'm ready for the OPIc test.", 'test'); };
   $('#sRate').oninput = e => { S.rate = +e.target.value; $('#rateV').textContent = S.rate.toFixed(2) + '배'; save(); };
-  $('#sVoice').onchange = e => { S.voice = e.target.value; save(); renderSettings(); };
+  if ($('#sVoice')) $('#sVoice').onchange = e => { S.voice = e.target.value; save(); renderSettings(); };
 }
 
 function setHeader(title, back) {
@@ -738,7 +769,7 @@ document.addEventListener('click', e => {
       const on = toggleIn('hard', id); if (on) S.done = S.done.filter(x => x !== id); save(); refreshCard(card);
       toast(on ? '🤔 헷갈림 목록에 넣었어요 · 연습 탭에서 모아 봐요' : '헷갈림 표시를 해제했어요'); break;
     }
-    case 'speakAll': speak(card.querySelector('.ans').dataset.full, el.dataset.speak); break;
+    case 'speakAll': speak(card.querySelector('.ans').dataset.full, el.dataset.speak, [...card.querySelectorAll('.para .en')].map(p => p.textContent)); break;
     case 'speakPara': speak(el.parentElement.querySelector('.en').textContent, el.dataset.speak); break;
     case 'speakWord': speak(el.dataset.text, el.dataset.speak); break;
     case 'reveal': if (S.hide) el.classList.toggle('rev'); break;
