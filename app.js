@@ -3,7 +3,7 @@
 const KEY = 'opic-al-66-v1';
 const S = Object.assign({
   fav: [], done: [], hard: [], vhard: [], mySurvey: [], onlyMine: true, last: null, filter: 'all',
-  lang: 'both', hide: false, kw: false, rate: 0.95, theme: 'auto', voice: '', mockVoice: true, cardKo: false
+  lang: 'both', hide: false, kw: false, rate: 0.95, theme: 'auto', voice: '', gender: '', mockVoice: true, cardKo: false
 }, JSON.parse(localStorage.getItem(KEY) || '{}'));
 const save = () => localStorage.setItem(KEY, JSON.stringify(S));
 // 돌발 주제를 주제별로 나누면서 바뀐 ID로 기존 즐겨찾기·외움 기록을 옮김
@@ -185,10 +185,17 @@ function hlQuery(text, q) {
 /* ---------- speech ---------- */
 let voices = [];
 function loadVoices() { voices = (speechSynthesis.getVoices() || []).filter(v => /^en[-_]/i.test(v.lang)); }
-if ('speechSynthesis' in window) { loadVoices(); speechSynthesis.onvoiceschanged = loadVoices; }
+if ('speechSynthesis' in window) { loadVoices(); speechSynthesis.onvoiceschanged = () => { loadVoices(); if (location.hash === '#/set') renderSettings(); }; }
+// 브라우저가 음성 성별을 알려주지 않아서 기기별로 흔한 음성 이름으로 판별
+const MALE_V = /\b(male|man|daniel|alex|fred|tom|aaron|arthur|gordon|rishi|oliver|lee|ralph|albert|bruce|junior|evan|nathan|david|mark|george|james|guy|christopher|eric|roger|brian|andrew|ryan|thomas|william|liam|davis|jason|tony|brandon|prabhat|ravi|sean|connor|mitchell|ken|matthew|justin|joey|russell|reed|eddy|grandpa|rocko|kyle|ethan|noah|elliot|duncan|steffan|jacob|reed)\b|-x-(iol|iom|tpd|gbd|rjs|gbb|ahp)-/i;
+const FEMALE_V = /\b(female|woman|samantha|victoria|karen|moira|tessa|fiona|veena|allison|ava|susan|zira|aria|jenny|michelle|ana|emma|libby|sonia|natasha|clara|nicky|joanna|salli|kimberly|kendra|ivy|hazel|heera|catherine|serena|kathy|princess|vicki|agnes|zoe|nora|elizabeth|linda|sara|molly|ashley|cora|jane|nancy|amber|emily|neerja|leah|luna|grandma|flo|sandy|shelley|maisie|kate|stephanie|aisha|google us english)\b|-x-(iob|iog|sfg|tpc|tpf|gba|gbc|gbg|fis)-/i;
+const vGender = v => MALE_V.test(v.name) && !/female/i.test(v.name) ? 'm' : FEMALE_V.test(v.name) ? 'f' : '';
 function pickVoice() {
-  if (S.voice) { const v = voices.find(v => v.name === S.voice); if (v) return v; }
-  return voices.find(v => /en[-_]US/i.test(v.lang) && /Google|Samantha|Aria|Jenny|Natural/i.test(v.name))
+  const g = S.gender, ok = v => !g || vGender(v) === g;
+  if (S.voice) { const v = voices.find(v => v.name === S.voice); if (v && ok(v)) return v; }
+  const pool = voices.filter(ok);
+  return pool.find(v => /en[-_]US/i.test(v.lang) && /Natural|Online|Google|Samantha|Aria|Jenny|Guy|Andrew|Aaron/i.test(v.name))
+    || pool.find(v => /en[-_]US/i.test(v.lang)) || pool[0]
     || voices.find(v => /en[-_]US/i.test(v.lang)) || voices[0];
 }
 let speakKey = null, speakToken = 0;
@@ -205,6 +212,7 @@ function speak(text, key) {
     if (i >= chunks.length) { speakKey = null; markPlaying(); return; }
     const u = new SpeechSynthesisUtterance(chunks[i++].trim());
     u.lang = 'en-US'; u.rate = S.rate; const v = pickVoice(); if (v) u.voice = v;
+    if (S.gender && (!v || vGender(v) !== S.gender)) u.pitch = S.gender === 'm' ? 0.7 : 1.3; // 해당 성별 음성이 없으면 높낮이로 흉내
     u.onend = next; u.onerror = () => { if (token === speakToken) { speakKey = null; markPlaying(); } };
     speechSynthesis.speak(u);
   };
@@ -610,13 +618,17 @@ function renderStories() {
 }
 function renderSettings() {
   setHeader('⚙️ 설정', false);
-  const vopts = ['<option value="">자동 (미국 영어)</option>'].concat(voices.map(v => `<option ${S.voice === v.name ? 'selected' : ''} value="${esc(v.name)}">${esc(v.name)} (${esc(v.lang)})</option>`)).join('');
+  const G = { m: '👨 ', f: '👩 ', '': '' }, list = voices.filter(v => !S.gender || vGender(v) === S.gender);
+  const vopts = ['<option value="">자동</option>'].concat(list.map(v => `<option ${S.voice === v.name ? 'selected' : ''} value="${esc(v.name)}">${G[vGender(v)]}${esc(v.name)} (${esc(v.lang)})</option>`)).join('');
+  const cur = pickVoice(), fake = S.gender && (!cur || vGender(cur) !== S.gender);
+  const vnote = fake ? `이 기기엔 ${S.gender === 'm' ? '남성' : '여성'} 음성이 없어 목소리 높낮이로 흉내내요` : cur ? '사용 중: ' + cur.name : '휴대폰마다 지원 음성이 달라요';
   view.innerHTML = `<div class="fade"><div class="card">
     <div class="row"><label>내 서베이<small>${S.mySurvey.length ? `${S.mySurvey.length}개 선택됨` : '아직 고르지 않았어요'}</small></label><a class="btn ghost" href="#/pick" style="display:grid;place-items:center">고르기</a></div>
     <div class="row"><label>테마</label><select id="sTheme">
       ${[['auto', '시스템 설정'], ['light', '라이트'], ['dark', '다크']].map(([k, l]) => `<option value="${k}" ${S.theme === k ? 'selected' : ''}>${l}</option>`).join('')}</select></div>
     <div class="row"><label>읽기 속도<small id="rateV">${S.rate.toFixed(2)}배</small></label><input id="sRate" type="range" min="0.6" max="1.3" step="0.05" value="${S.rate}"></div>
-    <div class="row"><label>음성<small>휴대폰마다 지원 음성이 달라요</small></label><select id="sVoice">${vopts}</select></div>
+    <div class="row"><label>목소리</label><div class="seg" style="flex:0 0 auto;min-width:190px">${[['', '자동'], ['m', '남성'], ['f', '여성']].map(([k, l]) => `<button class="${S.gender === k ? 'on' : ''}" data-act="gender" data-v="${k}">${l}</button>`).join('')}</div></div>
+    <div class="row"><label>음성<small>${esc(vnote)}</small></label><select id="sVoice">${vopts}</select></div>
     <div class="row"><label>음성 테스트</label><button class="btn ghost" data-act="speakWord" data-speak="test" data-text="Hi, I'm ready for the OPIc test. Let's get that AL!">▶ 재생</button></div>
   </div>
   <div class="card">
@@ -630,7 +642,7 @@ function renderSettings() {
     설치 후에는 인터넷 없이도 열려요.</div></div>`;
   $('#sTheme').onchange = e => { S.theme = e.target.value; save(); applyTheme(); };
   $('#sRate').oninput = e => { S.rate = +e.target.value; $('#rateV').textContent = S.rate.toFixed(2) + '배'; save(); };
-  $('#sVoice').onchange = e => { S.voice = e.target.value; save(); };
+  $('#sVoice').onchange = e => { S.voice = e.target.value; save(); renderSettings(); };
 }
 
 function setHeader(title, back) {
@@ -723,6 +735,7 @@ document.addEventListener('click', e => {
       el.classList.toggle('on', S.kw); el.setAttribute('aria-pressed', S.kw);
       toast(S.kw ? '키워드만 보여요 · 탭하면 원문' : '키워드 모드 해제');
       break;
+    case 'gender': S.gender = el.dataset.v; S.voice = ''; save(); stopSpeak(); renderSettings(); speak("Hi, I'm ready for the OPIc test.", 'test'); break;
     case 'kwrev': el.closest('.para').classList.toggle('rev'); break;
     case 'filter': S.filter = el.dataset.v; save(); renderHome(); break;
     case 'onlyMine': S.onlyMine = !S.onlyMine; save(); renderHome(); break;
