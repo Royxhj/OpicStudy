@@ -190,13 +190,21 @@ if ('speechSynthesis' in window) { loadVoices(); speechSynthesis.onvoiceschanged
 const MALE_V = /\b(male|man|daniel|alex|fred|tom|aaron|arthur|gordon|rishi|oliver|lee|ralph|albert|bruce|junior|evan|nathan|david|mark|george|james|guy|christopher|eric|roger|brian|andrew|ryan|thomas|william|liam|davis|jason|tony|brandon|prabhat|ravi|sean|connor|mitchell|ken|matthew|justin|joey|russell|reed|eddy|grandpa|rocko|kyle|ethan|noah|elliot|duncan|steffan|jacob|reed)\b|-x-(iol|iom|tpd|gbd|rjs|gbb|ahp)-/i;
 const FEMALE_V = /\b(female|woman|samantha|victoria|karen|moira|tessa|fiona|veena|allison|ava|susan|zira|aria|jenny|michelle|ana|emma|libby|sonia|natasha|clara|nicky|joanna|salli|kimberly|kendra|ivy|hazel|heera|catherine|serena|kathy|princess|vicki|agnes|zoe|nora|elizabeth|linda|sara|molly|ashley|cora|jane|nancy|amber|emily|neerja|leah|luna|grandma|flo|sandy|shelley|maisie|kate|stephanie|aisha|google us english)\b|-x-(iob|iog|sfg|tpc|tpf|gba|gbc|gbg|fis)-/i;
 const vGender = v => MALE_V.test(v.name) && !/female/i.test(v.name) ? 'm' : FEMALE_V.test(v.name) ? 'f' : '';
+// 안드로이드 등은 음성 이름이 'English United States'처럼 나라만 있어 성별을 알 수 없음 → 이럴 땐 전체 목록을 보여주고 높낮이로 흉내
+const genderPool = () => { const g = S.gender, p = g ? voices.filter(v => vGender(v) === g) : voices; return p.length ? p : voices; };
 function pickVoice() {
-  const g = S.gender, ok = v => !g || vGender(v) === g;
-  if (S.voice) { const v = voices.find(v => v.name === S.voice); if (v && ok(v)) return v; }
-  const pool = voices.filter(ok);
+  const pool = genderPool();
+  if (S.voice) { const v = pool.find(v => v.name === S.voice); if (v) return v; }
   return pool.find(v => /en[-_]US/i.test(v.lang) && /Natural|Online|Google|Samantha|Aria|Jenny|Guy|Andrew|Aaron/i.test(v.name))
-    || pool.find(v => /en[-_]US/i.test(v.lang)) || pool[0]
-    || voices.find(v => /en[-_]US/i.test(v.lang)) || voices[0];
+    || pool.find(v => /en[-_]US/i.test(v.lang)) || pool[0];
+}
+// 남성을 골랐는데 남성 음성이 아니면 낮추고, 여성을 골랐는데 남성 음성이면 높임 (성별 모르는 음성은 대개 여성 기본 음성)
+const voicePitch = v => S.gender === 'm' && (!v || vGender(v) !== 'm') ? 0.7 : S.gender === 'f' && v && vGender(v) === 'm' ? 1.3 : 1;
+const COUNTRY = { US: '🇺🇸 미국', GB: '🇬🇧 영국', AU: '🇦🇺 호주', IN: '🇮🇳 인도', CA: '🇨🇦 캐나다', IE: '🇮🇪 아일랜드', NZ: '🇳🇿 뉴질랜드', ZA: '🇿🇦 남아공', SG: '🇸🇬 싱가포르', NG: '🇳🇬 나이지리아', PH: '🇵🇭 필리핀', HK: '🇭🇰 홍콩', KE: '🇰🇪 케냐', TZ: '🇹🇿 탄자니아' };
+function voiceLabel(v) {
+  const c = (v.lang.split(/[-_]/)[1] || '').toUpperCase(), where = (COUNTRY[c] || c) + ' 영어', g = vGender(v);
+  if (g) return (g === 'm' ? '👨 ' : '👩 ') + v.name.replace(/^(Microsoft|Google)\s+/, '').replace(/\s+-\s+English.*$/, '') + ' · ' + where;
+  return where + (/^(English|영어)/i.test(v.name) || /United|Kingdom|Australia|India/i.test(v.name) ? '' : ' · ' + v.name);
 }
 let speakKey = null, speakToken = 0;
 function stopSpeak() { speakToken++; speakKey = null; if ('speechSynthesis' in window) speechSynthesis.cancel(); markPlaying(); }
@@ -212,7 +220,7 @@ function speak(text, key) {
     if (i >= chunks.length) { speakKey = null; markPlaying(); return; }
     const u = new SpeechSynthesisUtterance(chunks[i++].trim());
     u.lang = 'en-US'; u.rate = S.rate; const v = pickVoice(); if (v) u.voice = v;
-    if (S.gender && (!v || vGender(v) !== S.gender)) u.pitch = S.gender === 'm' ? 0.7 : 1.3; // 해당 성별 음성이 없으면 높낮이로 흉내
+    u.pitch = voicePitch(v);
     u.onend = next; u.onerror = () => { if (token === speakToken) { speakKey = null; markPlaying(); } };
     speechSynthesis.speak(u);
   };
@@ -618,17 +626,18 @@ function renderStories() {
 }
 function renderSettings() {
   setHeader('⚙️ 설정', false);
-  const G = { m: '👨 ', f: '👩 ', '': '' }, list = voices.filter(v => !S.gender || vGender(v) === S.gender);
-  const vopts = ['<option value="">자동</option>'].concat(list.map(v => `<option ${S.voice === v.name ? 'selected' : ''} value="${esc(v.name)}">${G[vGender(v)]}${esc(v.name)} (${esc(v.lang)})</option>`)).join('');
-  const cur = pickVoice(), fake = S.gender && (!cur || vGender(cur) !== S.gender);
-  const vnote = fake ? `이 기기엔 ${S.gender === 'm' ? '남성' : '여성'} 음성이 없어 목소리 높낮이로 흉내내요` : cur ? '사용 중: ' + cur.name : '휴대폰마다 지원 음성이 달라요';
+  const list = genderPool(), cur = pickVoice();
+  const vopts = ['<option value="">자동</option>'].concat(list.map(v => `<option ${S.voice === v.name ? 'selected' : ''} value="${esc(v.name)}">${esc(voiceLabel(v))}</option>`)).join('');
+  const vnote = !voices.length ? '이 브라우저엔 영어 음성이 없어요' : cur ? '사용 중: ' + voiceLabel(cur) + (voicePitch(cur) !== 1 ? ' (높낮이 조절)' : '') : '';
+  const vhelp = S.gender && voices.length && !voices.some(v => vGender(v) === S.gender)
+    ? `<div class="small" style="padding:4px 0 10px;line-height:1.55">이 기기는 음성 이름에 나라만 있어서 남자·여자를 구분할 수 없어요. ${S.gender === 'm' ? '그래서 목소리를 낮춰서 남성처럼 들리게 해요. ' : ''}<b>진짜 ${S.gender === 'm' ? '남성' : '여성'} 목소리</b>로 바꾸려면 휴대폰 <b>설정</b>에서 ‘<b>텍스트 음성 변환</b>’을 검색 → 기본 엔진을 <b>Google</b>로 → ⚙️ → <b>음성 데이터 설치 → English (United States)</b>에서 원하는 목소리를 고르세요. 앱의 음성은 ‘자동’으로 두면 돼요.</div>` : '';
   view.innerHTML = `<div class="fade"><div class="card">
     <div class="row"><label>내 서베이<small>${S.mySurvey.length ? `${S.mySurvey.length}개 선택됨` : '아직 고르지 않았어요'}</small></label><a class="btn ghost" href="#/pick" style="display:grid;place-items:center">고르기</a></div>
     <div class="row"><label>테마</label><select id="sTheme">
       ${[['auto', '시스템 설정'], ['light', '라이트'], ['dark', '다크']].map(([k, l]) => `<option value="${k}" ${S.theme === k ? 'selected' : ''}>${l}</option>`).join('')}</select></div>
     <div class="row"><label>읽기 속도<small id="rateV">${S.rate.toFixed(2)}배</small></label><input id="sRate" type="range" min="0.6" max="1.3" step="0.05" value="${S.rate}"></div>
     <div class="row"><label>목소리</label><div class="seg" style="flex:0 0 auto;min-width:190px">${[['', '자동'], ['m', '남성'], ['f', '여성']].map(([k, l]) => `<button class="${S.gender === k ? 'on' : ''}" data-act="gender" data-v="${k}">${l}</button>`).join('')}</div></div>
-    <div class="row"><label>음성<small>${esc(vnote)}</small></label><select id="sVoice">${vopts}</select></div>
+    <div class="row"><label>음성<small>${esc(vnote)}</small></label><select id="sVoice">${vopts}</select></div>${vhelp}
     <div class="row"><label>음성 테스트</label><button class="btn ghost" data-act="speakWord" data-speak="test" data-text="Hi, I'm ready for the OPIc test. Let's get that AL!">▶ 재생</button></div>
   </div>
   <div class="card">

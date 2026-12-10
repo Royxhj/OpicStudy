@@ -1,5 +1,5 @@
 // 앱 파일을 캐시해서 오프라인에서도 열리게 합니다. 내용을 고치면 VERSION을 올려주세요.
-const VERSION = 'opic-al-v24';
+const VERSION = 'opic-al-v25';
 const ASSETS = ['./', 'index.html', 'app.js', 'data.js', 'manifest.webmanifest',
   'icons/icon-192.png', 'icons/icon-512.png', 'icons/maskable-512.png', 'icons/apple-touch-icon.png'];
 
