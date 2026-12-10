@@ -3,7 +3,7 @@
 const KEY = 'opic-al-66-v1';
 const S = Object.assign({
   fav: [], done: [], hard: [], vhard: [], mySurvey: [], onlyMine: true, last: null, filter: 'all',
-  lang: 'both', hide: false, kw: false, rate: 0.95, theme: 'auto', voice: '', gender: '', mockVoice: true, cardKo: false
+  lang: 'both', hide: false, kw: false, rate: 0.95, theme: 'auto', voice: '', gender: '', pitch: null, mockVoice: true, cardKo: false
 }, JSON.parse(localStorage.getItem(KEY) || '{}'));
 const save = () => localStorage.setItem(KEY, JSON.stringify(S));
 // 돌발 주제를 주제별로 나누면서 바뀐 ID로 기존 즐겨찾기·외움 기록을 옮김
@@ -199,7 +199,8 @@ function pickVoice() {
     || pool.find(v => /en[-_]US/i.test(v.lang)) || pool[0];
 }
 // 남성을 골랐는데 남성 음성이 아니면 낮추고, 여성을 골랐는데 남성 음성이면 높임 (성별 모르는 음성은 대개 여성 기본 음성)
-const voicePitch = v => S.gender === 'm' && (!v || vGender(v) !== 'm') ? 0.7 : S.gender === 'f' && v && vGender(v) === 'm' ? 1.3 : 1;
+const autoPitch = v => S.gender === 'm' && (!v || vGender(v) !== 'm') ? 0.5 : S.gender === 'f' && v && vGender(v) === 'm' ? 1.4 : 1;
+const voicePitch = v => S.pitch == null ? autoPitch(v) : S.pitch; // 직접 조절한 값이 있으면 그걸 씀
 const COUNTRY = { US: '🇺🇸 미국', GB: '🇬🇧 영국', AU: '🇦🇺 호주', IN: '🇮🇳 인도', CA: '🇨🇦 캐나다', IE: '🇮🇪 아일랜드', NZ: '🇳🇿 뉴질랜드', ZA: '🇿🇦 남아공', SG: '🇸🇬 싱가포르', NG: '🇳🇬 나이지리아', PH: '🇵🇭 필리핀', HK: '🇭🇰 홍콩', KE: '🇰🇪 케냐', TZ: '🇹🇿 탄자니아' };
 function voiceLabel(v) {
   const c = (v.lang.split(/[-_]/)[1] || '').toUpperCase(), where = (COUNTRY[c] || c) + ' 영어', g = vGender(v);
@@ -219,8 +220,7 @@ function speak(text, key) {
     if (token !== speakToken) return;
     if (i >= chunks.length) { speakKey = null; markPlaying(); return; }
     const u = new SpeechSynthesisUtterance(chunks[i++].trim());
-    u.lang = 'en-US'; u.rate = S.rate; const v = pickVoice(); if (v) u.voice = v;
-    u.pitch = voicePitch(v);
+    const v = pickVoice(); u.lang = 'en-US'; u.rate = S.rate; u.pitch = voicePitch(v); if (v) u.voice = v;
     u.onend = next; u.onerror = () => { if (token === speakToken) { speakKey = null; markPlaying(); } };
     speechSynthesis.speak(u);
   };
@@ -636,6 +636,7 @@ function renderSettings() {
     <div class="row"><label>테마</label><select id="sTheme">
       ${[['auto', '시스템 설정'], ['light', '라이트'], ['dark', '다크']].map(([k, l]) => `<option value="${k}" ${S.theme === k ? 'selected' : ''}>${l}</option>`).join('')}</select></div>
     <div class="row"><label>읽기 속도<small id="rateV">${S.rate.toFixed(2)}배</small></label><input id="sRate" type="range" min="0.6" max="1.3" step="0.05" value="${S.rate}"></div>
+    <div class="row"><label>목소리 높낮이<small id="pitchV">${voicePitch(cur).toFixed(2)}${S.pitch == null ? ' (자동)' : ''} · 낮을수록 굵은 목소리</small></label><input id="sPitch" type="range" min="0.1" max="2" step="0.05" value="${voicePitch(cur)}"></div>
     <div class="row"><label>목소리</label><div class="seg" style="flex:0 0 auto;min-width:190px">${[['', '자동'], ['m', '남성'], ['f', '여성']].map(([k, l]) => `<button class="${S.gender === k ? 'on' : ''}" data-act="gender" data-v="${k}">${l}</button>`).join('')}</div></div>
     <div class="row"><label>음성<small>${esc(vnote)}</small></label><select id="sVoice">${vopts}</select></div>${vhelp}
     <div class="row"><label>음성 테스트</label><button class="btn ghost" data-act="speakWord" data-speak="test" data-text="Hi, I'm ready for the OPIc test. Let's get that AL!">▶ 재생</button></div>
@@ -650,6 +651,8 @@ function renderSettings() {
     iPhone 사파리: 공유 버튼 → <b>홈 화면에 추가</b><br>
     설치 후에는 인터넷 없이도 열려요.</div></div>`;
   $('#sTheme').onchange = e => { S.theme = e.target.value; save(); applyTheme(); };
+  $('#sPitch').oninput = e => { S.pitch = +e.target.value; $('#pitchV').textContent = S.pitch.toFixed(2) + ' · 낮을수록 굵은 목소리'; save(); };
+  $('#sPitch').onchange = () => { stopSpeak(); speak("Hi, I'm ready for the OPIc test.", 'test'); };
   $('#sRate').oninput = e => { S.rate = +e.target.value; $('#rateV').textContent = S.rate.toFixed(2) + '배'; save(); };
   $('#sVoice').onchange = e => { S.voice = e.target.value; save(); renderSettings(); };
 }
@@ -744,7 +747,7 @@ document.addEventListener('click', e => {
       el.classList.toggle('on', S.kw); el.setAttribute('aria-pressed', S.kw);
       toast(S.kw ? '키워드만 보여요 · 탭하면 원문' : '키워드 모드 해제');
       break;
-    case 'gender': S.gender = el.dataset.v; S.voice = ''; save(); stopSpeak(); renderSettings(); speak("Hi, I'm ready for the OPIc test.", 'test'); break;
+    case 'gender': S.gender = el.dataset.v; S.voice = ''; S.pitch = null; save(); stopSpeak(); renderSettings(); speak("Hi, I'm ready for the OPIc test.", 'test'); break;
     case 'kwrev': el.closest('.para').classList.toggle('rev'); break;
     case 'filter': S.filter = el.dataset.v; save(); renderHome(); break;
     case 'onlyMine': S.onlyMine = !S.onlyMine; save(); renderHome(); break;
@@ -786,6 +789,9 @@ window.addEventListener('beforeinstallprompt', e => {
 window.addEventListener('appinstalled', () => { deferredPrompt = null; toast('📲 앱이 설치됐어요'); });
 if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
   window.addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
+  // 새 버전이 설치되면 한 번 새로고침해서 바로 적용 (처음 설치 때는 제외)
+  const hadSW = !!navigator.serviceWorker.controller; let reloaded = false;
+  navigator.serviceWorker.addEventListener('controllerchange', () => { if (hadSW && !reloaded) { reloaded = true; location.reload(); } });
 }
 
 applyTheme(); applyBody(); route();
