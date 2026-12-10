@@ -624,6 +624,15 @@ function renderStories() {
       <ul class="sfit">${s.fit.map(([tid, how]) => { const t = topic(tid); return t ? `<li><a href="#/t/${t.id}">${t.icon} ${esc(t.title)}</a> <span>${esc(how)}</span></li>` : ''; }).join('')}</ul></div>`).join('')}
   </div>`;
 }
+// 휴대폰에서 어떤 음성이 잡히는지 그대로 보여줘서 원인을 찾게 함
+function voiceDiag() {
+  if (!('speechSynthesis' in window)) return '이 브라우저는 음성 읽기를 지원하지 않아요';
+  const all = speechSynthesis.getVoices() || [], cur = pickVoice();
+  return `브라우저: ${esc((navigator.userAgent.match(/(SamsungBrowser|Edg|CriOS|Chrome|Firefox|Version)\/[\d.]+/) || ['?'])[0])}<br>
+    전체 음성 ${all.length}개 · 영어 ${voices.length}개<br>
+    사용 중: ${cur ? esc(cur.name) + ' / ' + esc(cur.lang) + (cur.localService ? ' / 기기 음성' : ' / 온라인 음성') : '없음 (브라우저 기본)'} · 높낮이 ${voicePitch(cur).toFixed(2)}<br>
+    ${voices.map(v => '• ' + esc(v.name) + ' (' + esc(v.lang) + (v.default ? ', 기본' : '') + (v.localService ? '' : ', 온라인') + ')').join('<br>')}`;
+}
 function renderSettings() {
   setHeader('⚙️ 설정', false);
   const list = genderPool(), cur = pickVoice();
@@ -639,6 +648,8 @@ function renderSettings() {
     <div class="row"><label>목소리 높낮이<small id="pitchV">${voicePitch(cur).toFixed(2)}${S.pitch == null ? ' (자동)' : ''} · 낮을수록 굵은 목소리</small></label><input id="sPitch" type="range" min="0.1" max="2" step="0.05" value="${voicePitch(cur)}"></div>
     <div class="row"><label>목소리</label><div class="seg" style="flex:0 0 auto;min-width:190px">${[['', '자동'], ['m', '남성'], ['f', '여성']].map(([k, l]) => `<button class="${S.gender === k ? 'on' : ''}" data-act="gender" data-v="${k}">${l}</button>`).join('')}</div></div>
     <div class="row"><label>음성<small>${esc(vnote)}</small></label><select id="sVoice">${vopts}</select></div>${vhelp}
+    <details class="small" style="padding:4px 0 8px"><summary style="cursor:pointer">🔍 음성 정보 (목소리가 안 바뀔 때 확인)</summary>
+      <div style="padding-top:6px;line-height:1.6;word-break:break-all">${voiceDiag()}</div></details>
     <div class="row"><label>음성 테스트</label><button class="btn ghost" data-act="speakWord" data-speak="test" data-text="Hi, I'm ready for the OPIc test. Let's get that AL!">▶ 재생</button></div>
   </div>
   <div class="card">
