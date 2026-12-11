@@ -7,6 +7,8 @@ const fnv = t => { let h = 0x811c9dc5; for (let i = 0; i < t.length; i++) { h ^=
 const clean = e => e.replace(/~/g, '').replace(/\(.*?\)/g, '');
 const set = new Map(), para = new Set(), add = (t, isPara) => { t = norm(t); if (t && /[a-z]/i.test(t)) { set.set(fnv(t), t); if (isPara) para.add(fnv(t)); } };
 window.TOPICS.forEach(tp => tp.items.forEach(it => { add(it.q); it.p.forEach(p => add(p[1], true)); (it.v || []).forEach(v => add(clean(v[0]))); }));
+require(path.join(repo, 'variants.js'));
+Object.values(window.VARIANTS || {}).forEach(a => a.forEach(x => { add(x[0]); add(x[4]); }));
 window.TIPS.phrases.forEach(([, arr]) => arr.forEach(p => add(p.replace(/~/g, ''))));
 (window.PERSONA || []).forEach(([, rows]) => rows.forEach(r => add(r[2])));
 add("Hi, I'm ready for the OPIc test. Let's get that AL!"); add("Hi, I'm ready for the OPIc test.");

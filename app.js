@@ -405,8 +405,23 @@ function renderTopic(id, n) {
   const open = n == null ? t.view[0] : t.items[Math.min(+n || 0, t.items.length - 1)];
   S.last = open.id; save();
   view.innerHTML = `<div class="fade"><div class="tdesc">${esc(t.desc)}</div>${toolbar()}
-    ${t.view.map(it => qaCard(it, { open: it === open, nav: true })).join('')}</div>`;
+    ${t.view.map(it => qaCard(it, { open: it === open, nav: true })).join('')}${variantsHtml(t)}</div>`;
   if (n != null) requestAnimationFrame(() => document.getElementById('q-' + open.id)?.scrollIntoView({ block: 'start' }));
+}
+// 서베이 변형 질문: 기존 답변을 어떻게 돌려 쓸지 안내
+const VARIANTS = window.VARIANTS || {};
+const varRef = (t, r) => byId(typeof r === 'number' ? t.id + '-' + r : r);
+function variantsHtml(t) {
+  const list = VARIANTS[t.id]; if (!list || !list.length) return '';
+  return `<section class="vars"><h3 class="vars-h">🔀 변형 질문 <small>이렇게 물어봐도 기존 답변을 돌려 쓰면 돼요</small></h3>
+    ${list.map(([q, qk, r, tip, open], j) => { const it = varRef(t, r); return `<div class="var card">
+      <div class="var-q"><button class="say" data-act="speakWord" data-speak="x-${t.id}-${j}" data-text="${esc(q)}" aria-label="질문 듣기">${I.play}</button>
+        <div><div class="qtext">${esc(q)}</div><div class="qko">${esc(qk)}</div></div></div>
+      ${it ? `<a class="var-use" href="#/t/${it.topic.id}/${it.n}"><span class="badge ${badgeCls(it.t)}">${esc(it.t)}</span><span>${it.topic.id === t.id ? '' : esc(it.topic.icon + ' ' + it.topic.title + ' · ')}${esc(it.q)}</span>${I.chev}</a>` : ''}
+      <div class="tip"><b>✏️ 고치는 법</b> ${esc(tip)}</div>
+      <div class="var-open"><button class="say" data-act="speakWord" data-speak="xo-${t.id}-${j}" data-text="${esc(open)}" aria-label="첫 문장 듣기">${I.play}</button>
+        <div><span class="lbl">첫 문장</span> ${esc(open)}</div></div>
+    </div>`; }).join('')}</section>`;
 }
 function renderList(title, ids, empty) {
   setHeader(title, title !== '⭐ 즐겨찾기');
@@ -851,7 +866,10 @@ function recKeys(scope) {
   const vClean = e => e.replace(/~/g, '').replace(/\(.*?\)/g, '');
   const texts = [];
   TOPICS.filter(t => scope === 'all' || t.group !== '서베이' || !S.mySurvey.length || S.mySurvey.includes(t.id))
-    .forEach(t => t.items.forEach(it => { texts.push(it.q); it.p.forEach(p => texts.push(p[1])); (it.v || []).forEach(v => texts.push(vClean(v[0]))); }));
+    .forEach(t => {
+      t.items.forEach(it => { texts.push(it.q); it.p.forEach(p => texts.push(p[1])); (it.v || []).forEach(v => texts.push(vClean(v[0]))); });
+      (VARIANTS[t.id] || []).forEach(x => texts.push(x[0], x[4])); // 변형 질문과 첫 문장
+    });
   if (scope === 'all') {
     TIPS.phrases.forEach(([, arr]) => arr.forEach(p => texts.push(p.replace(/~/g, ''))));
     PERSONA.forEach(([, rows]) => rows.forEach(r => texts.push(r[2])));
