@@ -3,7 +3,7 @@
 const KEY = 'opic-al-66-v1';
 const S = Object.assign({
   fav: [], done: [], hard: [], vhard: [], mySurvey: [], onlyMine: true, last: null, filter: 'all',
-  lang: 'both', hide: false, kw: false, rate: 0.95, theme: 'auto', voice: '', gender: '', pitch: null, mockVoice: true, cardKo: false
+  lang: 'both', hide: false, kw: false, rate: 0.95, theme: 'auto', voice: '', gender: '', pitch: null, mockVoice: true, mockReal: true, mockAutoRec: true, cardKo: false
 }, JSON.parse(localStorage.getItem(KEY) || '{}'));
 const save = () => localStorage.setItem(KEY, JSON.stringify(S));
 // 돌발 주제를 주제별로 나누면서 바뀐 ID로 기존 즐겨찾기·외움 기록을 옮김
@@ -213,13 +213,15 @@ const AUDIO = new Set((window.AUDIO || '').split(',').filter(Boolean));
 const audioKey = t => { t = t.trim().replace(/\s+/g, ' '); let h = 0x811c9dc5; for (let i = 0; i < t.length; i++) { h ^= t.charCodeAt(i); h = Math.imul(h, 0x01000193) >>> 0; } return h.toString(16).padStart(8, '0'); };
 const useRec = () => S.gender === 'm' && AUDIO.size > 0;
 let aud = null;
-let speakKey = null, speakToken = 0;
-function stopSpeak() { speakToken++; speakKey = null; if ('speechSynthesis' in window) speechSynthesis.cancel(); if (aud) aud.pause(); markPlaying(); }
+let speakKey = null, speakToken = 0, speakEnd = null;
+// 끝까지 재생됐을 때만 콜백 (중간에 멈추면 호출 안 함)
+function speakFinished() { const f = speakEnd; speakEnd = null; if (f) f(); }
+function stopSpeak() { speakToken++; speakKey = null; speakEnd = null; if ('speechSynthesis' in window) speechSynthesis.cancel(); if (aud) aud.pause(); markPlaying(); }
 // parts: 전체 듣기처럼 여러 문단을 이어 읽을 때 문단별 녹음을 차례로 재생
-function speak(text, key, parts) {
+function speak(text, key, parts, onEnd) {
   if (speakKey === key) { stopSpeak(); return; }
-  stopSpeak();
-  const token = speakToken, done = () => { if (token === speakToken) { speakKey = null; markPlaying(); } };
+  stopSpeak(); speakEnd = onEnd || null;
+  const token = speakToken, done = () => { if (token === speakToken) { speakKey = null; markPlaying(); speakFinished(); } };
   const keys = (parts || [text]).map(audioKey);
   speakKey = key; markPlaying();
   if (useRec() && keys.every(k => AUDIO.has(k))) {
@@ -245,7 +247,7 @@ function deviceSpeak(text, key) {
   let i = 0;
   const next = () => {
     if (token !== speakToken) return;
-    if (i >= chunks.length) { speakKey = null; markPlaying(); return; }
+    if (i >= chunks.length) { speakKey = null; markPlaying(); speakFinished(); return; }
     const u = new SpeechSynthesisUtterance(chunks[i++].trim());
     const v = pickVoice();
     u.lang = v ? v.lang.replace('_', '-') : 'en-US'; // 안드로이드 크롬은 u.voice를 무시하고 lang으로 목소리를 고름
@@ -467,7 +469,7 @@ function buildMock() {
     .concat(rpItems.map(it => ({ id: it.id, sec: '롤플레이' })))
     .concat([{ id: pick(TOPICS.find(t => t.id === 'adv14').items).id, sec: '어드밴스 14번' },
       { id: pick(TOPICS.find(t => t.id === 'adv15').items).id, sec: '어드밴스 15번' }]);
-  M = { list, i: -1, secs: list.map(() => 0), rec: [], t0: 0, showAns: false, showKo: false };
+  M = { list, i: -1, secs: list.map(() => 0), rec: [], plays: list.map(() => 0), t0: 0, showAns: false, showKo: false, showQ: false };
 }
 const fmt = s => Math.floor(s / 60) + ':' + String(Math.floor(s % 60)).padStart(2, '0');
 function mockSecs() { return M.secs[M.i] + (M.t0 ? (Date.now() - M.t0) / 1000 : 0); }
@@ -477,6 +479,18 @@ function tick() {
   const s = mockSecs(); el.textContent = fmt(s);
   el.className = 'timer' + (s >= 150 ? ' over' : s >= 90 ? ' good' : '');
 }
+const exParts = it => it.p.map(p => p[1]);
+// 질문 재생. 실전 모드면 첫 재생 + 다시 듣기 1번까지만. 끝까지 들으면 자동 녹음
+function mockPlay() {
+  const i = M.i, it = byId(M.list[i].id);
+  if (S.mockReal && M.plays[i] >= 2) { toast('실제 시험처럼 다시 듣기는 한 번만 돼요'); return; }
+  if (speakKey === 'mq-' + i) { stopSpeak(); return; }
+  M.plays[i]++;
+  speak(it.q, 'mq-' + i, null, () => {
+    if (S.mockAutoRec && !rec && !M.rec[i] && M && M.i === i && location.hash === '#/mock') toggleRec();
+  });
+  if (location.hash === '#/mock') renderMock();
+}
 function renderMock() {
   setHeader('🎯 모의고사', true);
   clearInterval(mTimer);
@@ -484,22 +498,25 @@ function renderMock() {
   if (M.i >= M.list.length) return renderMockEnd();
   const q = M.list[M.i], it = byId(q.id);
   if (!M.t0) M.t0 = Date.now();
+  const hideQ = S.mockReal && !M.showQ && !M.showAns;
+  const left = 2 - M.plays[M.i], playing = speakKey === 'mq-' + M.i;
+  const sayLabel = !M.plays[M.i] ? '질문 듣기' : S.mockReal ? (left > 0 ? '다시 듣기 (1번)' : '다시 듣기 끝') : '다시 듣기';
   view.innerHTML = `<div class="fade mock">
     <div class="mock-top"><span>Q${M.i + 1} <small>/ ${M.list.length}</small></span><span class="sec">${esc(q.sec)}</span><span id="mt" class="timer">0:00</span></div>
     <div class="bar soft"><i style="width:${(M.i + 1) / M.list.length * 100}%"></i></div>
     <div class="mock-q card">
-      <div class="qa-row"><span class="badge ${badgeCls(it.t)}">${esc(it.t)}</span><span class="qnum">${esc(it.topic.icon + ' ' + it.topic.title)}</span></div>
-      <div class="qtext big">${esc(it.q)}</div>
-      ${M.showKo ? `<div class="qko">${esc(it.qk)}</div>` : ''}
+      <div class="qa-row"><span class="badge ${badgeCls(it.t)}">${esc(it.t)}</span><span class="qnum">${hideQ ? '' : esc(it.topic.icon + ' ' + it.topic.title)}</span></div>
+      ${hideQ ? `<div class="qhide">🎧 질문을 듣고 답하세요<small>실전 모드 · 화면에 질문이 나오지 않아요</small></div>`
+        : `<div class="qtext big">${esc(it.q)}</div>${M.showKo ? `<div class="qko">${esc(it.qk)}</div>` : ''}`}
       <div class="actions flat">
-        <button class="act" data-act="mockSay" data-speak="mq-${M.i}" data-label="질문 듣기">${I.play}질문 듣기</button>
-        <button class="act${M.showKo ? ' on-done' : ''}" data-act="mockKo">해석</button>
+        <button class="act${playing ? ' playing' : ''}" data-act="mockSay" data-speak="mq-${M.i}" data-label="${sayLabel}"${S.mockReal && left <= 0 && !playing ? ' disabled' : ''}>${playing ? I.stop + '정지' : I.play + sayLabel}</button>
+        ${hideQ ? '<button class="act" data-act="mockShowQ">글자 보기</button>' : `<button class="act${M.showKo ? ' on-done' : ''}" data-act="mockKo">해석</button>`}
       </div>
       <p class="small hint">답변 목표 1:30~2:30 · 타이머가 초록색이면 충분한 길이예요</p>
     </div>
     <div class="rec-box">
-      <button class="rec${rec ? ' on' : ''}" data-act="rec">${I.mic}<span>${rec ? '녹음 중… 탭해서 멈추기' : M.rec[M.i] ? '다시 녹음하기' : '내 답변 녹음하기'}</span></button>
-      ${M.rec[M.i] ? `<audio controls src="${M.rec[M.i]}"></audio>` : ''}
+      <button class="rec${rec ? ' on' : ''}" data-act="rec">${I.mic}<span>${rec ? '녹음 중… 다 말했으면 탭해서 멈추기' : M.rec[M.i] ? '다시 녹음하기' : '내 답변 녹음하기'}</span></button>
+      ${M.rec[M.i] && !rec ? `<audio controls src="${M.rec[M.i]}"></audio>` : ''}
     </div>
     <button class="btn ghost wide-btn" data-act="mockAns">${M.showAns ? '예시답변 접기' : '예시답변 보기'}</button>
     ${M.showAns ? qaCard(it, { open: true }) : ''}
@@ -511,50 +528,66 @@ function renderMock() {
 }
 function renderMockStart() {
   const myN = S.mySurvey.length;
+  const sw = (id, on, t, d) => `<div class="row"><label>${t}<small>${d}</small></label><input type="checkbox" class="switch" id="${id}" ${on ? 'checked' : ''}></div>`;
   view.innerHTML = `<div class="fade">
     <div class="card"><h3>🎯 6-6 모의고사</h3>
-      <p class="small" style="margin:0 0 10px">실제 시험처럼 15문항이 순서대로 나와요. 질문을 듣고, 타이머를 보며 소리 내어 답해 보세요. 녹음해서 바로 들어볼 수도 있어요.</p>
+      <p class="small" style="margin:0 0 10px">실제 시험처럼 15문항이 순서대로 나와요. 질문을 듣고, 타이머를 보며 소리 내어 답해 보세요. 끝나면 내 녹음과 예시답변을 나란히 들어볼 수 있어요.</p>
       <table class="tbl">${TIPS.layout.map(r => `<tr><td>${r[0]}</td><td>${esc(r[1])}</td></tr>`).join('')}</table>
       <p class="small" style="margin:10px 0 0">서베이: ${myN >= 3 ? `내 서베이 ${myN}개에서 출제` : '전체 서베이에서 출제 (<a href="#/pick" class="link">내 서베이 고르기</a>)'}</p>
     </div>
-    <div class="card"><div class="row"><label>질문 자동으로 읽어주기<small>실제 시험처럼 질문을 먼저 들어요</small></label>
-      <input type="checkbox" class="switch" id="mv" ${S.mockVoice ? 'checked' : ''}></div></div>
+    <div class="card">
+      ${sw('mv', S.mockVoice, '질문 자동으로 읽어주기', '문제로 넘어가면 질문을 바로 들려줘요')}
+      ${sw('mr', S.mockReal, '실전 모드', '질문 글자를 숨기고 다시 듣기는 한 번만 · 실제 시험과 같아요')}
+      ${sw('ma', S.mockAutoRec, '질문 끝나면 바로 녹음', '실제 시험처럼 질문이 끝나면 녹음이 시작돼요')}
+    </div>
     <button class="btn wide-btn big" data-act="mockStart">시작하기</button></div>`;
   $('#mv').onchange = e => { S.mockVoice = e.target.checked; save(); };
+  $('#mr').onchange = e => { S.mockReal = e.target.checked; save(); };
+  $('#ma').onchange = e => { S.mockAutoRec = e.target.checked; save(); };
 }
 function renderMockEnd() {
-  const total = M.secs.reduce((a, b) => a + b, 0);
+  const total = M.secs.reduce((a, b) => a + b, 0), short = M.secs.filter(s => s < 60).length, recN = M.rec.filter(Boolean).length;
   view.innerHTML = `<div class="fade">
     <div class="card"><h3>🎉 수고했어요!</h3>
-      <p class="small" style="margin:0">총 ${fmt(total)} · 문항 평균 ${fmt(total / M.list.length)}. 1분이 안 된 문항은 예시답변 구조를 다시 확인해 보세요.</p></div>
-    ${M.list.map((q, i) => { const it = byId(q.id), s = M.secs[i]; return `<a class="result" href="#/t/${it.topic.id}/${it.n}">
-      <div class="rt">Q${i + 1} · ${esc(q.sec)} · <span class="${s < 60 ? 'warn' : s >= 90 ? 'okc' : ''}">${fmt(s)}</span>${M.rec[i] ? ' · 🎙️ 녹음' : ''}</div>
-      <div class="rq">${esc(it.q)}</div></a>`; }).join('')}
+      <p class="small" style="margin:0">총 ${fmt(total)} · 문항 평균 ${fmt(total / M.list.length)} · 녹음 ${recN}개${short ? ` · 1분 미만 ${short}개` : ''}.
+      실제 시험은 40분 안에 15문항이에요. 아래에서 내 녹음을 듣고 바로 예시답변과 비교해 보세요.</p></div>
+    ${M.list.map((q, i) => { const it = byId(q.id), s = M.secs[i]; return `<div class="result">
+      <div class="rt">Q${i + 1} · ${esc(q.sec)} · <span class="${s < 60 ? 'warn' : s >= 90 ? 'okc' : ''}">${fmt(s)}</span></div>
+      <div class="rq">${esc(it.q)}</div>
+      <div class="cmp">
+        ${M.rec[i] ? `<audio controls src="${M.rec[i]}"></audio>` : '<span class="small">녹음 없음</span>'}
+        <div class="cmp-btns"><button class="act" data-act="mockEx" data-i="${i}" data-speak="mx-${i}" data-label="예시 듣기">${I.play}예시 듣기</button>
+        <a class="act" href="#/t/${it.topic.id}/${it.n}">답변 보기</a></div>
+      </div></div>`; }).join('')}
     <button class="btn wide-btn big" data-act="mockStart">새 모의고사</button></div>`;
+  // 내 녹음을 재생하면 예시 음성은 멈춤
+  view.querySelectorAll('.cmp audio').forEach(a => a.onplay = () => { stopSpeak(); view.querySelectorAll('.cmp audio').forEach(b => b !== a && b.pause()); });
 }
 function mockGo(d) {
-  if (rec) rec.stop();
+  if (rec) { rec.stop(); rec = null; }
   leaveQ(); stopSpeak();
-  M.i += d; M.showAns = false; M.showKo = false;
+  M.i += d; M.showAns = false; M.showKo = false; M.showQ = false;
   renderMock(); window.scrollTo(0, 0);
-  if (M.i < M.list.length && S.mockVoice) speak(byId(M.list[M.i].id).q, 'mq-' + M.i);
+  if (M.i < M.list.length && S.mockVoice && !M.plays[M.i]) mockPlay();
 }
 /* recording */
 let rec = null;
 async function toggleRec() {
   if (rec) { rec.stop(); return; }
   if (!navigator.mediaDevices?.getUserMedia || !window.MediaRecorder) { toast('이 브라우저는 녹음을 지원하지 않아요'); return; }
+  const idx = M.i;
   let stream;
   try { stream = await navigator.mediaDevices.getUserMedia({ audio: true }); } catch (e) { toast('마이크 권한을 허용해야 녹음할 수 있어요'); return; }
+  if (rec || !M || M.i !== idx || location.hash !== '#/mock') { stream.getTracks().forEach(t => t.stop()); return; } // 권한 묻는 사이 문제를 넘겼으면 취소
   stopSpeak();
-  const chunks = [], idx = M.i, r = new MediaRecorder(stream);
+  const chunks = [], r = new MediaRecorder(stream);
   r.ondataavailable = e => chunks.push(e.data);
   r.onstop = () => {
     stream.getTracks().forEach(t => t.stop());
     if (M.rec[idx]) URL.revokeObjectURL(M.rec[idx]);
     M.rec[idx] = URL.createObjectURL(new Blob(chunks, { type: r.mimeType }));
-    rec = null;
-    if (location.hash === '#/mock') renderMock();
+    if (rec === r) rec = null;
+    if (location.hash === '#/mock' && M.i === idx) renderMock();
   };
   rec = r; r.start(); renderMock();
 }
@@ -859,7 +892,10 @@ document.addEventListener('click', e => {
     case 'mockStart': buildMock(); mockGo(1); break;
     case 'mockNext': mockGo(1); break;
     case 'mockPrev': mockGo(-1); break;
-    case 'mockSay': speak(byId(M.list[M.i].id).q, el.dataset.speak); break;
+    case 'mockSay': mockPlay(); break;
+    case 'mockShowQ': M.showQ = true; renderMock(); break;
+    case 'mockEx': { const it = byId(M.list[+el.dataset.i].id); view.querySelectorAll('.cmp audio').forEach(a => a.pause());
+      speak(exParts(it).join(' '), el.dataset.speak, exParts(it)); break; }
     case 'mockKo': M.showKo = !M.showKo; renderMock(); break;
     case 'mockAns': M.showAns = !M.showAns; stopSpeak(); renderMock(); break;
     case 'rec': toggleRec(); break;
