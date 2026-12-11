@@ -501,8 +501,8 @@ const exParts = it => it.p.map(p => p[1]);
 // 질문 재생. 실전 모드면 첫 재생 + 다시 듣기 1번까지만. 끝까지 들으면 자동 녹음
 function mockPlay() {
   const i = M.i, it = byId(M.list[i].id);
+  if (speakKey === 'mq-' + i) { stopSpeak(); return; } // 재생 중이면 횟수와 상관없이 멈출 수 있게
   if (S.mockReal && M.plays[i] >= 2) { toast('실제 시험처럼 다시 듣기는 한 번만 돼요'); return; }
-  if (speakKey === 'mq-' + i) { stopSpeak(); return; }
   M.plays[i]++;
   speak(it.q, 'mq-' + i, null, () => {
     if (S.mockAutoRec && !rec && !M.rec[i] && M && M.i === i && location.hash === '#/mock') toggleRec();
@@ -1083,7 +1083,9 @@ document.addEventListener('click', e => {
     case 'dlRec': dlRec(el.dataset.v); break;
     case 'delRec':
       if (DL.run) { toast('받는 중에는 지울 수 없어요'); break; }
-      if (confirm('저장한 남성 녹음을 모두 지울까요? 다시 들을 때는 인터넷으로 받아요.')) caches.delete('opic-audio').then(() => { toast('저장한 녹음을 지웠어요'); recStat(); });
+      if (confirm('저장한 남성 녹음을 모두 지울까요? 다시 들을 때는 인터넷으로 받아요.')) caches.delete('opic-audio')
+        // 옛 문단 녹음 정리 표시(sw.js의 rev-sent-1)를 다시 남김: 없으면 다음 업데이트 때 새로 받은 문단 녹음까지 또 지움
+        .then(() => caches.open('opic-audio')).then(c => c.put('rev-sent-1', new Response('1'))).then(() => { toast('저장한 녹음을 지웠어요'); recStat(); });
       break;
     case 'reset':
       if (confirm('외움·헷갈림 표시, 즐겨찾기, 모르는 표현 기록을 모두 지울까요? (내 서베이 선택은 유지돼요)')) {
