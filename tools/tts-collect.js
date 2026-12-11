@@ -5,11 +5,12 @@ global.window = {}; require(path.join(repo, 'data.js'));
 const norm = t => t.trim().replace(/\s+/g, ' ');
 const fnv = t => { let h = 0x811c9dc5; for (let i = 0; i < t.length; i++) { h ^= t.charCodeAt(i); h = Math.imul(h, 0x01000193) >>> 0; } return h.toString(16).padStart(8, '0'); };
 const clean = e => e.replace(/~/g, '').replace(/\(.*?\)/g, '');
-const set = new Map(), add = t => { t = norm(t); if (t && /[a-z]/i.test(t)) set.set(fnv(t), t); };
-window.TOPICS.forEach(tp => tp.items.forEach(it => { add(it.q); it.p.forEach(p => add(p[1])); (it.v || []).forEach(v => add(clean(v[0]))); }));
+const set = new Map(), para = new Set(), add = (t, isPara) => { t = norm(t); if (t && /[a-z]/i.test(t)) { set.set(fnv(t), t); if (isPara) para.add(fnv(t)); } };
+window.TOPICS.forEach(tp => tp.items.forEach(it => { add(it.q); it.p.forEach(p => add(p[1], true)); (it.v || []).forEach(v => add(clean(v[0]))); }));
 window.TIPS.phrases.forEach(([, arr]) => arr.forEach(p => add(p.replace(/~/g, ''))));
 (window.PERSONA || []).forEach(([, rows]) => rows.forEach(r => add(r[2])));
 add("Hi, I'm ready for the OPIc test. Let's get that AL!"); add("Hi, I'm ready for the OPIc test.");
-const list = [...set].map(([h, text]) => ({ h, text }));
+// p: 답변 문단 (쉐도잉용 문장 경계 시간을 만듦)
+const list = [...set].map(([h, text]) => (para.has(h) ? { h, text, p: 1 } : { h, text }));
 fs.writeFileSync(process.argv[2] || path.join(__dirname, "texts.json"), JSON.stringify(list));
 console.log('texts', list.length, 'chars', list.reduce((a, x) => a + x.text.length, 0));

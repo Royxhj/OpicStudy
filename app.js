@@ -3,7 +3,7 @@
 const KEY = 'opic-al-66-v1';
 const S = Object.assign({
   fav: [], done: [], hard: [], vhard: [], mySurvey: [], onlyMine: true, last: null, filter: 'all',
-  lang: 'both', hide: false, kw: false, rate: 0.95, theme: 'auto', voice: '', gender: '', pitch: null, mockVoice: true, mockReal: true, mockAutoRec: true, cardKo: false
+  lang: 'both', hide: false, kw: false, rate: 0.95, theme: 'auto', voice: '', gender: '', pitch: null, mockVoice: true, mockReal: true, mockAutoRec: true, shRep: 1, shGap: 1.5, shHide: false, cardKo: false
 }, JSON.parse(localStorage.getItem(KEY) || '{}'));
 const save = () => localStorage.setItem(KEY, JSON.stringify(S));
 // 돌발 주제를 주제별로 나누면서 바뀐 ID로 기존 즐겨찾기·외움 기록을 옮김
@@ -291,6 +291,7 @@ function qaCard(it, opts = {}) {
       <div class="tip"><b>💡 포인트</b> ${esc(it.tip)}</div>
       <div class="actions">
         <button class="act" data-act="speakAll" data-speak="${it.id}">${I.play}전체 듣기</button>
+        <a class="act" href="#/shadow/${it.id}">${I.mic}쉐도잉</a>
         ${stateBtns(it.id)}
       </div>
       <div class="ans" data-full="${esc(full)}">
@@ -431,6 +432,8 @@ function renderPractice() {
   view.innerHTML = `<div class="fade">
     <a class="pcard" href="#/mock"><span class="ic">🎯</span><span class="tx"><b>모의고사</b>
       <small>6-6 구성 15문항을 무작위로 · 타이머와 녹음으로 실전처럼${myN ? ` · 내 서베이 ${myN}개 기준` : ''}</small></span></a>
+    <a class="pcard" href="#/shadow"><span class="ic">🗣️</span><span class="tx"><b>쉐도잉</b>
+      <small>예시답변을 한 문장씩 듣고 바로 따라 말하기 · 외운 티 안 나는 억양과 속도 연습</small></span></a>
     <a class="pcard" href="#/cards"><span class="ic">🃏</span><span class="tx"><b>표현 카드</b>
       <small>답변 속 표현 ${VOC.length}개를 카드로 넘기며 외우기${S.vhard.length ? ` · 모르는 표현 ${S.vhard.length}개` : ''}</small></span></a>
     <a class="pcard" href="#/hard"><span class="ic">🤔</span><span class="tx"><b>헷갈리는 답변</b>
@@ -590,6 +593,151 @@ async function toggleRec() {
     if (location.hash === '#/mock' && M.i === idx) renderMock();
   };
   rec = r; r.start(); renderMock();
+}
+
+/* ---------- shadowing ---------- */
+// 답변을 한 문장씩 듣고, 문장 길이만큼 쉬는 동안 따라 말함
+// 남성 녹음은 sent.js의 문장 경계 시간으로 문단 mp3를 잘라 재생, 없으면 휴대폰 음성으로 문장마다 읽음
+const SENT = window.SENT || {};
+let SH = null, shAud = null;
+const SH_MIN = 1.2; // 이보다 짧은 문장("Oh, sure." 등)은 다음 문장과 붙임
+function shSentences(it) {
+  const out = [];
+  it.p.forEach((p, k) => {
+    const text = p[1].trim().replace(/\s+/g, ' '), h = audioKey(text);
+    const rec = useRec() && AUDIO.has(h) && SENT[h];
+    if (rec) {
+      const cuts = []; // 앞 조각이 너무 짧으면 경계를 없애 다음 문장과 붙임
+      SENT[h].forEach(c => { if (c[0] - (cuts.length ? cuts[cuts.length - 1][0] : 0) >= SH_MIN) cuts.push(c); });
+      let pos = 0, t0 = 0;
+      cuts.concat([[null, text.length]]).forEach(([t, at]) => {
+        out.push({ k, text: text.slice(pos, at).trim(), h, t0, t1: t });
+        pos = at; t0 = t;
+      });
+    } else {
+      const parts = text.match(/[^.!?]+[.!?'"]*\s*/g) || [text];
+      let buf = '';
+      parts.forEach((s, j) => { buf += s; if (buf.trim().split(' ').length >= 4 || j === parts.length - 1) { out.push({ k, text: buf.trim() }); buf = ''; } });
+    }
+  });
+  return out;
+}
+function shPool() {
+  const mine = S.mySurvey.length ? S.mySurvey : SURVEY.map(t => t.id);
+  const pool = ALL.filter(it => it.topic.id !== 'intro' && (it.topic.group !== '서베이' || mine.includes(it.topic.id)));
+  const pref = pool.filter(it => S.hard.includes(it.id) || !S.done.includes(it.id));
+  return pref.length ? pref : pool;
+}
+function shStop() {
+  if (!SH) return;
+  SH.token++; clearTimeout(SH.timer); cancelAnimationFrame(SH.raf);
+  if (shAud) shAud.pause();
+  if ('speechSynthesis' in window) speechSynthesis.cancel();
+}
+function shSet(phase) { if (SH) { SH.phase = phase; shUpdate(); } }
+// 한 문장 재생 → 따라 말할 시간 → 반복 또는 다음 문장
+function shPlay() {
+  shStop();
+  const token = SH.token, s = SH.list[SH.i];
+  stopSpeak();
+  const after = secs => {
+    if (token !== SH.token) return;
+    const wait = secs / S.rate * S.shGap + 0.8;
+    SH.wait = wait; shSet('speak');
+    SH.timer = setTimeout(() => {
+      if (token !== SH.token) return;
+      if (SH.rep < S.shRep) { SH.rep++; return shPlay(); }
+      SH.rep = 1;
+      if (SH.i + 1 >= SH.list.length) return shSet('done');
+      SH.i++; shPlay();
+    }, wait * 1000);
+  };
+  shSet('listen');
+  if (s.h) {
+    if (!shAud) shAud = new Audio();
+    const src = 'audio/' + s.h + '.mp3';
+    const go = () => {
+      if (token !== SH.token) return;
+      shAud.currentTime = s.t0; shAud.playbackRate = S.rate;
+      shAud.play().then(() => {
+        const watch = () => {
+          if (token !== SH.token) return;
+          if (shAud.ended || (s.t1 != null && shAud.currentTime >= s.t1 - 0.04)) { shAud.pause(); return after((s.t1 ?? shAud.duration) - s.t0); }
+          SH.raf = requestAnimationFrame(watch);
+        };
+        watch();
+      }).catch(() => { if (token === SH.token) { toast('재생을 시작하지 못했어요 · ▶를 눌러 주세요'); shSet('paused'); } });
+    };
+    if (shAud.getAttribute('src') === src && shAud.readyState >= 1) go();
+    else { shAud.onloadedmetadata = () => { shAud.onloadedmetadata = null; go(); }; shAud.onerror = () => { if (token === SH.token) { toast('녹음 파일을 못 불러왔어요'); shSet('paused'); } }; shAud.src = src; shAud.load(); }
+  } else {
+    if (!('speechSynthesis' in window)) { toast('이 브라우저는 음성 읽기를 지원하지 않아요'); return shSet('paused'); }
+    const u = new SpeechSynthesisUtterance(s.text), v = pickVoice();
+    u.lang = v ? v.lang.replace('_', '-') : 'en-US'; u.rate = S.rate; u.pitch = voicePitch(v); if (v) u.voice = v;
+    let t0 = 0;
+    u.onstart = () => { t0 = Date.now(); };
+    u.onend = () => after(t0 ? (Date.now() - t0) / 1000 * S.rate : s.text.split(' ').length * 0.35);
+    u.onerror = () => { if (token === SH.token) shSet('paused'); };
+    speechSynthesis.speak(u);
+  }
+}
+function shUpdate() {
+  if (!SH || !$('#sh')) return;
+  const { phase, i, list } = SH;
+  view.querySelectorAll('.sh-s').forEach((el, j) => {
+    el.classList.toggle('cur', j === i && phase !== 'done');
+    el.classList.toggle('past', j < i || phase === 'done');
+    el.classList.toggle('blur', S.shHide && j >= i && phase !== 'done' && !(j === i && phase === 'speak'));
+  });
+  const st = $('#shSt'), bar = $('#shBar');
+  st.textContent = phase === 'listen' ? `🎧 듣기${S.shRep > 1 ? ` (${SH.rep}/${S.shRep})` : ''}` : phase === 'speak' ? '🗣️ 따라 말하세요' : phase === 'done' ? '🎉 끝! 처음부터 다시 하거나 다른 답변을 골라 보세요' : phase === 'ready' ? '▶ 시작을 누르면 첫 문장부터 들려줘요' : '⏸ 멈춤 · ▶를 누르면 이 문장부터';
+  st.className = 'sh-st ' + phase;
+  bar.style.transition = 'none'; bar.style.width = phase === 'speak' ? '100%' : '0';
+  if (phase === 'speak') { void bar.offsetWidth; bar.style.transition = `width ${SH.wait}s linear`; bar.style.width = '0'; }
+  $('#shN').textContent = `${Math.min(i + 1, list.length)} / ${list.length}`;
+  $('#shPlay').innerHTML = phase === 'listen' || phase === 'speak' ? I.stop + '멈춤' : I.play + (phase === 'done' ? '처음부터' : phase === 'ready' ? '시작' : '계속');
+  if (phase === 'listen' || phase === 'speak') view.querySelector('.sh-s.cur')?.scrollIntoView({ block: 'center', behavior: 'smooth' });
+}
+function renderShadow(id) {
+  setHeader('🗣️ 쉐도잉', true);
+  shStop();
+  let it = id && byId(id);
+  if (!it) { it = pick(shPool()); history.replaceState(null, '', '#/shadow/' + it.id); }
+  SH = { id: it.id, list: shSentences(it), i: 0, rep: 1, phase: 'ready', token: 0, timer: 0, raf: 0, wait: 0 };
+  const seg = (key, opts) => `<div class="seg">${opts.map(([v, l]) => `<button class="${S[key] === v ? 'on' : ''}" data-act="shOpt" data-k="${key}" data-v="${v}">${l}</button>`).join('')}</div>`;
+  let lastK = -1;
+  view.innerHTML = `<div class="fade" id="sh">
+    <div class="card sh-q"><div class="qa-row"><span class="badge ${badgeCls(it.t)}">${esc(it.t)}</span><span class="qnum">${esc(it.topic.icon + ' ' + it.topic.title)}</span></div>
+      <div class="qtext">${esc(it.q)}</div>
+      <p class="small hint">한 문장씩 듣고, 막대가 줄어드는 동안 똑같은 억양과 속도로 따라 말하세요. 문장을 누르면 거기서부터 시작해요.</p></div>
+    <div class="card sh-opts">
+      <div class="row"><label>반복</label>${seg('shRep', [[1, '1번'], [2, '2번'], [3, '3번']])}</div>
+      <div class="row"><label>말할 시간</label>${seg('shGap', [[1, '1배'], [1.5, '1.5배'], [2, '2배']])}</div>
+      <div class="row"><label>문장 글자</label>${seg('shHide', [[false, '보이기'], [true, '듣고 나서']])}</div>
+    </div>
+    <div class="sh-list">${SH.list.map((s, j) => { const head = s.k !== lastK ? `<div class="sh-lbl">${esc(it.p[s.k][0])}</div>` : ''; lastK = s.k; return `${head}<button class="sh-s" data-act="shGo" data-i="${j}"><span>${esc(s.text)}</span></button>`; }).join('')}</div>
+    <div class="sh-ctl">
+      <div class="sh-top"><span id="shSt" class="sh-st"></span><span id="shN" class="small"></span></div>
+      <div class="sh-bar"><i id="shBar"></i></div>
+      <div class="sh-btns">
+        <button class="btn ghost" data-act="shStep" data-v="-1" aria-label="이전 문장">⏮</button>
+        <button class="btn" id="shPlay" data-act="shToggle"></button>
+        <button class="btn ghost" data-act="shStep" data-v="1" aria-label="다음 문장">⏭</button>
+      </div>
+      <div class="sh-more"><a class="link" href="#/t/${it.topic.id}/${it.n}">답변 전체 보기</a><button class="link" data-act="shNext">다른 답변 →</button></div>
+    </div></div>`;
+  shUpdate();
+}
+function shToggle() {
+  if (!SH) return;
+  if (SH.phase === 'listen' || SH.phase === 'speak') { shStop(); SH.rep = 1; shSet('paused'); return; }
+  if (SH.phase === 'done') { SH.i = 0; SH.rep = 1; }
+  shPlay();
+}
+function shJump(i) {
+  if (!SH) return;
+  SH.i = Math.max(0, Math.min(SH.list.length - 1, i)); SH.rep = 1;
+  shPlay();
 }
 
 /* ---------- vocab cards ---------- */
@@ -796,9 +944,9 @@ function setHeader(title, back) {
 
 /* ---------- router ---------- */
 function go(h) { location.hash = h; }
-const NAV = { t: 'home', pick: 'home', mock: 'practice', cards: 'practice', hard: 'practice', me: 'practice', stories: 'practice' };
+const NAV = { t: 'home', pick: 'home', mock: 'practice', shadow: 'practice', cards: 'practice', hard: 'practice', me: 'practice', stories: 'practice' };
 function route() {
-  stopSpeak(); clearInterval(mTimer);
+  stopSpeak(); shStop(); clearInterval(mTimer);
   const parts = (location.hash || '#/').slice(2).split('/');
   if (parts[0] !== 'mock') { if (rec) rec.stop(); if (M) leaveQ(); }
   const nav = NAV[parts[0]] || parts[0] || 'home';
@@ -808,6 +956,7 @@ function route() {
   else if (parts[0] === 'hard') renderHard();
   else if (parts[0] === 'practice') renderPractice();
   else if (parts[0] === 'mock') renderMock();
+  else if (parts[0] === 'shadow') renderShadow(parts[1]);
   else if (parts[0] === 'cards') renderCards();
   else if (parts[0] === 'pick') renderPick();
   else if (parts[0] === 'tips') renderTips();
@@ -893,6 +1042,12 @@ document.addEventListener('click', e => {
     case 'mockNext': mockGo(1); break;
     case 'mockPrev': mockGo(-1); break;
     case 'mockSay': mockPlay(); break;
+    case 'shToggle': shToggle(); break;
+    case 'shStep': shJump(SH.i + +el.dataset.v); break;
+    case 'shGo': shJump(+el.dataset.i); break;
+    case 'shNext': shStop(); go('#/shadow'); break;
+    case 'shOpt': { const k = el.dataset.k, v = el.dataset.v; S[k] = k === 'shHide' ? v === 'true' : +v; save();
+      el.parentElement.querySelectorAll('button').forEach(b => b.classList.toggle('on', b === el)); shUpdate(); break; }
     case 'mockShowQ': M.showQ = true; renderMock(); break;
     case 'mockEx': { const it = byId(M.list[+el.dataset.i].id); view.querySelectorAll('.cmp audio').forEach(a => a.pause());
       speak(exParts(it).join(' '), el.dataset.speak, exParts(it)); break; }
