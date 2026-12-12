@@ -54,7 +54,7 @@ staycation: [
   ["Who do you usually spend your vacation at home with? What do you do together?", '집에서 휴가를 보낼 때 누구와 보내나요? 함께 무엇을 하나요?', 4, '거실 캠핑 이야기를 "가족과 함께 하는 일"의 예로.', "I spend most of my vacations at home with my wife and our two boys."],
   ["Tell me about the people you like to meet during a vacation at home.", '집에서 휴가를 보낼 때 만나고 싶은 사람들을 말해주세요.', 1, '추석 답변. 부모님, 남동생 부부(아이 없음)를 소개하고 함께한 일로.', "During holidays, the people I see most are my parents and my younger brother and his wife."],
   ["Tell me about a vacation at home that didn't go as planned.", '계획대로 되지 않았던 집콕 휴가 경험을 말해주세요.', 4, '장마로 캠핑이 취소된 부분을 앞으로. "계획이 틀어졌지만 더 좋았다" 결말.', "Last summer, our camping trip got rained out, so we ended up camping in our living room."],
-  ["What did you do during vacations when you were a child?", '어릴 때 방학이나 휴가에는 무엇을 했나요?', 1, '추석 답변의 "원래는 시골 조부모님 댁에 갔다" 부분을 중심으로.', "When I was a kid, every holiday meant a long drive to my grandparents' place in the countryside."]
+  ["What did you do during vacations when you were a child?", '어릴 때 방학이나 휴가에는 무엇을 했나요?', 'holiday-1', '명절·휴일의 어린 시절 설날 답변(강원도 조부모님 댁, 썰매 사고)을 그대로. 첫 문장만 "어릴 때 휴가"로.', "When I was a kid, every holiday meant a long drive to my grandparents' place in the countryside."]
 ],
 biztrip: [
   ["Tell me about your first business trip. Where did you go, and what was it like?", '첫 출장 이야기를 해주세요. 어디에 갔고 어땠나요?', 0, '뒤셀도르프 박람회 묘사를 "처음 갔을 때 놀랐던 것"으로 과거형.', "My first business trip was to the MEDICA trade show in Düsseldorf, and I was completely blown away."],
