@@ -2393,7 +2393,7 @@ window.TOPICS = [
   }, {
     t: '비교', q: 'How has recycling in your country changed compared to the past? What are the biggest differences?',
     qk: '당신 나라의 재활용은 과거와 비교해 어떻게 변했나요? 가장 큰 차이는 무엇인가요?',
-    tip: '비교 유형. Past(엄마 말 인용, 타인) → Present(투명 페트병·텀블러 등 구체 사례) → 내 생각. "used to ~ / these days ~" 대비를 분명히.',
+    tip: '비교 유형. Past(엄마 말 인용, 타인) → Present(투명 페트병·텀블러 등 구체 사례) → 내 생각. "When I was little ~ / Now ~" 대비를 분명히.',
     p: [
       ['MP', "Recycling in Korea has gone from 'nice to do' to 'you'd better do it right.' It's way stricter now than when I was a kid.", '한국의 재활용은 "하면 좋은 것"에서 "제대로 안 하면 큰일 나는 것"으로 바뀌었어요. 제가 어렸을 때보다 훨씬 엄격해요.'],
       ['Past', "When I was little, my mom says people just threw almost everything into one bag. There were a few boxes for paper and bottles, but nobody really checked. Plastic bags were free at every store, and when you ordered takeout, everything came in disposable containers that went straight into the trash.", '엄마 말로는 제가 어렸을 땐 사람들이 거의 모든 걸 한 봉투에 버렸대요. 종이랑 병 넣는 상자가 몇 개 있긴 했지만 아무도 제대로 확인 안 했대요. 비닐봉지는 어느 가게에서나 공짜였고, 포장 음식을 시키면 전부 일회용 용기에 담겨 와서 바로 쓰레기통으로 갔죠.'],
@@ -2638,7 +2638,7 @@ window.TOPICS = [
   }, {
     t: '비교', q: 'How have hotels and places to stay changed compared to the past? What are the differences?',
     qk: '호텔이나 숙소는 과거와 비교해 어떻게 변했나요? 차이점은 무엇인가요?',
-    tip: '비교 유형. 어린 시절 가족여행 숙소(전화 예약·온돌방) → 지금(앱·리뷰·셀프 체크인·호캉스) → 내 선택. "호캉스"는 hotel staycation으로 풀어 말하세요.',
+    tip: '비교 유형. 어린 시절 가족여행 숙소(전화 예약·온돌방) → 지금(앱·리뷰·셀프 체크인·호캉스) → 내 선택. "호캉스"는 "hocance, which means a hotel vacation"처럼 풀어 말하세요.',
     p: [
       ['MP', "The way people choose and use hotels has changed a lot. For my parents, a hotel was just a place to sleep, but now it can be the whole trip.", '사람들이 호텔을 고르고 이용하는 방식이 많이 바뀌었어요. 부모님께 호텔은 그냥 잠자는 곳이었는데, 지금은 호텔이 여행 전체가 될 수도 있어요.'],
       ['Past', "When I was a kid, my family usually stayed at a condo or a small guesthouse on vacation. My dad booked everything by phone, and we had no idea what the room looked like until we got there. Sometimes it was great, and sometimes it smelled like old cigarettes. We all slept on the heated floor in one room, and honestly, I kind of loved that.", '어렸을 때 우리 가족은 휴가 때 보통 콘도나 작은 민박에 묵었어요. 아빠가 전부 전화로 예약했고, 도착하기 전까진 방이 어떻게 생겼는지 전혀 몰랐어요. 좋을 때도 있었고 오래된 담배 냄새가 날 때도 있었어요. 다 같이 한 방 온돌 바닥에서 잤는데, 솔직히 저는 그게 꽤 좋았어요.'],
@@ -3117,7 +3117,7 @@ window.TOPICS = [
   }, {
     t: '과거경험', q: 'Tell me about a time when you missed or were late for an appointment. What happened, and how did you handle it?',
     qk: '약속을 놓치거나 늦었던 경험을 말해주세요. 무슨 일이 있었고 어떻게 대처했나요?',
-    tip: 'Problem 유형. 약속(작은아들 태권도 픽업) → 실수(회의에 묻혀 잊음, 부재중 전화 세 통) → 솔직한 사과 → 반전(아들은 사범님과 발차기 특훈 중). here is the funny part로 반전을 예고하면 듣는 사람이 집중해요.',
+    tip: 'Problem 유형. 약속(작은아들 태권도 픽업) → 실수(회의에 묻혀 잊음, 부재중 전화 세 통) → 솔직한 사과 → 반전(아들은 사범님과 발차기 특훈 중). "But here\'s the funny part"로 반전을 예고하면 듣는 사람이 집중해요.',
     p: [
       ['MP', "Last spring, I completely forgot to pick up my younger son from his taekwondo class, and I still feel bad about it.", '작년 봄에 작은아들을 태권도장에서 데려오는 걸 완전히 까먹었는데, 아직도 미안해요.'],
       ['Body', "My wife usually picks him up, but that day she had a late meeting, so she asked me to get him at six. I said, No problem. But that afternoon, a security issue came up at work, and I ended up in a meeting room for three hours with my phone on silent. When I finally came out at six forty, I had three missed calls from the taekwondo studio.", '보통은 아내가 데려오는데, 그날은 아내가 늦게까지 회의가 있어서 6시에 데려와 달라고 했어요. 저는 문제없다고 했죠. 그런데 그날 오후 회사에 보안 문제가 터져서, 휴대폰을 무음으로 해둔 채 회의실에 세 시간이나 갇혀 있었어요. 6시 40분에 겨우 나왔더니 태권도장에서 부재중 전화가 세 통 와 있었어요.'],
@@ -3422,7 +3422,7 @@ window.TOPICS = [
   }, {
     t: '루틴', q: 'What was a typical day like when you were in high school? Tell me about your daily routine back then.',
     qk: '고등학교 때 평범한 하루는 어땠나요? 그때의 일과를 말해주세요.',
-    tip: '루틴 유형(과거). 아침 등교 → 수업 → 야간 자율학습 → 귀가 순으로, used to / would로 과거 습관을 표현하세요. 언덕길·야자는 기존 설정과 같아요.',
+    tip: '루틴 유형(과거). 아침 등교 → 수업 → 야간 자율학습 → 귀가 순으로, would(I\'d wake up, we\'d eat)로 과거 습관을 표현하세요. 언덕길·야자는 기존 설정과 같아요.',
     p: [
       ['MP', "Looking back, my high school days were basically one long day that repeated itself for three years. It was exhausting, but it's also where I made my best memories.", '돌이켜 보면 고등학교 시절은 3년 동안 반복된 하나의 긴 하루 같았어요. 지치긴 했지만 최고의 추억도 거기서 만들었어요.'],
       ['Body', "I'd wake up at six thirty, eat a quick breakfast my mom made, and climb that long hill to school, usually half asleep. Classes started at eight, and we had seven periods. Between classes, there were only ten-minute breaks, so most of us just put our heads down on our desks and napped. Lunch was the highlight of the day, and we'd run to the cafeteria the second the bell rang.", '6시 반에 일어나서 엄마가 차려주신 아침을 후다닥 먹고, 보통 반쯤 잠든 채로 그 긴 언덕을 올라 학교에 갔어요. 수업은 8시에 시작했고 7교시까지 있었어요. 쉬는 시간이 10분밖에 안 돼서 대부분 책상에 엎드려 잤어요. 점심이 하루의 하이라이트라서 종이 울리자마자 급식실로 뛰어갔어요.'],
@@ -3471,7 +3471,7 @@ window.TOPICS = [
   }, {
     t: '루틴', q: 'What do you usually do in your free time on weekdays after work? Tell me about your routine.',
     qk: '평일 퇴근 후 자유시간에 보통 무엇을 하나요? 일상을 말해주세요.',
-    tip: '루틴 유형. 퇴근 → 저녁 → 운동 → 공부·휴식 → 금요일 예외 순서로. "first / after that / by the time / on Fridays" 같은 연결어로 흐름을 만드세요.',
+    tip: '루틴 유형. 퇴근 → 저녁 → 운동 → 공부·휴식 → 금요일 예외 순서로. "first / after that / once / on Fridays" 같은 연결어로 흐름을 만드세요.',
     p: [
       ['MP', "On weekdays, I only have about three or four hours of free time after work, so I've gotten pretty good at using it well.", '평일엔 퇴근 후 자유시간이 서너 시간밖에 없어서 그 시간을 꽤 알차게 쓰게 됐어요.'],
       ['Body', "I usually get home around seven thirty. First, I change into comfy clothes, and we have dinner as a family, usually something simple, like kimchi fried rice. After that, I help the boys with their homework, and if the weather's nice, I go for a short walk along the Han River.", '보통 7시 반쯤 집에 와요. 먼저 편한 옷으로 갈아입고, 김치볶음밥 같은 간단한 걸로 가족이 다 같이 저녁을 먹어요. 그다음엔 아이들 숙제를 봐주고, 날씨가 좋으면 한강을 따라 잠깐 산책해요.'],
