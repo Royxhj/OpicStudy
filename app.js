@@ -824,10 +824,10 @@ function cardMark(known) {
 
 /* ---------- 표현 탭 ---------- */
 // 답변 속 표현을 패턴 · 관용구 · 구동사 · 구문 · 단어로 나눠 보고, 실제 답변 예문을 문장 녹음으로 들음
-const PATTERNS = window.PATTERNS || [], IDIOMS = new Set(window.IDIOMS || []);
+const PATTERNS = window.PATTERNS || [], IDIOMS = new Set(window.IDIOMS || []), NATIVE = window.NATIVE || [];
 const SENTS = [];
 ALL.forEach(it => it.p.forEach((p, k) => splitSents(p[1]).forEach(s => { s = s.trim(); if (s) SENTS.push({ it, k, text: s }); })));
-const XCATS = [['pattern', '패턴'], ['idiom', '관용구'], ['phrasal', '구동사'], ['phrase', '구문'], ['word', '단어']];
+const XCATS = [['pattern', '패턴'], ['native', '원어민'], ['idiom', '관용구'], ['phrasal', '구동사'], ['phrase', '구문'], ['word', '단어']];
 const PREP = /^(a|an|the|be|in|on|at|of|for|to|by|with|from|as|so|too|way|not|no|all|one|my|your|its|it's|i|i'm|i've|i'd|what|how|that|this|there|get|is|was)$/;
 const XPART = /^(up|out|off|on|in|down|back|over|apart|together|away|around|through|into|onto|along|by|ahead)$/;
 const XOBJ = /^(~|it|a|oneself|someone|something|me|us|you|this|things)$/;
@@ -853,7 +853,11 @@ const EXPR = (() => {
   });
   return [...m.values()].sort((a, b) => b.its.length - a.its.length || a.key.localeCompare(b.key));
 })();
-let PAT = null; // 패턴별 예문은 처음 열 때 한 번만 찾음
+let PAT = null, NAT = null; // 패턴별 예문은 처음 열 때 한 번만 찾음
+function natives() {
+  if (!NAT) NAT = NATIVE.map(([g, e, k, tip, ex, exk, re]) => { const r = new RegExp(re, 'i'); return { g, e, k, tip, ex, exk, re: r, hits: SENTS.filter(s => r.test(s.text)) }; });
+  return NAT;
+}
 function patterns() {
   if (!PAT) PAT = PATTERNS.map(([g, p, k, tip, re]) => { const r = new RegExp(re, 'i'); return { g, p, k, tip, re: r, hits: SENTS.filter(s => r.test(s.text)) }; });
   return PAT;
@@ -895,23 +899,39 @@ function xList() {
     });
     return h || `<div class="empty"><div class="e">🔍</div>찾는 패턴이 없어요</div>`;
   }
+  if (X.cat === 'native') {
+    let last = '', h = '';
+    natives().forEach((n, i) => {
+      if (q && !(n.e.toLowerCase().includes(q) || n.k.includes(q) || n.g.includes(q) || n.ex.toLowerCase().includes(q))) return;
+      const hits = n.hits.filter(s => xMine(s.it)), open = X.open.has('n' + i), m = n.re.exec(n.ex);
+      const ex = m ? esc(n.ex.slice(0, m.index)) + '<mark>' + esc(m[0]) + '</mark>' + esc(n.ex.slice(m.index + m[0].length)) : esc(n.ex);
+      if (n.g !== last) { h += `<div class="sec-title"><span>${esc(n.g)}</span></div>`; last = n.g; }
+      h += `<div class="xp card"><div class="xp-h"><b>${esc(n.e)}</b>${hits.length ? `<span class="xn">답변 ${hits.length}곳</span>` : ''}</div>
+        <div class="xk">${esc(n.k)}</div><div class="xtip">💡 ${esc(n.tip)}</div>
+        <div class="xs"><button class="say" data-act="speakWord" data-speak="xn-${i}" data-text="${esc(n.ex)}" aria-label="예문 듣기">${I.play}</button>
+          <div><p>${ex}</p><p class="small">${esc(n.exk)}</p></div></div>
+        ${open ? spread(hits, 4).map((s, j) => xSent(s, n.re, `xn-${i}-${j}`)).join('') : ''}
+        ${hits.length ? `<button class="link xmore" data-act="xOpen" data-v="n${i}">${open ? '접기' : `답변 속 쓰임 보기 (${Math.min(hits.length, 4)})`}</button>` : ''}</div>`;
+    });
+    return h || `<div class="empty"><div class="e">🔍</div>찾는 표현이 없어요</div>`;
+  }
   const list = EXPR.filter(x => x.cat === X.cat && x.its.some(xMine) && (!q || x.key.includes(q) || x.k.includes(q)));
   if (!list.length) return `<div class="empty"><div class="e">🔍</div>찾는 표현이 없어요</div>`;
   return `<div class="xrows card">${list.map(x => { const i = EXPR.indexOf(x), open = X.open.has('e' + i), n = x.its.filter(xMine).length;
     return `<div class="xr${open ? ' open' : ''}"><button class="xr-h" data-act="xOpen" data-v="e${i}"><span class="xe">${esc(x.e)}<small>${esc(x.k)}</small></span>${n > 1 ? `<span class="xn">${n}곳</span>` : ''}${I.chev}</button>
       ${open ? `<div class="xr-b"><div class="xr-say"><button class="say" data-act="speakWord" data-speak="xw-${i}" data-text="${esc(x.e.replace(/~/g, '').replace(/\(.*?\)/g, ''))}" aria-label="발음 듣기">${I.play}</button><span class="small">표현 발음 듣기</span></div>${xExamples(x, i)}</div>` : ''}</div>`; }).join('')}</div>`;
 }
-function xCount(cat) { return cat === 'pattern' ? patterns().filter(p => p.hits.some(s => xMine(s.it))).length : EXPR.filter(x => x.cat === cat && x.its.some(xMine)).length; }
+function xCount(cat) { return cat === 'native' ? NATIVE.length : cat === 'pattern' ? patterns().filter(p => p.hits.some(s => xMine(s.it))).length : EXPR.filter(x => x.cat === cat && x.its.some(xMine)).length; }
 function renderExpr(cat) {
   setHeader('📚 표현', false);
   if (cat && XCATS.some(c => c[0] === cat)) X.cat = cat;
   const mine = S.onlyMine && S.mySurvey.length > 0;
   view.innerHTML = `<div class="fade">
-    <div class="tdesc">예시답변에 나온 표현을 종류별로 모았어요. <b>패턴</b>은 처음 보는 질문에도 바로 문장을 시작할 수 있는 틀이에요. 표현을 누르면 실제 답변 속 예문과 녹음이 나와요.${mine ? ' 지금은 <b>내 서베이</b> 답변만 보여요.' : ''}</div>
+    <div class="tdesc">예시답변에 나온 표현을 종류별로 모았어요. <b>패턴</b>은 처음 보는 질문에도 바로 문장을 시작할 수 있는 틀이고, <b>원어민</b>은 원어민이 말할 때 자주 쓰는 구어 표현이에요. 표현을 누르면 실제 답변 속 예문과 녹음이 나와요.${mine ? ' 지금은 <b>내 서베이</b> 답변만 보여요.' : ''}</div>
     <a class="pcard" href="#/cards"><span class="ic">🃏</span><span class="tx"><b>표현 카드로 외우기</b>
       <small>답변 속 표현 ${VOC.length}개를 카드로 넘기며 외우기${S.vhard.length ? ` · 모르는 표현 ${S.vhard.length}개` : ''}</small></span></a>
     <div class="filters" role="tablist" aria-label="표현 종류">${XCATS.map(([k, l]) => `<a role="tab" href="#/expr/${k}" class="xtab${X.cat === k ? ' on' : ''}" aria-selected="${X.cat === k}">${l} <small>${xCount(k)}</small></a>`).join('')}</div>
-    <div class="search">${I.search}<input id="xq" type="search" placeholder="${X.cat === 'pattern' ? '패턴 검색 (예: used to, 비교)' : '표현·뜻 검색 (예: pick up, 자랑)'}" autocomplete="off" enterkeyhint="search"></div>
+    <div class="search">${I.search}<input id="xq" type="search" placeholder="${X.cat === 'pattern' ? '패턴 검색 (예: used to, 비교)' : X.cat === 'native' ? '표현·뜻 검색 (예: I mean, 마무리)' : '표현·뜻 검색 (예: pick up, 자랑)'}" autocomplete="off" enterkeyhint="search"></div>
     <div id="xl">${xList()}</div></div>`;
   const inp = $('#xq'); inp.value = X.q;
   inp.addEventListener('input', () => { X.q = inp.value; $('#xl').innerHTML = xList(); markPlaying(); });

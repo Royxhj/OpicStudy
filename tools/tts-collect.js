@@ -10,6 +10,8 @@ window.TOPICS.forEach(tp => tp.items.forEach(it => { add(it.q); it.p.forEach(p =
 require(path.join(repo, 'variants.js'));
 Object.values(window.VARIANTS || {}).forEach(a => a.forEach(x => { add(x[0]); add(x[4]); }));
 window.TIPS.phrases.forEach(([, arr]) => arr.forEach(p => add(p.replace(/~/g, ''))));
+require(path.join(repo, 'expr.js'));
+(window.NATIVE || []).forEach(x => add(x[4]));
 (window.PERSONA || []).forEach(([, rows]) => rows.forEach(r => add(r[2])));
 add("Hi, I'm ready for the OPIc test. Let's get that AL!"); add("Hi, I'm ready for the OPIc test.");
 // p: 답변 문단 (쉐도잉용 문장 경계 시간을 만듦)
