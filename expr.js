@@ -189,7 +189,7 @@ window.NATIVE.push(
   ['시간·빈도', 'all the time', '항상, 늘', 'always의 구어. 문장 끝에.', "My sons fight all the time, but they're best friends.", '아들들이 늘 싸우지만 둘도 없는 친구예요.', "\\ball the time\\b"],
   ['시간·빈도', 'right away', '바로, 즉시', 'immediately의 구어.', "I called the bank right away.", '바로 은행에 전화했어요.', "\\bright away\\b"],
 
-  ['돈·쇼핑', 'break the bank', '돈이 많이 들다', '보통 부정문으로 "큰돈 안 든다".', "It's a nice place, but it won't break the bank.", '괜찮은 곳인데 돈이 많이 들진 않아요.', "\\bbreak the bank\\b"],
+  ['돈·쇼핑', 'break the bank', '큰돈이 들다 (주로 부정문)', '보통 부정문으로 "큰돈 안 든다".', "It's a nice place, but it won't break the bank.", '괜찮은 곳인데 돈이 많이 들진 않아요.', "\\bbreak the bank\\b"],
   ['돈·쇼핑', 'a steal', '거저나 다름없는 가격', '아주 싸게 샀을 때.', "I got this jacket for twenty dollars. It was a steal.", '이 재킷을 2만 원대에 샀어요. 거의 거저였죠.', "\\ba steal\\b"],
   ['돈·쇼핑', 'worth every penny', '한 푼도 아깝지 않은', '비쌌지만 만족할 때.', "The massage chair was expensive, but it was worth every penny.", '안마의자가 비쌌지만 한 푼도 아깝지 않았어요.', "\\bworth every penny\\b"],
   ['돈·쇼핑', 'cost an arm and a leg', '엄청 비싸다', 'cost a fortune과 같은 뜻.', "Concert tickets cost an arm and a leg these days.", '요즘 콘서트 표가 엄청 비싸요.', "\\ban arm and a leg\\b"],
