@@ -151,6 +151,15 @@ function highlight(text, words) {
   ranges.forEach(([a, b]) => { out += esc(text.slice(last, a)) + '<mark>' + esc(text.slice(a, b)) + '</mark>'; last = b; });
   return out + esc(text.slice(last));
 }
+// 문장 나누기: a.m.·U.S.·Mr.·3.5 안의 마침표는 문장 끝이 아님. 같은 길이의 다른 문자로 잠시 바꿔 두므로 위치(index)는 그대로임
+const DOT = '․';
+function protectDots(t) {
+  return t.replace(/\b(?:[A-Za-z]\.){2,}(?=(\s+["'“‘]?[A-Z])?)/g, (m, cap) => cap ? m.slice(0, -1).replace(/\./g, DOT) + '.' : m.replace(/\./g, DOT))
+    .replace(/\b(Mr|Mrs|Ms|Dr|St|Mt|vs)\./g, '$1' + DOT).replace(/(\d)\.(?=\d)/g, '$1' + DOT).replace(/\b([A-Z])\.(?=\s+[a-z])/g, '$1' + DOT);
+}
+function splitSents(t) {
+  return (protectDots(t).match(/[^.!?]+[.!?'"]*\s*/g) || [t]).map(s => s.split(DOT).join('.'));
+}
 // 키워드 모드: 문단 첫머리 + 핵심 표현 + 이름·숫자만 뽑아 "보고 말하기" 단서로 씀
 const NUMW = 'two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|fifteen|twenty|thirty|forty|fifty|sixty|seventy|eighty|ninety|hundred|thousand|million|half|twice';
 const NUM_RE = new RegExp("\\b(?:\\d[\\d,.:]*(?:\\s?(?:a\\.m\\.|p\\.m\\.|%))?|(?:" + NUMW + ")(?:[- ](?:" + NUMW + "))*)\\b(?:\\s(?:percent|won|yen|kilometers?|kilograms?|minutes?|hours?|days?|weeks?|months?|years?(?:\\sold)?|times|floors?|people))?", 'gi');
@@ -168,8 +177,8 @@ function kwChips(text, words) {
   }
   while ((m = NUM_RE.exec(text))) add(m.index, m.index + m[0].length, 'n');
   // 둘째 문장부터는 첫 두 단어를 흐린 단서로 넣어 문장 흐름을 잡게 함
-  const SENT = /[.!?]\s+([A-Za-z'’]+\s+[A-Za-z'’]+)/g;
-  while ((m = SENT.exec(text))) { const a = m.index + m[0].length - m[1].length; add(a, a + m[1].length, 's'); }
+  const SENT = /[.!?]\s+([A-Za-z'’]+\s+[A-Za-z'’]+)/g, safe = protectDots(text);
+  while ((m = SENT.exec(safe))) { const a = m.index + m[0].length - m[1].length; add(a, a + m[1].length, 's'); }
   const open = text.split(/\s+/).slice(0, 3).join(' ').replace(/[,.;:!?]+$/, '');
   const chips = found.filter(r => r[0] >= open.length).sort((a, b) => a[0] - b[0]).slice(0, 11);
   return `<span class="k0">${esc(open)}…</span>` + chips.map(([a, b, c]) => `<span class="k ${c}">${esc(text.slice(a, b))}${c === 's' ? '…' : ''}</span>`).join('');
@@ -242,7 +251,7 @@ function speak(text, key, parts, onEnd) {
 function deviceSpeak(text, key) {
   if (!('speechSynthesis' in window)) { toast('이 브라우저는 음성 읽기를 지원하지 않아요'); markPlaying(); return; }
   speechSynthesis.cancel();
-  const token = speakToken, chunks = text.match(/[^.!?]+[.!?'"]*\s*/g) || [text];
+  const token = speakToken, chunks = splitSents(text);
   speakKey = key; markPlaying();
   let i = 0;
   const next = () => {
@@ -632,7 +641,7 @@ function shSentences(it) {
         pos = at; t0 = t;
       });
     } else {
-      const parts = text.match(/[^.!?]+[.!?'"]*\s*/g) || [text];
+      const parts = splitSents(text);
       let buf = '';
       parts.forEach((s, j) => { buf += s; if (buf.trim().split(' ').length >= 4 || j === parts.length - 1) { out.push({ k, text: buf.trim() }); buf = ''; } });
     }
@@ -769,7 +778,7 @@ function cardPool(f) {
 function exampleOf(v) {
   const re = termRe(term(v.e));
   for (const p of v.it.p) {
-    const sents = p[1].match(/[^.!?]+[.!?'"]*/g) || [p[1]];
+    const sents = splitSents(p[1]);
     const s = sents.find(x => re.test(x));
     if (s) return highlight(s.trim(), [term(v.e)]);
   }
@@ -817,7 +826,7 @@ function cardMark(known) {
 // 답변 속 표현을 패턴 · 관용구 · 구동사 · 구문 · 단어로 나눠 보고, 실제 답변 예문을 문장 녹음으로 들음
 const PATTERNS = window.PATTERNS || [], IDIOMS = new Set(window.IDIOMS || []);
 const SENTS = [];
-ALL.forEach(it => it.p.forEach((p, k) => (p[1].match(/[^.!?]+[.!?'"]*/g) || [p[1]]).forEach(s => { s = s.trim(); if (s) SENTS.push({ it, k, text: s }); })));
+ALL.forEach(it => it.p.forEach((p, k) => splitSents(p[1]).forEach(s => { s = s.trim(); if (s) SENTS.push({ it, k, text: s }); })));
 const XCATS = [['pattern', '패턴'], ['idiom', '관용구'], ['phrasal', '구동사'], ['phrase', '구문'], ['word', '단어']];
 const PREP = /^(a|an|the|be|in|on|at|of|for|to|by|with|from|as|so|too|way|not|no|all|one|my|your|its|it's|i|i'm|i've|i'd|what|how|that|this|there|get|is|was)$/;
 const XPART = /^(up|out|off|on|in|down|back|over|apart|together|away|around|through|into|onto|along|by|ahead)$/;

@@ -108,7 +108,7 @@ pet: [
   ["Tell me about a problem you had with your pet.", '반려동물 때문에 겪은 문제를 말해주세요.', 2, '뭉치가 사라진 날 스토리. 대문이 열린 순간부터.', "The scariest problem we've had with Mungchi was the day he disappeared."],
   ["When did you first get your pet? Tell me how it happened.", '반려동물을 처음 데려온 건 언제인가요? 어떻게 데려왔나요?', 0, '묘사 답변의 "보호소에서 입양, 처음엔 말썽꾸러기" 부분을 길게.', "My parents adopted Mungchi from a shelter about eight years ago."],
   ["Describe the place where your pet lives.", '반려동물이 사는 곳을 묘사해 주세요.', 0, '부모님 댁 마당 있는 주택. 마당에 구멍 파던 이야기를 연결.', "Mungchi lives with my parents in their house, and he basically owns the yard."],
-  ["What do you usually do with your pet on weekends?", '주말에 반려동물과 주로 무엇을 하나요?', 1, '돌봄 루틴 중 토요일 산책·목욕 부분을 그대로.', "Every Saturday, I take over Mungchi duty from my mom."]
+  ["What do you usually do with your pet on weekends?", '주말에 반려동물과 주로 무엇을 하나요?', 1, '돌봄 루틴 중 일요일 산책·목욕 부분을 그대로.', "Every Sunday, I take over Mungchi duty from my mom."]
 ],
 hike: [
   ["Tell me about the first time you went hiking.", '처음 등산한 경험을 말해주세요.', 0, '북한산을 얕보고 운동화에 물 한 병만 들고 간 부분을 이야기로.', "The first time I climbed Bukhansan, I totally underestimated it."],
@@ -150,7 +150,7 @@ swim: [
   ["Tell me about a problem you had related to swimming.", '수영과 관련해 겪은 문제를 말해주세요.', 0, '구민체육센터 수강 신청 전쟁을 문제로.', "The hardest part of swimming for me isn't the swimming. It's getting into a class."],
   ["Tell me about the first time you swam in the ocean.", '처음 바다에서 수영한 경험을 말해주세요.', 1, '해운대에서 부표까지 못 가 창피했던 이야기 → 수영을 배운 계기.', "The first time I tried to swim in the ocean, I couldn't even make it to the buoy."],
   ["What do you need to prepare before swimming?", '수영 전에 무엇을 준비해야 하나요?', 2, '수영장 묘사의 샤워·수모 필수 규칙을 준비물 목록으로.', "Before getting in the pool, you have to shower and put on a swim cap. It's mandatory."],
-  ["Who do you swim with?", '누구와 수영하나요?', 4, '작은아들에게 물에 뜨는 법 가르친 이야기.', "I usually swim alone in my morning class, but last summer I taught my younger son to float."]
+  ["Who do you swim with?", '누구와 수영하나요?', 4, '작은아들에게 물에 뜨는 법 가르친 이야기.', "I usually swim alone in my morning class, but a couple of summers ago I taught my younger son to float."]
 ],
 game: [
   ["Tell me about the first game you played.", '처음 해본 게임을 말해주세요.', 1, '변화 답변의 오락실(한 판 100원) 부분을 이야기로.', "The first games I played were at an arcade in front of my elementary school."],
