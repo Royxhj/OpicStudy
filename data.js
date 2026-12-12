@@ -1505,7 +1505,7 @@ window.TOPICS = [
       ['Body', "For the first hour, he just held onto my neck like a koala. Then we practiced lying back while I held his back. Little by little, I used fewer fingers. On the second day, I slowly took my hand away without telling him, and he just stayed there, floating on his own and looking at the sky. When he realized it, he shouted, Dad, I'm doing it! Half the pool turned around.", '처음 한 시간은 코알라처럼 제 목에 매달려만 있었어요. 그러다 제가 등을 받쳐주고 뒤로 눕는 연습을 했어요. 조금씩 받치는 손가락 수를 줄였어요. 둘째 날, 말없이 손을 슬쩍 뗐는데 아들이 하늘을 보면서 혼자 그대로 떠 있었어요. 그걸 알아차리더니 아빠, 나 된다! 하고 소리쳤어요. 수영장 사람 절반이 돌아봤어요.'],
       ['Conclusion', "Now he's taking swimming lessons and wants to race me. Learning to swim so late was embarrassing back then, but that day made it totally worth it.", '이제 아들은 수영 강습을 받으면서 저랑 시합하고 싶어 해요. 늦게 수영을 배운 게 그땐 창피했지만, 그날 덕분에 완전히 보람이 있었어요.']
     ],
-    v: [['float', '(물에) 뜨다'], ['be scared of', '~을 무서워하다'], ['not A until B', 'B가 돼서야 A하다'], ['let go', '(손을) 놓다'], ['hold onto', '~을 꼭 붙잡다'], ['lie back', '뒤로 눕다'], ['little by little', '조금씩'], ['take ~ away', '~을 떼다, 치우다'], ["on one's own", '혼자서'], ['turn around', '돌아보다'], ['worth it', '그럴 만한 가치가 있는']]
+    v: [['float', '(물에) 뜨다'], ['be scared of', '~을 무서워하다'], ['didn\'t ~ until', '~가 되어서야 ~했다'], ['let go', '(손을) 놓다'], ['hold onto', '~을 꼭 붙잡다'], ['lie back', '뒤로 눕다'], ['little by little', '조금씩'], ['take ~ away', '~을 떼다, 치우다'], ["on one's own", '혼자서'], ['turn around', '돌아보다'], ['worth it', '그럴 만한 가치가 있는']]
   }]
 },
 {

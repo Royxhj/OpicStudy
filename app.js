@@ -453,8 +453,6 @@ function renderPractice() {
       <small>6-6 구성 15문항을 무작위로 · 타이머와 녹음으로 실전처럼${myN ? ` · 내 서베이 ${myN}개 기준` : ''}</small></span></a>
     <a class="pcard" href="#/shadow"><span class="ic">🗣️</span><span class="tx"><b>쉐도잉</b>
       <small>예시답변을 한 문장씩 듣고 바로 따라 말하기 · 외운 티 안 나는 억양과 속도 연습</small></span></a>
-    <a class="pcard" href="#/cards"><span class="ic">🃏</span><span class="tx"><b>표현 카드</b>
-      <small>답변 속 표현 ${VOC.length}개를 카드로 넘기며 외우기${S.vhard.length ? ` · 모르는 표현 ${S.vhard.length}개` : ''}</small></span></a>
     <a class="pcard" href="#/hard"><span class="ic">🤔</span><span class="tx"><b>헷갈리는 답변</b>
       <small>${S.hard.length ? `${S.hard.length}개 모아서 다시 보기` : '답변에서 "헷갈림"을 눌러두면 여기 모여요'}</small></span></a>
     <a class="pcard" href="#/stories"><span class="ic">🧩</span><span class="tx"><b>스토리 재활용 지도</b>
@@ -815,6 +813,121 @@ function cardMark(known) {
   renderCards();
 }
 
+/* ---------- 표현 탭 ---------- */
+// 답변 속 표현을 패턴 · 관용구 · 구동사 · 구문 · 단어로 나눠 보고, 실제 답변 예문을 문장 녹음으로 들음
+const PATTERNS = window.PATTERNS || [], IDIOMS = new Set(window.IDIOMS || []);
+const SENTS = [];
+ALL.forEach(it => it.p.forEach((p, k) => (p[1].match(/[^.!?]+[.!?'"]*/g) || [p[1]]).forEach(s => { s = s.trim(); if (s) SENTS.push({ it, k, text: s }); })));
+const XCATS = [['pattern', '패턴'], ['idiom', '관용구'], ['phrasal', '구동사'], ['phrase', '구문'], ['word', '단어']];
+const PREP = /^(a|an|the|be|in|on|at|of|for|to|by|with|from|as|so|too|way|not|no|all|one|my|your|its|it's|i|i'm|i've|i'd|what|how|that|this|there|get|is|was)$/;
+const XPART = /^(up|out|off|on|in|down|back|over|apart|together|away|around|through|into|onto|along|by|ahead)$/;
+const XOBJ = /^(~|it|a|oneself|someone|something|me|us|you|this|things)$/;
+const NOTVERB = /^(right|upside|left|just|lower|bad|sore|day|and|seats|taste|part|computers|something|well|halfway|close|even|basically|stuck|sold|lit|bang|spread)$/;
+function xCat(key) {
+  if (IDIOMS.has(key)) return 'idiom';
+  const w = key.replace(/[()]/g, '').split(/\s+/);
+  if (w.length === 1) return 'word';
+  // 구동사: 동사 + (목적어 한 단어) + 소사 + (전치사 하나): pick up, pick ~ up, catch up on
+  const j = XPART.test(w[1]) ? 1 : XOBJ.test(w[1]) && XPART.test(w[2] || '') ? 2 : 0;
+  if (j && !PREP.test(w[0]) && !NOTVERB.test(w[0]) && /^[a-z]+$/.test(w[0]) && !/(ed|ing)$/.test(w[0])
+    && w.length <= j + 2 && (w.length === j + 1 || /^(on|with|to|for|of|into|from|at|~)$/.test(w[j + 1]))) return 'phrasal';
+  return 'phrase';
+}
+// 같은 표현이 여러 답변에 나오면 하나로 묶고, 정리된 답변 수로 자주 쓰는 순서를 매김
+const EXPR = (() => {
+  const m = new Map();
+  VOC.forEach(v => {
+    const key = v.e.toLowerCase().trim();
+    let x = m.get(key);
+    if (!x) m.set(key, x = { key, e: v.e, k: v.k, its: [], cat: xCat(key) });
+    if (!x.its.includes(v.it)) x.its.push(v.it);
+  });
+  return [...m.values()].sort((a, b) => b.its.length - a.its.length || a.key.localeCompare(b.key));
+})();
+let PAT = null; // 패턴별 예문은 처음 열 때 한 번만 찾음
+function patterns() {
+  if (!PAT) PAT = PATTERNS.map(([g, p, k, tip, re]) => { const r = new RegExp(re, 'i'); return { g, p, k, tip, re: r, hits: SENTS.filter(s => r.test(s.text)) }; });
+  return PAT;
+}
+const X = { cat: 'pattern', q: '', open: new Set() };
+const xMine = it => it.topic.id !== 'intro' && !hiddenSurvey(it.topic); // 자기소개는 채점에 안 들어가서 예문에서 뺌
+// 예문 한 줄: 문장 녹음 재생 + 표현 강조 + 원래 답변 링크
+function xSent(s, mark, key) {
+  const m = mark && mark.exec(s.text);
+  const body = m ? esc(s.text.slice(0, m.index)) + '<mark>' + esc(m[0]) + '</mark>' + esc(s.text.slice(m.index + m[0].length)) : esc(s.text);
+  return `<div class="xs"><button class="say" data-act="xSay" data-speak="${key}" data-it="${s.it.id}" data-k="${s.k}" data-text="${esc(s.text)}" aria-label="예문 듣기">${I.play}</button>
+    <div><p>${body}</p><a class="xs-src" href="#/t/${s.it.topic.id}/${s.it.n}">${esc(s.it.topic.icon + ' ' + s.it.topic.title + ' · ' + s.it.t)} →</a></div></div>`;
+}
+// 여러 주제에서 고르게 예문을 뽑음
+function spread(list, n) {
+  const out = [], used = new Set();
+  list.forEach(s => { if (out.length < n && !used.has(s.it.topic.id)) { out.push(s); used.add(s.it.topic.id); } });
+  list.forEach(s => { if (out.length < n && !out.includes(s)) out.push(s); });
+  return out;
+}
+function xExamples(x, idx) {
+  const re = termRe(term(x.e)), out = [];
+  x.its.filter(xMine).forEach(it => { const s = SENTS.find(s => s.it === it && re.test(s.text)); if (s) out.push(s); });
+  return spread(out, 3).map((s, j) => xSent(s, re, `xe-${idx}-${j}`)).join('') || '<p class="small">예문이 없어요</p>';
+}
+function xList() {
+  const q = X.q.trim().toLowerCase();
+  if (X.cat === 'pattern') {
+    let last = '', h = '';
+    patterns().forEach((p, i) => {
+      if (q && !(p.p.toLowerCase().includes(q) || p.k.includes(q) || p.g.includes(q))) return;
+      const hits = p.hits.filter(s => xMine(s.it)), open = X.open.has('p' + i);
+      if (!hits.length) return;
+      if (p.g !== last) { h += `<div class="sec-title"><span>${esc(p.g)}</span></div>`; last = p.g; }
+      h += `<div class="xp card"><div class="xp-h"><b>${esc(p.p)}</b><span class="xn">${hits.length}문장</span></div>
+        <div class="xk">${esc(p.k)}</div><div class="xtip">💡 ${esc(p.tip)}</div>
+        ${spread(hits, open ? 8 : 2).map((s, j) => xSent(s, p.re, `xp-${i}-${j}`)).join('')}
+        ${hits.length > 2 ? `<button class="link xmore" data-act="xOpen" data-v="p${i}">${open ? '접기' : `예문 더 보기 (${Math.min(hits.length, 8) - 2})`}</button>` : ''}</div>`;
+    });
+    return h || `<div class="empty"><div class="e">🔍</div>찾는 패턴이 없어요</div>`;
+  }
+  const list = EXPR.filter(x => x.cat === X.cat && x.its.some(xMine) && (!q || x.key.includes(q) || x.k.includes(q)));
+  if (!list.length) return `<div class="empty"><div class="e">🔍</div>찾는 표현이 없어요</div>`;
+  return `<div class="xrows card">${list.map(x => { const i = EXPR.indexOf(x), open = X.open.has('e' + i), n = x.its.filter(xMine).length;
+    return `<div class="xr${open ? ' open' : ''}"><button class="xr-h" data-act="xOpen" data-v="e${i}"><span class="xe">${esc(x.e)}<small>${esc(x.k)}</small></span>${n > 1 ? `<span class="xn">${n}곳</span>` : ''}${I.chev}</button>
+      ${open ? `<div class="xr-b"><div class="xr-say"><button class="say" data-act="speakWord" data-speak="xw-${i}" data-text="${esc(x.e.replace(/~/g, '').replace(/\(.*?\)/g, ''))}" aria-label="발음 듣기">${I.play}</button><span class="small">표현 발음 듣기</span></div>${xExamples(x, i)}</div>` : ''}</div>`; }).join('')}</div>`;
+}
+function xCount(cat) { return cat === 'pattern' ? patterns().filter(p => p.hits.some(s => xMine(s.it))).length : EXPR.filter(x => x.cat === cat && x.its.some(xMine)).length; }
+function renderExpr(cat) {
+  setHeader('📚 표현', false);
+  if (cat && XCATS.some(c => c[0] === cat)) X.cat = cat;
+  const mine = S.onlyMine && S.mySurvey.length > 0;
+  view.innerHTML = `<div class="fade">
+    <div class="tdesc">예시답변에 나온 표현을 종류별로 모았어요. <b>패턴</b>은 처음 보는 질문에도 바로 문장을 시작할 수 있는 틀이에요. 표현을 누르면 실제 답변 속 예문과 녹음이 나와요.${mine ? ' 지금은 <b>내 서베이</b> 답변만 보여요.' : ''}</div>
+    <a class="pcard" href="#/cards"><span class="ic">🃏</span><span class="tx"><b>표현 카드로 외우기</b>
+      <small>답변 속 표현 ${VOC.length}개를 카드로 넘기며 외우기${S.vhard.length ? ` · 모르는 표현 ${S.vhard.length}개` : ''}</small></span></a>
+    <div class="filters" role="tablist" aria-label="표현 종류">${XCATS.map(([k, l]) => `<a role="tab" href="#/expr/${k}" class="xtab${X.cat === k ? ' on' : ''}" aria-selected="${X.cat === k}">${l} <small>${xCount(k)}</small></a>`).join('')}</div>
+    <div class="search">${I.search}<input id="xq" type="search" placeholder="${X.cat === 'pattern' ? '패턴 검색 (예: used to, 비교)' : '표현·뜻 검색 (예: pick up, 자랑)'}" autocomplete="off" enterkeyhint="search"></div>
+    <div id="xl">${xList()}</div></div>`;
+  const inp = $('#xq'); inp.value = X.q;
+  inp.addEventListener('input', () => { X.q = inp.value; $('#xl').innerHTML = xList(); markPlaying(); });
+}
+// 예문 한 문장만 재생: 남성 녹음이면 문단 mp3를 sent.js 경계 시간으로 잘라서, 아니면 기기 음성으로
+function sayClip(text, key, it, k) {
+  if (speakKey === key) { stopSpeak(); return; }
+  const head = text.slice(0, 30);
+  const seg = useRec() && shSentences(it).find(s => s.k === k && s.h && s.text.includes(head));
+  if (!seg) return speak(text, key);
+  stopSpeak(); speakKey = key; markPlaying();
+  const token = speakToken, src = 'audio/' + seg.h + '.mp3';
+  if (!aud) aud = new Audio();
+  const fail = () => { if (token === speakToken) { speakKey = null; deviceSpeak(text, key); } };
+  const watch = () => {
+    if (token !== speakToken) return;
+    if (aud.ended || (seg.t1 != null && aud.currentTime >= seg.t1 - 0.04)) { aud.pause(); speakKey = null; markPlaying(); return; }
+    requestAnimationFrame(watch);
+  };
+  const start = () => { if (token !== speakToken) return; aud.currentTime = seg.t0; aud.playbackRate = S.rate; aud.play().then(watch).catch(fail); };
+  aud.onended = null; aud.onerror = fail;
+  if (aud.getAttribute('src') === src && aud.readyState >= 1) start();
+  else { aud.onloadedmetadata = () => { aud.onloadedmetadata = null; start(); }; aud.src = src; aud.load(); }
+}
+
 function renderTips() {
   setHeader('💡 AL 공략', false);
   view.innerHTML = `<div class="fade">
@@ -966,7 +1079,7 @@ function setHeader(title, back) {
 
 /* ---------- router ---------- */
 function go(h) { location.hash = h; }
-const NAV = { t: 'home', pick: 'home', mock: 'practice', shadow: 'practice', cards: 'practice', hard: 'practice', me: 'practice', stories: 'practice' };
+const NAV = { t: 'home', pick: 'home', mock: 'practice', shadow: 'practice', cards: 'expr', hard: 'practice', me: 'practice', stories: 'practice' };
 function route() {
   stopSpeak(); shStop(); clearInterval(mTimer);
   const parts = (location.hash || '#/').slice(2).split('/');
@@ -980,6 +1093,7 @@ function route() {
   else if (parts[0] === 'mock') renderMock();
   else if (parts[0] === 'shadow') renderShadow(parts[1]);
   else if (parts[0] === 'cards') renderCards();
+  else if (parts[0] === 'expr') renderExpr(parts[1]);
   else if (parts[0] === 'pick') renderPick();
   else if (parts[0] === 'tips') renderTips();
   else if (parts[0] === 'me') renderMe();
@@ -1064,6 +1178,8 @@ document.addEventListener('click', e => {
     case 'mockNext': mockGo(1); break;
     case 'mockPrev': mockGo(-1); break;
     case 'mockSay': mockPlay(); break;
+    case 'xOpen': { const v = el.dataset.v; X.open.has(v) ? X.open.delete(v) : X.open.add(v); stopSpeak(); $('#xl').innerHTML = xList(); break; }
+    case 'xSay': sayClip(el.dataset.text, el.dataset.speak, byId(el.dataset.it), +el.dataset.k); break;
     case 'shToggle': shToggle(); break;
     case 'shStep': shJump(SH.i + +el.dataset.v); break;
     case 'shGo': shJump(+el.dataset.i); break;

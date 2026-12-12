@@ -277,6 +277,29 @@ input[type=range]{width:140px;accent-color:var(--pri)}
 .var .say svg{width:18px;height:18px}.var .say.playing{color:var(--pri);background:var(--pri-soft)}
 .var-open{display:flex;gap:10px;align-items:flex-start;margin-top:10px;font-size:15px;line-height:1.5}
 .var-open .lbl{font-size:11px;font-weight:800;color:var(--pri);margin-right:4px}
+/* expressions */
+.filters a.xtab{flex:none;display:flex;align-items:center;gap:5px;height:36px;padding:0 14px;border-radius:99px;border:1px solid var(--line);background:var(--card);font-size:14px;font-weight:600;color:var(--sub)}
+.filters a.xtab small{font-size:12px;opacity:.75;font-weight:600}
+.filters a.xtab.on{background:var(--text);color:var(--bg);border-color:var(--text)}
+.xp{padding:14px}
+.xp-h{display:flex;align-items:baseline;gap:8px}.xp-h b{flex:1;font-size:17px;letter-spacing:-.2px}
+.xn{flex:none;font-size:12px;font-weight:700;color:var(--pri);background:var(--pri-soft);border-radius:99px;padding:2px 8px}
+.xk{font-size:14.5px;color:var(--sub);margin-top:2px}
+.xtip{font-size:13.5px;line-height:1.5;margin:8px 0 4px;color:var(--text)}
+.xs{display:flex;gap:8px;align-items:flex-start;padding:8px 0;border-top:1px solid var(--line)}
+.xs p{margin:0;font-size:15px;line-height:1.55}
+.xs-src{display:inline-block;font-size:12px;color:var(--sub);margin-top:3px}
+.xs .say,.xr-say .say{width:40px;height:40px;margin:-6px 0 -6px -6px;border-radius:12px;display:grid;place-items:center;color:var(--sub);flex:none}
+.xs .say svg,.xr-say .say svg{width:18px;height:18px}
+.xs .say.playing,.xr-say .say.playing{color:var(--pri);background:var(--pri-soft)}
+.xmore{margin-top:6px;font-size:13.5px}
+.xrows{padding:0 14px}
+.xr{border-top:1px solid var(--line)}.xr:first-child{border-top:0}
+.xr-h{display:flex;align-items:center;gap:8px;width:100%;text-align:left;padding:11px 0;background:none;border:0;color:var(--text)}
+.xr-h .chev{width:18px;height:18px;color:var(--sub);flex:none;transition:transform .2s}.xr.open .xr-h .chev{transform:rotate(180deg)}
+.xe{flex:1;font-weight:650;font-size:15.5px}.xe small{display:block;font-weight:400;font-size:13.5px;color:var(--sub);margin-top:1px}
+.xr-b{padding:0 0 10px}
+.xr-say{display:flex;align-items:center;gap:8px;padding:2px 0 6px}
 /* shadowing */
 .sh-q{margin-top:12px}.sh-q .qtext{margin:4px 0 0}
 .sh-opts .row{gap:10px}.sh-opts label{flex:0 0 64px;font-size:14px}.sh-opts .seg button{height:30px;font-size:13px}
@@ -336,6 +359,7 @@ input[type=range]{width:140px;accent-color:var(--pri)}
   <div class="wrap">
     <a href="#/" data-nav="home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg>주제</a>
     <a href="#/practice" data-nav="practice"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.2" fill="currentColor"/></svg>연습</a>
+    <a href="#/expr" data-nav="expr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5z"/><path d="M4 20.5A2.5 2.5 0 0 0 6.5 23H20v-5M9 8h7M9 12h5"/></svg>표현</a>
     <a href="#/fav" data-nav="fav"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2.8 5.7 6.2.9-4.5 4.4 1.1 6.2L12 17.3 6.4 20.2l1.1-6.2L3 9.6l6.2-.9z"/></svg>즐겨찾기</a>
     <a href="#/tips" data-nav="tips"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/></svg>AL 공략</a>
     <a href="#/set" data-nav="set"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>설정</a>
@@ -346,6 +370,7 @@ input[type=range]{width:140px;accent-color:var(--pri)}
 <script src="audio.js"></script>
 <script src="sent.js"></script>
 <script src="variants.js"></script>
+<script src="expr.js"></script>
 <script src="app.js"></script>
 </body>
 </html>
