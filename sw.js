@@ -1,5 +1,5 @@
 // 앱 파일을 캐시해서 오프라인에서도 열리게 합니다. 내용을 고치면 VERSION을 올려주세요.
-const VERSION = 'opic-al-v43';
+const VERSION = 'opic-al-v44';
 const AUDIO_CACHE = 'opic-audio'; // 녹음 파일은 버전과 상관없이 계속 보관 (파일 이름이 문장 해시라 내용이 바뀌면 이름도 바뀜)
 const ASSETS = ['./', 'index.html', 'app.js', 'data.js', 'audio.js', 'sent.js', 'variants.js', 'expr.js', 'manifest.webmanifest',
   'icons/icon-192.png', 'icons/icon-512.png', 'icons/maskable-512.png', 'icons/apple-touch-icon.png'];

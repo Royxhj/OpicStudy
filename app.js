@@ -768,9 +768,13 @@ function shJump(i) {
 
 /* ---------- vocab cards ---------- */
 const VOC = ALL.flatMap(it => it.v.map(([e, k], j) => ({ id: it.id + '-v' + j, e, k, it })));
+// 원어민 표현 카드: 답변 표현과 같은 '모르는 표현' 목록을 씀 (id는 표현 글자로 고정)
+const NV = (window.NATIVE || []).map(([g, e, k, tip, ex, exk, re]) => ({ id: 'nat-' + e, e, k, g, tip, ex, exk, re: new RegExp(re, 'i'), nat: true }));
+const DECK = VOC.concat(NV);
 let C = null;
 function cardPool(f) {
-  if (f === 'hard') return VOC.filter(v => S.vhard.includes(v.id));
+  if (f === 'native') return NV;
+  if (f === 'hard') return DECK.filter(v => S.vhard.includes(v.id));
   if (f === 'fav') return VOC.filter(v => S.fav.includes(v.it.id));
   if (f === 'mine') return VOC.filter(v => v.it.topic.group !== '서베이' || !S.mySurvey.length || S.mySurvey.includes(v.it.topic.id));
   return VOC;
@@ -784,28 +788,34 @@ function exampleOf(v) {
   }
   return '';
 }
-function renderCards() {
+function natExample(v) {
+  const m = v.re.exec(v.ex);
+  return m ? esc(v.ex.slice(0, m.index)) + '<mark>' + esc(m[0]) + '</mark>' + esc(v.ex.slice(m.index + m[0].length)) : esc(v.ex);
+}
+function renderCards(f) {
   setHeader('🃏 표현 카드', true);
-  if (!C) C = { f: S.mySurvey.length ? 'mine' : 'all', order: shuffle(VOC.map((_, i) => i)), i: 0, flip: false };
-  const pool = cardPool(C.f);
-  const ids = C.order.map(i => VOC[i]).filter(v => pool.includes(v));
-  const filters = [['all', '전체'], ['mine', '내 서베이'], ['fav', '즐겨찾기'], ['hard', `모르는 표현 ${S.vhard.length}`]];
+  if (!C) C = { f: S.mySurvey.length ? 'mine' : 'all', order: shuffle(DECK.map((_, i) => i)), i: 0, flip: false };
+  if (f && f !== C.f && ['all', 'native', 'mine', 'fav', 'hard'].includes(f)) { C.f = f; C.i = 0; C.flip = false; }
+  const pool = new Set(cardPool(C.f));
+  const ids = C.order.map(i => DECK[i]).filter(v => pool.has(v));
+  const filters = [['all', '답변 표현'], ['native', `원어민 ${NV.length}`], ['mine', '내 서베이'], ['fav', '즐겨찾기'], ['hard', `모르는 표현 ${S.vhard.length}`]];
   let body;
   if (!ids.length) body = `<div class="empty"><div class="e">🃏</div><p>${C.f === 'hard' ? '모르는 표현으로 표시한 카드가 없어요.' : C.f === 'fav' ? '즐겨찾기한 답변이 없어요.' : '카드가 없어요.'}</p></div>`;
   else {
     if (C.i >= ids.length) C.i = 0;
     const v = ids[C.i], front = S.cardKo ? v.k : v.e, back = S.cardKo ? v.e : v.k, known = !S.vhard.includes(v.id);
-    body = `<div class="flash-meta"><span>${C.i + 1} / ${ids.length}</span><span>${esc(v.it.topic.icon + ' ' + v.it.topic.title)}</span></div>
+    const ex = v.nat ? `${natExample(v)}<br><small>${esc(v.exk)}</small>` : exampleOf(v);
+    body = `<div class="flash-meta"><span>${C.i + 1} / ${ids.length}</span><span>${esc(v.nat ? '🗣️ 원어민 · ' + v.g : v.it.topic.icon + ' ' + v.it.topic.title)}</span></div>
       <button class="flash${C.flip ? ' flipped' : ''}" data-act="flip" aria-label="카드 뒤집기">
         <span class="front">${esc(front)}</span>
-        ${C.flip ? `<span class="back">${esc(back)}</span>${exampleOf(v) ? `<span class="exs">${exampleOf(v)}</span>` : ''}` : '<span class="tap">탭해서 뜻 보기</span>'}
+        ${C.flip ? `<span class="back">${esc(back)}</span>${v.nat ? `<span class="exs">💡 ${esc(v.tip)}</span>` : ''}${ex ? `<span class="exs">${ex}</span>` : ''}` : '<span class="tap">탭해서 뜻 보기</span>'}
       </button>
       <div class="flash-btns">
         <button class="btn ghost" data-act="cardNo">${known ? '모르겠어요' : '아직 몰라요'}</button>
-        <button class="say big" data-act="speakWord" data-speak="card-${v.id}" data-text="${esc(v.e.replace(/~/g, '').replace(/\(.*?\)/g, ''))}" aria-label="발음 듣기">${I.play}</button>
+        <button class="say big" data-act="speakWord" data-speak="card-${v.id}" data-text="${esc(v.nat ? v.ex : v.e.replace(/~/g, '').replace(/\(.*?\)/g, ''))}" aria-label="${v.nat ? '예문 듣기' : '발음 듣기'}">${I.play}</button>
         <button class="btn" data-act="cardYes">알아요 →</button>
       </div>
-      <a class="link center" href="#/t/${v.it.topic.id}/${v.it.n}">이 표현이 나온 답변 보기</a>`;
+      ${v.nat ? `<a class="link center" href="#/expr/native">원어민 표현 목록 보기</a>` : `<a class="link center" href="#/t/${v.it.topic.id}/${v.it.n}">이 표현이 나온 답변 보기</a>`}`;
   }
   view.innerHTML = `<div class="fade">
     <div class="filters">${filters.map(([k, l]) => `<button data-act="cardF" data-v="${k}" class="${C.f === k ? 'on' : ''}">${l}</button>`).join('')}</div>
@@ -929,8 +939,8 @@ function renderExpr(cat) {
   const mine = S.onlyMine && S.mySurvey.length > 0;
   view.innerHTML = `<div class="fade">
     <div class="tdesc">예시답변에 나온 표현을 종류별로 모았어요. <b>패턴</b>은 처음 보는 질문에도 바로 문장을 시작할 수 있는 틀이고, <b>원어민</b>은 원어민이 말할 때 자주 쓰는 구어 표현이에요. 표현을 누르면 실제 답변 속 예문과 녹음이 나와요.${mine ? ' 지금은 <b>내 서베이</b> 답변만 보여요.' : ''}</div>
-    <a class="pcard" href="#/cards"><span class="ic">🃏</span><span class="tx"><b>표현 카드로 외우기</b>
-      <small>답변 속 표현 ${VOC.length}개를 카드로 넘기며 외우기${S.vhard.length ? ` · 모르는 표현 ${S.vhard.length}개` : ''}</small></span></a>
+    <a class="pcard" href="#/cards${X.cat === 'native' ? '/native' : ''}"><span class="ic">🃏</span><span class="tx"><b>${X.cat === 'native' ? '원어민 표현 카드로 외우기' : '표현 카드로 외우기'}</b>
+      <small>${X.cat === 'native' ? `원어민 표현 ${NV.length}개를 예문 녹음과 함께 카드로 외우기` : `답변 속 표현 ${VOC.length}개를 카드로 넘기며 외우기`}${S.vhard.length ? ` · 모르는 표현 ${S.vhard.length}개` : ''}</small></span></a>
     <div class="filters" role="tablist" aria-label="표현 종류">${XCATS.map(([k, l]) => `<a role="tab" href="#/expr/${k}" class="xtab${X.cat === k ? ' on' : ''}" aria-selected="${X.cat === k}">${l} <small>${xCount(k)}</small></a>`).join('')}</div>
     <div class="search">${I.search}<input id="xq" type="search" placeholder="${X.cat === 'pattern' ? '패턴 검색 (예: used to, 비교)' : X.cat === 'native' ? '표현·뜻 검색 (예: I mean, 마무리)' : '표현·뜻 검색 (예: pick up, 자랑)'}" autocomplete="off" enterkeyhint="search"></div>
     <div id="xl">${xList()}</div></div>`;
@@ -1122,7 +1132,7 @@ function route() {
   else if (parts[0] === 'practice') renderPractice();
   else if (parts[0] === 'mock') renderMock();
   else if (parts[0] === 'shadow') renderShadow(parts[1]);
-  else if (parts[0] === 'cards') renderCards();
+  else if (parts[0] === 'cards') renderCards(parts[1]);
   else if (parts[0] === 'expr') renderExpr(parts[1]);
   else if (parts[0] === 'pick') renderPick();
   else if (parts[0] === 'tips') renderTips();
