@@ -383,19 +383,23 @@ function renderResults() {
   const s = lastQuery.trim().toLowerCase(), box = $('#results'), cats = $('#cats');
   if (!s) { box.innerHTML = ''; cats.hidden = false; return; }
   cats.hidden = true;
+  // 내 서베이만 보기 중이면 고르지 않은 서베이는 빼고, 몇 개를 뺐는지 알려줌
+  let hidden = 0;
   const hits = ALL.map(it => {
     const v = it.v.find(([e, k]) => e.toLowerCase().includes(s) || k.includes(s));
     const p = it.p.find(p => p[1].toLowerCase().includes(s) || p[2].includes(s));
     const qm = it.q.toLowerCase().includes(s) || it.qk.includes(s);
     if (!v && !p && !qm) return null;
+    if (hiddenSurvey(it.topic)) { hidden++; return null; }
     let snip = '';
     if (v) snip = '📌 ' + v[0] + ' — ' + v[1];
     else if (p) { const src = p[1].toLowerCase().includes(s) ? p[1] : p[2]; const i = src.toLowerCase().indexOf(s); snip = (i > 30 ? '…' : '') + src.slice(Math.max(0, i - 30), i + 60) + '…'; }
     return `<a class="result" href="#/t/${it.topic.id}/${it.n}"><div class="rt">${it.topic.icon} ${esc(it.topic.title)} · ${esc(it.t)}</div>
       <div class="rq">${hlQuery(it.q, s)}</div>${snip ? `<div class="rs">${hlQuery(snip, s)}</div>` : ''}</a>`;
   }).filter(Boolean);
-  box.innerHTML = hits.length ? `<div class="sec-title"><span>검색 결과 ${hits.length}개</span></div>` + hits.join('')
-    : `<div class="empty"><div class="e">🔍</div>검색 결과가 없어요</div>`;
+  const more = hidden ? `<button class="sec-act" data-act="onlyMine">다른 서베이에 ${hidden}개 더 →</button>` : '';
+  box.innerHTML = hits.length ? `<div class="sec-title"><span>검색 결과 ${hits.length}개</span>${more}</div>` + hits.join('')
+    : `<div class="empty"><div class="e">🔍</div>검색 결과가 없어요${more ? `<p>${more}</p>` : ''}</div>`;
 }
 
 function renderTopic(id, n) {
@@ -761,7 +765,7 @@ let C = null;
 function cardPool(f) {
   if (f === 'hard') return VOC.filter(v => S.vhard.includes(v.id));
   if (f === 'fav') return VOC.filter(v => S.fav.includes(v.it.id));
-  if (f === 'mine') return VOC.filter(v => v.it.topic.group !== '서베이' || S.mySurvey.includes(v.it.topic.id));
+  if (f === 'mine') return VOC.filter(v => v.it.topic.group !== '서베이' || !S.mySurvey.length || S.mySurvey.includes(v.it.topic.id));
   return VOC;
 }
 function exampleOf(v) {
@@ -775,7 +779,7 @@ function exampleOf(v) {
 }
 function renderCards() {
   setHeader('🃏 표현 카드', true);
-  if (!C) C = { f: 'all', order: shuffle(VOC.map((_, i) => i)), i: 0, flip: false };
+  if (!C) C = { f: S.mySurvey.length ? 'mine' : 'all', order: shuffle(VOC.map((_, i) => i)), i: 0, flip: false };
   const pool = cardPool(C.f);
   const ids = C.order.map(i => VOC[i]).filter(v => pool.includes(v));
   const filters = [['all', '전체'], ['mine', '내 서베이'], ['fav', '즐겨찾기'], ['hard', `모르는 표현 ${S.vhard.length}`]];
