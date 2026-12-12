@@ -855,7 +855,8 @@ const EXPR = (() => {
 })();
 let PAT = null, NAT = null; // 패턴별 예문은 처음 열 때 한 번만 찾음
 function natives() {
-  if (!NAT) NAT = NATIVE.map(([g, e, k, tip, ex, exk, re]) => { const r = new RegExp(re, 'i'); return { g, e, k, tip, ex, exk, re: r, hits: SENTS.filter(s => r.test(s.text)) }; });
+  const order = [...new Set(NATIVE.map(x => x[0]))]; // 같은 묶음은 한곳에 모음
+  if (!NAT) NAT = [...NATIVE].sort((x, y) => order.indexOf(x[0]) - order.indexOf(y[0])).map(([g, e, k, tip, ex, exk, re]) => { const r = new RegExp(re, 'i'); return { g, e, k, tip, ex, exk, re: r, hits: SENTS.filter(s => r.test(s.text)) }; });
   return NAT;
 }
 function patterns() {
