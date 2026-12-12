@@ -88,7 +88,7 @@ beach: [
 ],
 cook: [
   ["Tell me about a cooking mistake or problem you had.", '요리하다 실수하거나 문제가 생긴 경험을 말해주세요.', 2, '부모님 결혼기념일 갈비찜 태운 이야기. 불을 올린 실수를 중심으로.', "The biggest cooking disaster I've had was when I tried to make a whole Korean feast for my parents."],
-  ["Who do you usually cook for?", '보통 누구를 위해 요리하나요?', 1, '일요일 밀프렙을 "가족 일주일 반찬"으로. 아이들 반응을 넣어요.', "I mostly cook for my family, especially on Sunday afternoons."],
+  ["Who do you usually cook for?", '보통 누구를 위해 요리하나요?', 1, '토요일 밀프렙을 "가족 일주일 반찬"으로. 아이들 반응을 넣어요.', "I mostly cook for my family, especially on Saturday evenings."],
   ["Describe your kitchen and the cooking tools you use.", '주방과 사용하는 조리 도구를 묘사해 주세요.', 'home-0', '집 묘사의 오픈 키친 부분을 확대. 가스레인지, 밥솥, 큰 프라이팬 등.', "Our kitchen is small but open, and I only use the basics, a gas stove, a rice cooker, and one big frying pan."],
   ["Tell me about the most recent meal you cooked.", '가장 최근에 만든 요리를 말해주세요.', 0, '김치볶음밥 만드는 순서를 "지난 주말에 만든 과정"으로 과거형.', "The last thing I cooked was my signature kimchi fried rice, just this past weekend."]
 ],
