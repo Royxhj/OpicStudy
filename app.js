@@ -769,7 +769,9 @@ function shJump(i) {
 /* ---------- vocab cards ---------- */
 const VOC = ALL.flatMap(it => it.v.map(([e, k], j) => ({ id: it.id + '-v' + j, e, k, it })));
 // 원어민 표현 카드: 답변 표현과 같은 '모르는 표현' 목록을 씀 (id는 표현 글자로 고정)
-const NV = (window.NATIVE || []).map(([g, e, k, tip, ex, exk, re]) => ({ id: 'nat-' + e, e, k, g, tip, ex, exk, re: new RegExp(re, 'i'), nat: true }));
+const NV = (window.NATIVE || []).map(([g, e, k, tip, ex, exk, re, use]) => ({ id: 'nat-' + e, e, k, g, tip, ex, exk, use, re: new RegExp(re, 'i'), nat: true }));
+// 드라마 구어체의 시험 사용 여부 배지
+const useTag = u => u === 'ok' ? '<span class="use ok">시험 OK</span>' : u === 'casual' ? '<span class="use casual">일상 대화용</span>' : '';
 const DECK = VOC.concat(NV);
 let C = null;
 function cardPool(f) {
@@ -805,7 +807,7 @@ function renderCards(f) {
     if (C.i >= ids.length) C.i = 0;
     const v = ids[C.i], front = S.cardKo ? v.k : v.e, back = S.cardKo ? v.e : v.k, known = !S.vhard.includes(v.id);
     const ex = v.nat ? `${natExample(v)}<br><small>${esc(v.exk)}</small>` : exampleOf(v);
-    body = `<div class="flash-meta"><span>${C.i + 1} / ${ids.length}</span><span>${esc(v.nat ? '🗣️ 원어민 · ' + v.g : v.it.topic.icon + ' ' + v.it.topic.title)}</span></div>
+    body = `<div class="flash-meta"><span>${C.i + 1} / ${ids.length}</span><span>${esc(v.nat ? '🗣️ 원어민 · ' + v.g : v.it.topic.icon + ' ' + v.it.topic.title)}${v.nat ? useTag(v.use) : ''}</span></div>
       <button class="flash${C.flip ? ' flipped' : ''}" data-act="flip" aria-label="카드 뒤집기">
         <span class="front">${esc(front)}</span>
         ${C.flip ? `<span class="back">${esc(back)}</span>${v.nat ? `<span class="exs">💡 ${esc(v.tip)}</span>` : ''}${ex ? `<span class="exs">${ex}</span>` : ''}` : '<span class="tap">탭해서 뜻 보기</span>'}
@@ -866,7 +868,7 @@ const EXPR = (() => {
 let PAT = null, NAT = null; // 패턴별 예문은 처음 열 때 한 번만 찾음
 function natives() {
   const order = [...new Set(NATIVE.map(x => x[0]))]; // 같은 묶음은 한곳에 모음
-  if (!NAT) NAT = [...NATIVE].sort((x, y) => order.indexOf(x[0]) - order.indexOf(y[0])).map(([g, e, k, tip, ex, exk, re]) => { const r = new RegExp(re, 'i'); return { g, e, k, tip, ex, exk, re: r, hits: SENTS.filter(s => r.test(s.text)) }; });
+  if (!NAT) NAT = [...NATIVE].sort((x, y) => order.indexOf(x[0]) - order.indexOf(y[0])).map(([g, e, k, tip, ex, exk, re, use]) => { const r = new RegExp(re, 'i'); return { g, e, k, tip, ex, exk, use, re: r, hits: SENTS.filter(s => r.test(s.text)) }; });
   return NAT;
 }
 function patterns() {
@@ -913,11 +915,11 @@ function xList() {
   if (X.cat === 'native') {
     let last = '', h = '';
     natives().forEach((n, i) => {
-      if (q && !(n.e.toLowerCase().includes(q) || n.k.includes(q) || n.g.includes(q) || n.ex.toLowerCase().includes(q))) return;
+      if (q && !(n.e.toLowerCase().includes(q) || n.k.includes(q) || n.g.includes(q) || (q.includes('시험') && n.use === 'ok') || (q.includes('일상') && n.use === 'casual') || n.ex.toLowerCase().includes(q))) return;
       const hits = n.hits.filter(s => xMine(s.it)), open = X.open.has('n' + i), m = n.re.exec(n.ex);
       const ex = m ? esc(n.ex.slice(0, m.index)) + '<mark>' + esc(m[0]) + '</mark>' + esc(n.ex.slice(m.index + m[0].length)) : esc(n.ex);
       if (n.g !== last) { h += `<div class="sec-title"><span>${esc(n.g)}</span></div>`; last = n.g; }
-      h += `<div class="xp card"><div class="xp-h"><b>${esc(n.e)}</b>${hits.length ? `<span class="xn">답변 ${hits.length}곳</span>` : ''}</div>
+      h += `<div class="xp card"><div class="xp-h"><b>${esc(n.e)}</b>${useTag(n.use)}${hits.length ? `<span class="xn">답변 ${hits.length}곳</span>` : ''}</div>
         <div class="xk">${esc(n.k)}</div><div class="xtip">💡 ${esc(n.tip)}</div>
         <div class="xs"><button class="say" data-act="speakWord" data-speak="xn-${i}" data-text="${esc(n.ex)}" aria-label="예문 듣기">${I.play}</button>
           <div><p>${ex}</p><p class="small">${esc(n.exk)}</p></div></div>
@@ -942,7 +944,7 @@ function renderExpr(cat) {
     <a class="pcard" href="#/cards${X.cat === 'native' ? '/native' : ''}"><span class="ic">🃏</span><span class="tx"><b>${X.cat === 'native' ? '원어민 표현 카드로 외우기' : '표현 카드로 외우기'}</b>
       <small>${X.cat === 'native' ? `원어민 표현 ${NV.length}개를 예문 녹음과 함께 카드로 외우기` : `답변 속 표현 ${VOC.length}개를 카드로 넘기며 외우기`}${S.vhard.length ? ` · 모르는 표현 ${S.vhard.length}개` : ''}</small></span></a>
     <div class="filters" role="tablist" aria-label="표현 종류">${XCATS.map(([k, l]) => `<a role="tab" href="#/expr/${k}" class="xtab${X.cat === k ? ' on' : ''}" aria-selected="${X.cat === k}">${l} <small>${xCount(k)}</small></a>`).join('')}</div>
-    <div class="search">${I.search}<input id="xq" type="search" placeholder="${X.cat === 'pattern' ? '패턴 검색 (예: used to, 비교)' : X.cat === 'native' ? '표현·뜻 검색 (예: I mean, 마무리)' : '표현·뜻 검색 (예: pick up, 자랑)'}" autocomplete="off" enterkeyhint="search"></div>
+    <div class="search">${I.search}<input id="xq" type="search" placeholder="${X.cat === 'pattern' ? '패턴 검색 (예: used to, 비교)' : X.cat === 'native' ? '표현·뜻 검색 (예: I mean, 드라마, 시험)' : '표현·뜻 검색 (예: pick up, 자랑)'}" autocomplete="off" enterkeyhint="search"></div>
     <div id="xl">${xList()}</div></div>`;
   const inp = $('#xq'); inp.value = X.q;
   inp.addEventListener('input', () => { X.q = inp.value; $('#xl').innerHTML = xList(); markPlaying(); });
