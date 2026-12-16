@@ -1,7 +1,7 @@
 // 앱 파일을 캐시해서 오프라인에서도 열리게 합니다. 내용을 고치면 VERSION을 올려주세요.
-const VERSION = 'opic-al-v48';
+const VERSION = 'opic-al-v49';
 const AUDIO_CACHE = 'opic-audio'; // 녹음 파일은 버전과 상관없이 계속 보관 (파일 이름이 문장 해시라 내용이 바뀌면 이름도 바뀜)
-const ASSETS = ['./', 'index.html', 'app.js', 'data.js', 'audio.js', 'sent.js', 'variants.js', 'expr.js', 'manifest.webmanifest',
+const ASSETS = ['./', 'index.html', 'app.js', 'data.js', 'audio.js', 'audio-ko.js', 'sent.js', 'variants.js', 'expr.js', 'manifest.webmanifest',
   'icons/icon-192.png', 'icons/icon-512.png', 'icons/maskable-512.png', 'icons/apple-touch-icon.png'];
 
 // 설치 때 브라우저 HTTP 캐시의 옛 파일을 넣지 않도록 cache: 'reload'로 받음
@@ -28,7 +28,7 @@ self.addEventListener('activate', e => {
 self.addEventListener('fetch', e => {
   if (e.request.method !== 'GET' || new URL(e.request.url).origin !== location.origin) return;
   // 녹음: 처음 들을 때 받아서 저장, 다음부터는 저장본 (오디오의 Range 요청 대신 파일 전체를 받아 저장)
-  if (new URL(e.request.url).pathname.includes('/audio/')) {
+  if (/\/audio(-ko)?\//.test(new URL(e.request.url).pathname)) { // 영어 녹음 audio/, 한국어 뜻 audio-ko/
     e.respondWith(caches.open(AUDIO_CACHE).then(async cache => {
       const url = e.request.url.split('?')[0], hit = await cache.match(url);
       if (hit) return hit;

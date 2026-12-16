@@ -1,9 +1,10 @@
-# texts.json의 문장을 edge-tts 남성 신경망 음성으로 mp3로 만듦. 이미 있는 파일은 건너뜀
+# texts.json의 문장을 edge-tts 신경망 음성으로 mp3로 만듦. 이미 있는 파일은 건너뜀
+# 사용: python tools/tts-gen.py <texts.json> <폴더> [음성]  (음성 기본값: 영어 남성 Andrew)
 import asyncio, json, os, sys
 import edge_tts
-VOICE = 'en-US-AndrewNeural'
 texts, out = json.load(open(sys.argv[1], encoding='utf-8')), sys.argv[2]
-limit = int(sys.argv[3]) if len(sys.argv) > 3 else len(texts)
+VOICE = sys.argv[3] if len(sys.argv) > 3 else 'en-US-AndrewNeural'
+limit = len(texts)
 os.makedirs(out, exist_ok=True)
 sem = asyncio.Semaphore(8)
 done = fail = 0

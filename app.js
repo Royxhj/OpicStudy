@@ -3,7 +3,8 @@
 const KEY = 'opic-al-66-v1';
 const S = Object.assign({
   fav: [], done: [], hard: [], vhard: [], mySurvey: [], onlyMine: true, last: null, filter: 'all',
-  lang: 'both', hide: false, kw: false, rate: 0.95, theme: 'auto', voice: '', gender: '', pitch: null, mockVoice: true, mockReal: true, mockAutoRec: true, shRep: 1, shGap: 1.5, shHide: false, cardKo: false
+  lang: 'both', hide: false, kw: false, rate: 0.95, theme: 'auto', voice: '', gender: '', pitch: null, mockVoice: true, mockReal: true, mockAutoRec: true, shRep: 1, shGap: 1.5, shHide: false, cardKo: false,
+  lsSrc: 'mine', lsKo: true, lsTwice: false, lsGap: 2, lsShuf: false, lsSeed: 1, lsPos: {}
 }, JSON.parse(localStorage.getItem(KEY) || '{}'));
 const save = () => localStorage.setItem(KEY, JSON.stringify(S));
 // 돌발 주제를 주제별로 나누면서 바뀐 ID로 기존 즐겨찾기·외움 기록을 옮김
@@ -229,6 +230,7 @@ function stopSpeak() { speakToken++; speakKey = null; speakEnd = null; if ('spee
 // parts: 전체 듣기처럼 여러 문단을 이어 읽을 때 문단별 녹음을 차례로 재생
 function speak(text, key, parts, onEnd) {
   if (speakKey === key) { stopSpeak(); return; }
+  lsHalt();
   stopSpeak(); speakEnd = onEnd || null;
   const token = speakToken, done = () => { if (token === speakToken) { speakKey = null; markPlaying(); speakFinished(); } };
   const keys = (parts || [text]).map(audioKey);
@@ -462,6 +464,8 @@ function renderPractice() {
       <small>6-6 구성 15문항을 무작위로 · 타이머와 녹음으로 실전처럼${myN ? ` · 내 서베이 ${myN}개 기준` : ''}</small></span></a>
     <a class="pcard" href="#/shadow"><span class="ic">🗣️</span><span class="tx"><b>쉐도잉</b>
       <small>예시답변을 한 문장씩 듣고 바로 따라 말하기 · 외운 티 안 나는 억양과 속도 연습</small></span></a>
+    <a class="pcard" href="#/listen"><span class="ic">🎧</span><span class="tx"><b>이어 듣기</b>
+      <small>영어 → 한국어 뜻을 끝없이 반복 · 이어폰 꽂고 지하철·회사에서 틀어 두기</small></span></a>
     <a class="pcard" href="#/hard"><span class="ic">🤔</span><span class="tx"><b>헷갈리는 답변</b>
       <small>${S.hard.length ? `${S.hard.length}개 모아서 다시 보기` : '답변에서 "헷갈림"을 눌러두면 여기 모여요'}</small></span></a>
     <a class="pcard" href="#/stories"><span class="ic">🧩</span><span class="tx"><b>스토리 재활용 지도</b>
@@ -602,6 +606,7 @@ function mockGo(d) {
 /* recording */
 let rec = null;
 async function toggleRec() {
+  lsHalt();
   if (rec) { rec.stop(); return; }
   if (!navigator.mediaDevices?.getUserMedia || !window.MediaRecorder) { toast('이 브라우저는 녹음을 지원하지 않아요'); return; }
   const idx = M.i;
@@ -663,7 +668,7 @@ function shStop() {
 function shSet(phase) { if (SH) { SH.phase = phase; shUpdate(); } }
 // 한 문장 재생 → 따라 말할 시간 → 반복 또는 다음 문장
 function shPlay() {
-  shStop();
+  shStop(); lsHalt();
   const token = SH.token, s = SH.list[SH.i];
   stopSpeak();
   const after = secs => {
@@ -764,6 +769,145 @@ function shJump(i) {
   if (!SH) return;
   SH.i = Math.max(0, Math.min(SH.list.length - 1, i)); SH.rep = 1;
   shPlay();
+}
+
+/* ---------- 이어 듣기: 영어 → 한국어 뜻 → (영어 한 번 더)를 끝없이 반복 · 이어폰·화면 꺼짐용 ---------- */
+// 한 개의 <audio>로 녹음 파일을 차례로 바꿔 틀고, 쉬는 시간도 무음 mp3로 채움 → 화면이 꺼져도 타이머 없이 다음으로 넘어감
+// 한국어 뜻 녹음은 audio-ko/ (tools/tts-collect-ko.js와 같은 규칙)
+const AUDIO_KO = new Set((window.AUDIO_KO || '').split(',').filter(Boolean));
+const natKo = (ko, exk) => { const m = ko.replace(/\(.*?\)/g, '').replace(/~/g, '').trim(); return exk.includes(m) ? exk : m + '. ' + exk; };
+const LS_SRC = [['mine', '내 시험 범위'], ['fav', '즐겨찾기'], ['hard', '헷갈리는 답변'], ['native', '원어민 표현'], ['nhard', '모르는 원어민 표현']];
+let LS = null, lsAud = null;
+function lsItems(src) {
+  if (src === 'native' || src === 'nhard') return (window.NATIVE || []).filter(x => src === 'native' || S.vhard.includes('nat-' + x[1]))
+    .map(x => ({ title: '🗣️ ' + x[0], href: '#/expr/native', units: [{ lbl: x[1], en: x[4], ko: natKo(x[2], x[5]) }] }));
+  const ids = src === 'fav' ? S.fav : src === 'hard' ? S.hard : null, mine = S.mySurvey.length ? S.mySurvey : SURVEY.map(t => t.id);
+  return SORTED.flatMap(t => t.view).filter(it => it.topic.id !== 'intro' && (ids ? ids.includes(it.id) : it.topic.group !== '서베이' || mine.includes(it.topic.id)))
+    .map(it => ({ title: it.topic.icon + ' ' + it.topic.title + ' · ' + it.t, href: '#/t/' + it.topic.id + '/' + it.n,
+      units: [{ lbl: '질문', en: it.q, ko: it.qk }].concat(it.p.map(p => ({ lbl: p[0], en: p[1], ko: p[2] }))) }));
+}
+function lsOrder(n, seed) { // 섞기: 저장된 seed로 늘 같은 순서 → 멈췄던 자리에서 이어 듣기
+  const a = [...Array(n).keys()]; let s = seed >>> 0 || 1;
+  for (let i = n - 1; i > 0; i--) { s = (Math.imul(s, 1664525) + 1013904223) >>> 0; const j = s % (i + 1); [a[i], a[j]] = [a[j], a[i]]; }
+  return a;
+}
+function lsBuild() {
+  const items = lsItems(S.lsSrc), order = S.lsShuf ? lsOrder(items.length, S.lsSeed) : items.map((_, i) => i);
+  const units = order.flatMap(i => items[i].units.map(u => ({ ...u, title: items[i].title, href: items[i].href })));
+  const was = LS || {};
+  LS = { units, items: items.length, i: Math.min(S.lsPos[S.lsSrc] || 0, Math.max(units.length - 1, 0)), step: 0, playing: false, kind: '', errs: 0, until: was.until || 0 };
+}
+function lsClips(u) {
+  const gap = n => Array(n).fill(['gap']);
+  return [['en', u.en]].concat(S.lsKo && u.ko ? gap(1).concat([['ko', u.ko]]) : [], S.lsTwice ? gap(1).concat([['en', u.en]]) : [], gap(S.lsGap));
+}
+function lsSavePos() { S.lsPos[S.lsSrc] = LS.i; save(); }
+function lsPlay(skipped = 0) {
+  if (!LS || !LS.units.length) return;
+  if (skipped > 50) { lsPause(); toast('녹음을 찾지 못했어요'); return; }
+  const u = LS.units[LS.i], clips = lsClips(u);
+  if (LS.step >= clips.length) { LS.step = 0; LS.i = (LS.i + 1) % LS.units.length; lsSavePos(); return lsPlay(skipped); }
+  if (LS.until && Date.now() >= LS.until) { LS.until = 0; lsPause(); toast('⏰ 타이머가 끝나서 멈췄어요'); return; }
+  const [kind, text] = clips[LS.step];
+  let src = 'audio-ko/gap.mp3';
+  if (kind !== 'gap') {
+    const k = audioKey(text);
+    if (!(kind === 'en' ? AUDIO : AUDIO_KO).has(k)) { LS.step++; return lsPlay(skipped + 1); }
+    src = (kind === 'en' ? 'audio/' : 'audio-ko/') + k + '.mp3';
+  }
+  if (!lsAud) {
+    lsAud = new Audio();
+    lsAud.onended = () => { if (LS && LS.playing) { LS.step++; lsPlay(); } };
+    lsAud.onplaying = () => { if (LS) LS.errs = 0; };
+    lsAud.onerror = () => {
+      if (!LS || !LS.playing) return;
+      if (++LS.errs >= 3) { lsPause(); toast('녹음을 못 불러왔어요 · 인터넷 연결을 확인해 주세요'); return; }
+      LS.step++; lsPlay();
+    };
+    lsMedia();
+  }
+  LS.playing = true; LS.mid = false; LS.kind = kind;
+  lsAud.src = src; lsAud.defaultPlaybackRate = lsAud.playbackRate = kind === 'en' ? S.rate : 1;
+  lsAud.play().catch(() => { if (LS && LS.playing && kind !== 'gap') { LS.playing = false; lsShow(); toast('▶를 눌러 시작해 주세요'); } });
+  if (kind !== 'gap' || LS.step === 0) lsShow();
+}
+function lsPause() { if (!LS) return; LS.mid = !!(lsAud && LS.playing && !lsAud.ended && lsAud.currentTime > 0); LS.playing = false; if (lsAud) lsAud.pause(); lsShow(); }
+function lsResume() {
+  if (!LS) lsBuild();
+  if (!LS.units.length) return;
+  stopSpeak(); shStop();
+  if (LS.mid && lsAud) { LS.mid = false; LS.playing = true; lsAud.play().catch(() => lsPlay()); lsShow(); return; } // 멈췄던 문장 중간부터
+  lsPlay();
+}
+function lsToggle() { if (LS && LS.playing) lsPause(); else lsResume(); }
+function lsRebuild() { const was = LS && LS.playing; if (LS) { LS.playing = false; if (lsAud) lsAud.pause(); } lsBuild(); renderListen(); if (was) lsPlay(); }
+// 다른 소리(답변 듣기·쉐도잉·녹음)를 틀면 이어 듣기는 멈춤
+function lsHalt() { if (LS && LS.playing) lsPause(); }
+function lsStep(d) {
+  if (!LS) lsBuild();
+  if (!LS.units.length) return;
+  LS.i = (LS.i + d + LS.units.length) % LS.units.length; LS.step = 0; LS.mid = false; lsSavePos();
+  if (LS.playing) lsPlay(); else lsShow();
+}
+function lsMedia() {
+  if (!('mediaSession' in navigator)) return;
+  const h = (a, f) => { try { navigator.mediaSession.setActionHandler(a, f); } catch (e) {} };
+  h('play', lsResume); h('pause', lsPause);
+  h('nexttrack', () => lsStep(1)); h('previoustrack', () => lsStep(-1));
+}
+function lsShow() {
+  if (!LS) return;
+  const u = LS.units[LS.i];
+  if (u && 'mediaSession' in navigator && window.MediaMetadata) {
+    navigator.mediaSession.metadata = new MediaMetadata({ title: u.en.length > 90 ? u.en.slice(0, 88) + '…' : u.en, artist: u.title + ' · ' + u.lbl, album: '🎧 OPIc 이어 듣기',
+      artwork: [{ src: 'icons/icon-512.png', sizes: '512x512', type: 'image/png' }] });
+    navigator.mediaSession.playbackState = LS.playing ? 'playing' : 'paused';
+  }
+  const pill = $('#lsPill'), here = (location.hash || '').startsWith('#/listen');
+  if (pill) pill.hidden = here || !LS.playing;
+  if (!here || !$('#ls')) return;
+  if (!u) return;
+  $('#lsT').innerHTML = `<a class="link" href="${u.href}">${esc(u.title)}</a> · ${esc(u.lbl)}`;
+  $('#lsEn').textContent = u.en; $('#lsKo').textContent = u.ko || '';
+  $('#lsEn').classList.toggle('on', LS.playing && LS.kind === 'en'); $('#lsKo').classList.toggle('on', LS.playing && LS.kind === 'ko');
+  $('#lsKo').hidden = !S.lsKo;
+  const left = LS.until ? Math.max(1, Math.ceil((LS.until - Date.now()) / 60000)) : 0;
+  $('#lsSt').textContent = LS.playing ? `🎧 재생 중${left ? ` · ${left}분 뒤 정지` : ''}` : '⏸ 멈춤 · ▶를 누르면 이어서 들려줘요';
+  $('#lsSt').className = 'sh-st ' + (LS.playing ? 'listen' : '');
+  $('#lsN').textContent = `${LS.i + 1} / ${LS.units.length}`;
+  $('#lsBar').style.width = (LS.i + 1) / LS.units.length * 100 + '%';
+  $('#lsPlay').innerHTML = LS.playing ? I.stop + '멈춤' : I.play + '재생';
+}
+function renderListen() {
+  setHeader('🎧 이어 듣기', true);
+  if (!LS || !LS.playing) lsBuild(); // 즐겨찾기·모르는 표현이 바뀌었을 수 있어 멈춰 있을 땐 목록을 새로 만듦
+  const seg = (key, opts) => `<div class="seg">${opts.map(([v, l]) => `<button class="${S[key] === v ? 'on' : ''}" data-act="lsOpt" data-k="${key}" data-v="${v}">${l}</button>`).join('')}</div>`;
+  const cnt = k => lsItems(k).length, tmin = LS.until ? Math.round((LS.until - Date.now()) / 60000) : 0;
+  const timer = [[0, '끄기'], [15, '15분'], [30, '30분'], [60, '1시간']];
+  const curT = LS.until ? timer.reduce((a, b) => Math.abs(b[0] - tmin) < Math.abs(a[0] - tmin) ? b : a)[0] : 0;
+  view.innerHTML = `<div class="fade" id="ls">
+    <div class="card"><p class="small hint" style="margin:0">이어폰을 꽂고 틀어 두면 <b>영어 → 한국어 뜻</b> 순서로 끝없이 반복해요. 화면을 꺼도 계속 나오고, 이어폰 버튼이나 잠금화면에서 멈추고 넘길 수 있어요.</p></div>
+    ${LS.units.length ? `<div class="card ls-now"><div class="small" id="lsT"></div><p id="lsEn" class="ls-en"></p><p id="lsKo" class="ls-ko"></p></div>
+    <p class="small hint center">${S.lsSrc === 'native' || S.lsSrc === 'nhard' ? '예문을 듣고 뜻을 들어요' : '질문부터 답변 끝까지 문단마다 영어 → 뜻'} · 영어 속도는 설정의 읽기 속도를 따라요</p>` : ''}
+    <div class="filters">${LS_SRC.map(([k, l]) => `<button data-act="lsSrc" data-v="${k}" class="${S.lsSrc === k ? 'on' : ''}">${l} ${cnt(k)}</button>`).join('')}</div>
+    <div class="card sh-opts">
+      <div class="row"><label>한국어 뜻</label>${seg('lsKo', [[true, '들려주기'], [false, '영어만']])}</div>
+      <div class="row"><label>영어 다시</label>${seg('lsTwice', [[false, '안 함'], [true, '한 번 더']])}</div>
+      <div class="row"><label>쉬는 시간</label>${seg('lsGap', [[1, '1초'], [2, '2초'], [3, '3초']])}</div>
+      <div class="row"><label>순서</label>${seg('lsShuf', [[false, '차례대로'], [true, '섞기']])}</div>
+      <div class="row"><label>타이머</label><div class="seg">${timer.map(([v, l]) => `<button class="${curT === v ? 'on' : ''}" data-act="lsTimer" data-v="${v}">${l}</button>`).join('')}</div></div>
+    </div>
+    ${LS.units.length ? `    <div class="sh-ctl">
+      <div class="sh-top"><span id="lsSt" class="sh-st"></span><span id="lsN" class="small"></span></div>
+      <div class="sh-bar"><i id="lsBar" style="background:var(--pri)"></i></div>
+      <div class="sh-btns">
+        <button class="btn ghost" data-act="lsStep" data-v="-1" aria-label="이전 문장">⏮</button>
+        <button class="btn" id="lsPlay" data-act="lsToggle"></button>
+        <button class="btn ghost" data-act="lsStep" data-v="1" aria-label="다음 문장">⏭</button>
+      </div></div>`
+    : `<div class="empty"><div class="e">🎧</div><p>${S.lsSrc === 'fav' ? '즐겨찾기한 답변이 없어요.' : S.lsSrc === 'hard' ? '헷갈림으로 표시한 답변이 없어요.' : '모르는 표현으로 표시한 원어민 표현이 없어요.'}</p></div>`}
+  </div>`;
+  lsShow();
 }
 
 /* ---------- vocab cards ---------- */
@@ -1121,7 +1265,7 @@ function setHeader(title, back) {
 
 /* ---------- router ---------- */
 function go(h) { location.hash = h; }
-const NAV = { t: 'home', pick: 'home', mock: 'practice', shadow: 'practice', cards: 'expr', hard: 'practice', me: 'practice', stories: 'practice' };
+const NAV = { t: 'home', pick: 'home', mock: 'practice', shadow: 'practice', listen: 'practice', cards: 'expr', hard: 'practice', me: 'practice', stories: 'practice' };
 function route() {
   stopSpeak(); shStop(); clearInterval(mTimer);
   const parts = (location.hash || '#/').slice(2).split('/');
@@ -1134,6 +1278,7 @@ function route() {
   else if (parts[0] === 'practice') renderPractice();
   else if (parts[0] === 'mock') renderMock();
   else if (parts[0] === 'shadow') renderShadow(parts[1]);
+  else if (parts[0] === 'listen') renderListen();
   else if (parts[0] === 'cards') renderCards(parts[1]);
   else if (parts[0] === 'expr') renderExpr(parts[1]);
   else if (parts[0] === 'pick') renderPick();
@@ -1143,6 +1288,7 @@ function route() {
   else if (parts[0] === 'set') renderSettings();
   else renderHome();
   if (!(parts[0] === 't' && parts[2] != null)) window.scrollTo(0, 0);
+  lsShow(); // 다른 화면에선 '이어 듣기 중' 표시
 }
 window.addEventListener('hashchange', route);
 let inAppNav = 0;
@@ -1223,6 +1369,13 @@ document.addEventListener('click', e => {
     case 'xOpen': { const v = el.dataset.v; X.open.has(v) ? X.open.delete(v) : X.open.add(v); stopSpeak(); $('#xl').innerHTML = xList(); break; }
     case 'xSay': sayClip(el.dataset.text, el.dataset.speak, byId(el.dataset.it), +el.dataset.k); break;
     case 'shToggle': shToggle(); break;
+    case 'lsToggle': lsToggle(); break;
+    case 'lsStep': lsStep(+el.dataset.v); break;
+    case 'lsSrc': S.lsSrc = el.dataset.v; save(); lsRebuild(); break;
+    case 'lsOpt': { const k = el.dataset.k, v = el.dataset.v; S[k] = v === 'true' ? true : v === 'false' ? false : +v;
+      if (k === 'lsShuf') { S.lsSeed = Date.now() % 1e9; S.lsPos = {}; }
+      save(); if (k === 'lsShuf') lsRebuild(); else renderListen(); break; }
+    case 'lsTimer': LS.until = +el.dataset.v ? Date.now() + el.dataset.v * 60000 : 0; renderListen(); break;
     case 'shStep': shJump(SH.i + +el.dataset.v); break;
     case 'shGo': shJump(+el.dataset.i); break;
     case 'shNext': shStop(); go('#/shadow'); break;

@@ -317,6 +317,10 @@ input[type=range]{width:140px;accent-color:var(--pri)}
 .sh-btns{display:grid;grid-template-columns:64px 1fr 64px;gap:8px}.sh-btns .btn{height:46px;font-size:16px;display:flex;align-items:center;justify-content:center;gap:6px}.sh-btns svg{width:18px;height:18px}
 .sh-more{display:flex;justify-content:space-between;margin-top:6px}
 .mock-nav{padding:8px 0 0}
+.ls-now{margin-bottom:6px}.ls-now p{margin:8px 0 0;padding:8px 10px;border-radius:10px;border:1.5px solid transparent;line-height:1.55}
+.ls-en{font-size:17px}.ls-ko{font-size:15px;color:var(--sub)}.ls-now p.on{border-color:var(--pri);background:var(--pri-soft);color:var(--text)}
+#ls{padding-bottom:170px}
+.ls-pill{position:fixed;right:12px;bottom:calc(var(--nav-h) + 10px + env(safe-area-inset-bottom));background:var(--pri);color:#fff;font-weight:700;font-size:13px;padding:8px 14px;border-radius:99px;box-shadow:0 4px 14px rgba(0,0,0,.2);z-index:6;text-decoration:none}
 .warn{color:var(--warn);font-weight:700}.okc{color:var(--ok);font-weight:700}
 /* cards */
 .flash-opts{display:flex;justify-content:space-between;align-items:center;margin:10px 2px;font-size:14px;color:var(--sub)}
@@ -366,9 +370,11 @@ input[type=range]{width:140px;accent-color:var(--pri)}
     <a href="#/set" data-nav="set"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>설정</a>
   </div>
 </nav>
+<a class="ls-pill" id="lsPill" href="#/listen" hidden>🎧 이어 듣기 중</a>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <script src="data.js"></script>
 <script src="audio.js"></script>
+<script src="audio-ko.js"></script>
 <script src="sent.js"></script>
 <script src="variants.js"></script>
 <script src="expr.js"></script>
