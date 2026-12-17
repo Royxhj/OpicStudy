@@ -878,6 +878,46 @@ function lsShow() {
   $('#lsBar').style.width = (LS.i + 1) / LS.units.length * 100 + '%';
   $('#lsPlay').innerHTML = LS.playing ? I.stop + '멈춤' : I.play + '재생';
 }
+// 이 범위 녹음 미리 받기: 영어·한국어 녹음과 무음을 오디오 저장소에 넣어 인터넷 없이도 이어 듣기
+const LD = { run: 0, done: 0, total: 0, fail: 0 };
+function lsUrls() {
+  const out = new Set(['audio-ko/gap.mp3']);
+  lsItems(S.lsSrc).forEach(x => x.units.forEach(u => {
+    const e = audioKey(u.en); if (AUDIO.has(e)) out.add('audio/' + e + '.mp3');
+    if (u.ko) { const k = audioKey(u.ko); if (AUDIO_KO.has(k)) out.add('audio-ko/' + k + '.mp3'); }
+  }));
+  return [...out].map(p => new URL(p, location.href).href);
+}
+async function lsCached() { return 'caches' in window ? new Set((await (await caches.open('opic-audio')).keys()).map(r => r.url)) : new Set(); }
+const lsMB = urls => Math.max(1, Math.round(urls.reduce((a, u) => a + (u.includes('/audio-ko/') ? 0.076 : 0.031), 0))); // 녹음 평균 크기 (한국어가 더 김)
+async function lsDlStat() {
+  const el = $('#lsDl'), btn = $('#lsDlBtn'); if (!el) return;
+  if (LD.run) { el.textContent = `받는 중… ${LD.done} / ${LD.total}${LD.fail ? ` · 실패 ${LD.fail}` : ''}`; btn.textContent = '중지'; btn.disabled = false; return; }
+  const urls = lsUrls(), have = await lsCached(), left = urls.filter(u => !have.has(u));
+  if (!$('#lsDl') || LD.run) return;
+  $('#lsDl').textContent = left.length ? `저장됨 ${urls.length - left.length} / ${urls.length} · 남은 녹음 약 ${lsMB(left)}MB` : `✅ 이 범위 녹음 ${urls.length}개를 다 받아 뒀어요 · 인터넷 없이 들을 수 있어요`;
+  $('#lsDlBtn').textContent = left.length ? (left.length < urls.length ? '이어 받기' : '미리 받기') : '받기 완료'; $('#lsDlBtn').disabled = !left.length;
+}
+async function lsDl() {
+  if (LD.run) { LD.run = 0; toast('받기를 멈췄어요 · 다시 누르면 이어 받아요'); return lsDlStat(); } // 받는 중에 다시 누르면 중지
+  if (!('caches' in window)) { toast('이 브라우저는 저장을 지원하지 않아요'); return; }
+  if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {}); // 공간이 부족해도 지우지 않게 요청
+  const cache = await caches.open('opic-audio'), have = await lsCached(), todo = lsUrls().filter(u => !have.has(u));
+  if (!todo.length) { toast('이미 다 받아뒀어요'); return lsDlStat(); }
+  const run = Date.now(); Object.assign(LD, { run, done: 0, total: todo.length, fail: 0 });
+  lsDlStat();
+  let i = 0;
+  const worker = async () => {
+    while (LD.run === run && i < todo.length) {
+      const url = todo[i++];
+      try { const res = await fetch(url); if (!res.ok) throw 0; await cache.put(url, res); LD.done++; } catch (e) { LD.fail++; }
+      if ((LD.done + LD.fail) % 10 === 0) lsDlStat();
+    }
+  };
+  await Promise.all(Array.from({ length: 6 }, worker));
+  if (LD.run === run) { LD.run = 0; toast(LD.fail ? `완료 · ${LD.fail}개는 못 받았어요 (다시 누르면 이어 받아요)` : `녹음 ${LD.done}개를 저장했어요 · 이제 인터넷 없이 들을 수 있어요`); }
+  lsDlStat();
+}
 function renderListen() {
   setHeader('🎧 이어 듣기', true);
   if (!LS || !LS.playing) lsBuild(); // 즐겨찾기·모르는 표현이 바뀌었을 수 있어 멈춰 있을 땐 목록을 새로 만듦
@@ -897,6 +937,8 @@ function renderListen() {
       <div class="row"><label>순서</label>${seg('lsShuf', [[false, '차례대로'], [true, '섞기']])}</div>
       <div class="row"><label>타이머</label><div class="seg">${timer.map(([v, l]) => `<button class="${curT === v ? 'on' : ''}" data-act="lsTimer" data-v="${v}">${l}</button>`).join('')}</div></div>
     </div>
+    ${LS.units.length ? `<div class="card ls-dl"><div><b>📥 이 범위 녹음 미리 받기</b><div class="small" id="lsDl">저장 상태 확인 중…</div></div><button class="btn ghost" id="lsDlBtn" data-act="lsDl">미리 받기</button></div>
+    <p class="small hint">지하철처럼 인터넷이 끊기는 곳에서도 들으려면 와이파이에서 한 번 받아 두세요. 한 번 들은 녹음은 따로 받지 않아도 저장돼요.</p>` : ''}
     ${LS.units.length ? `    <div class="sh-ctl">
       <div class="sh-top"><span id="lsSt" class="sh-st"></span><span id="lsN" class="small"></span></div>
       <div class="sh-bar"><i id="lsBar" style="background:var(--pri)"></i></div>
@@ -907,7 +949,7 @@ function renderListen() {
       </div></div>`
     : `<div class="empty"><div class="e">🎧</div><p>${S.lsSrc === 'fav' ? '즐겨찾기한 답변이 없어요.' : S.lsSrc === 'hard' ? '헷갈림으로 표시한 답변이 없어요.' : '모르는 표현으로 표시한 원어민 표현이 없어요.'}</p></div>`}
   </div>`;
-  lsShow();
+  lsShow(); lsDlStat();
 }
 
 /* ---------- vocab cards ---------- */
@@ -1370,6 +1412,7 @@ document.addEventListener('click', e => {
     case 'xSay': sayClip(el.dataset.text, el.dataset.speak, byId(el.dataset.it), +el.dataset.k); break;
     case 'shToggle': shToggle(); break;
     case 'lsToggle': lsToggle(); break;
+    case 'lsDl': lsDl(); break;
     case 'lsStep': lsStep(+el.dataset.v); break;
     case 'lsSrc': S.lsSrc = el.dataset.v; save(); lsRebuild(); break;
     case 'lsOpt': { const k = el.dataset.k, v = el.dataset.v; S[k] = v === 'true' ? true : v === 'false' ? false : +v;
